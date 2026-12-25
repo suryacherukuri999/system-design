@@ -135,7 +135,7 @@ ptr 4: minute 35 begins here
 2 million people watch at 4 Mbit/s each: that is **8 Tbit/s**. No single building can send that. So the pieces lie in hundreds of places near the viewers.
 
 ::flow Three layers
-Rome:c@0,0 | Paris:c@0,1 | Oslo:c@0,2 | CDN Rome:cache@1,0 | CDN Paris:cache@1,1 | CDN Oslo:cache@1,2 | Middle store:hl@2,1 | Own storage:db@3,1
+Rome:c@0,0 | Paris:c@0,1 | Oslo:c@0,2 | CDN Rome:cache@1,0 | CDN Paris:cache@1,1 | CDN Oslo:cache@1,2 | Middle store:hl@2,1 | Own storage:st@3,1
 Rome > CDN Rome
 Paris > CDN Paris
 Oslo > CDN Oslo
@@ -163,7 +163,7 @@ cols: Video | Sizes | Where
 
 ## Live: the same, but in a hurry
 ::flow From the camera to the viewers
-Camera:c@0,0 | Receiver:s@1,0 | Make all sizes:hl@2,0 | Storage:db@2,1 | CDN:cache@1,1 | Viewers:c@0,1
+Camera:c@0,0 | Receiver:s@1,0 | Make all sizes:hl@2,0 | Storage:st@2,1 | CDN:cache@1,1 | Viewers:c@0,1
 Camera > Receiver: RTMP, SRT
 Receiver > Make all sizes
 Make all sizes > Storage: piece, list

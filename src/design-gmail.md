@@ -139,7 +139,7 @@ Anna, 09:15, Shop, Your order is on its way, yes, t/11c0
 Anna, 08:03, Cara, Photos, yes, t/90be
 ::
 
-Somebody sends a file of 5 MB to 300 colleagues. We store it **once**, under the fingerprint ([hash](object-storage.html)) of its content.
+Somebody sends a file of 5 MB to 300 colleagues. We store it **once**, under the fingerprint ([hash](checksums.html)) of its content.
 
 ::bars The same file for 300 people
 A copy for each | 1,500 MB | 1500 | hot

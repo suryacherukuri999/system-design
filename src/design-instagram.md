@@ -85,7 +85,7 @@ A small square on a profile page is 150 dots wide. Sending the full photo for it
 
 ::flow The kitchen behind the restaurant
 Queue:q@0,0 | Size worker:hl@1,0 | Post service:s@2,0
-Object storage:db@1,1
+Object storage:st@1,1
 Queue > Size worker: photo 901-1
 Size worker > Post service: ready
 Size worker <> Object storage: read 1, write 4
@@ -215,7 +215,7 @@ Cara > Dev
 ::flow One event, three listeners
 Phone:c@0,0 | Gateway:lb@1,0 | Post service:s@2,0 | Posts:db@3,0
 CDN:cache@0,1 | Feed service:s@1,1 | Kafka:q@2,1 | Size workers:s@3,1
-Storage:db@0,2 | Lists:cache@1,2 | Index worker:s@2,2 | Search index:db@3,2
+Storage:st@0,2 | Lists:cache@1,2 | Index worker:s@2,2 | Search index:db@3,2
 Phone > Gateway
 Gateway > Post service
 Post service > Posts: save

@@ -80,10 +80,10 @@ NAT has a side effect: nobody outside can **start** a conversation with your lap
 The IP address finds the machine. The **port** finds the program on it. A port is a number from 0 to 65,535.
 
 ::flow IP address = the building, port = the door
-Request to 93.184.216.34, port 443:t@0,1
+To 93.184.216.34, port 443:t@0,1
 Machine 93.184.216.34:hl@1,1
 Web server on 443:s@2,0 | Database on 5432:db@2,1 | Remote login on 22:s@2,2
-Request to 93.184.216.34, port 443 > Machine 93.184.216.34
+To 93.184.216.34, port 443 > Machine 93.184.216.34
 Machine 93.184.216.34 => Web server on 443: door 443
 Machine 93.184.216.34 -- Database on 5432
 Machine 93.184.216.34 -- Remote login on 22

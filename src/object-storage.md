@@ -118,7 +118,7 @@ cols: Class | Store 1 TB for a month | Getting it back | For
 A **lifecycle rule** moves things by itself: "after 30 days to rarely used, after a year to the archive, after 7 years delete".
 
 ## What it cannot do
-- **Not quick for tiny things.** The first byte takes 20 to 100 ms. A disk needs less than 1.
+- **Not quick for tiny things.** The first byte takes about 20 to 200 ms. A disk needs less than 1.
 - No change in the middle, no adding at the end.
 - No "either both objects or none".
 - Every request costs a little. A million tiny files are dear, not because of their size but because of the million requests.

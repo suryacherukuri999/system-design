@@ -25,7 +25,7 @@ wait 1: 60 seconds
 
 ## The pattern: a slip with a number
 ::flow The quick part above, the slow part below
-Anna:c@0,0 | Server:s@1,0 | Jobs:db@2,0 | Queue:q@1,1 | Worker:hl@2,1 | Storage:db@2,2
+Anna:c@0,0 | Server:s@1,0 | Jobs:db@2,0 | Queue:q@1,1 | Worker:hl@2,1 | Storage:st@2,2
 Anna > Server: make it
 Server > Jobs: job 7c2
 Server > Queue: 7c2

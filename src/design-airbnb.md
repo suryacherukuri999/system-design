@@ -221,7 +221,7 @@ The host is paid **one day after** the guests have arrived. If the home does not
 
 ::flow Search reads a copy, booking asks the truth
 Guest:c@0,1 | Gateway:lb@1,1
-Homes:s@2,0 | Photos:db@3,0
+Homes:s@2,0 | Photos:st@3,0
 Search:s@2,1 | Search index:cache@3,1
 Booking:hl@2,2 | PostgreSQL:db@3,2
 Payment:s@2,3 | Bank:c@3,3

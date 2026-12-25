@@ -32,7 +32,7 @@ Here three of six move. With many keys it is worse: from 5 to 6 machines, **5 of
 ## The ring
 The idea: do not divide by the number of machines at all. Put the machines **and** the keys on the same circle.
 
-1. Take a circle with numbers, say from 0 to 359, like degrees. (Real ones go up to about 4 billion.)
+1. Take a circle with numbers, say from 0 to 359, like degrees. (Real ones go up to about 4 billion, some much further.)
 2. Hash the name of each machine. The result is its place on the circle.
 3. Hash each key. That is its place.
 4. A key belongs to the **first machine you meet when you walk clockwise**.

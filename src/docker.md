@@ -60,7 +60,7 @@ You | Docker | Registry | Kernel
 1>2: no, please send shop
 2+>1: only the layers that are missing
 1: put a thin layer for writing on top
-1>3: start it in its own world, with these limits
+1>3: start it in its own world, with limits
 3+>0: running after about a second
 ::
 

@@ -36,7 +36,7 @@ Look at the second line. 400 TB is not much: it fits into **a few large machines
 
 ::flow Before you press play, and after
 TV:c@0,0 | Gateway:lb@1,0 | Our services:s@2,0
-Box at your provider:ok@0,1 | Film storage:db@2,1
+Box at your provider:ok@0,1 | Film storage:st@2,1
 TV <> Gateway: small answers
 Gateway > Our services
 Box at your provider +> TV: the film
@@ -72,7 +72,7 @@ A normal [CDN](cdn.html) would work, and for a young company it is the right ans
 
 ::flow The film stays inside the provider's network
 Homes:c@0,0 | Box:ok@1,0 | Second box:ok@2,0
-Our storage:db@2,1
+Our storage:st@2,1
 Box > Homes: 95% of all films
 Second box ~> Box: rare films
 Our storage ~> Second box: new films
@@ -219,7 +219,7 @@ Counting and adding must be [one step](double-booking.html), otherwise two scree
 TV:c@0,1 | Gateway:lb@1,1 | Start page:s@2,0 | Ready lists:cache@3,0
 Play service:s@2,1 | Screens:cache@3,1
 Boxes:ok@0,3 | Progress:s@2,2 | Cassandra:db@3,2
-Film storage:db@1,3 | Converters:s@2,3 | Studios:c@3,3
+Film storage:st@1,3 | Converters:s@2,3 | Studios:c@3,3
 TV > Gateway
 Gateway > Start page
 Gateway > Play service

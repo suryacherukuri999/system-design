@@ -222,7 +222,7 @@ So the server never sends coordinates, and it rounds: "about 3 km away". It also
 
 ::flow Four services, each with its own job
 Phone:c@0,1 | Gateway:lb@1,1
-CDN:cache@0,2 | Photos:db@0,3
+CDN:cache@0,2 | Photos:st@0,3
 Profiles:s@2,0 | Cards:s@2,1 | Swipes:hl@2,2 | Chat:s@2,3
 PostgreSQL:db@3,0 | Redis:cache@3,1 | Cassandra:db@3,3
 Phone > Gateway
