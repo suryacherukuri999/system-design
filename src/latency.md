@@ -137,6 +137,13 @@ So you need about 20 workers (or database connections). If each request suddenly
 
 Sometimes they pull against each other. A **bus** moves more people per hour than a car, but you wait for it to fill. Sending 100 messages in one batch is the same: more per second, but each one waits a little.
 
+## The official words
+| They say | It means |
+| **Utilization** | How much of a thing is in use. Above about 80% the waiting grows quickly |
+| **Bottleneck** | The slowest part. It decides how much the whole can do |
+| **Round trip time (RTT)** | There and back again |
+| **Bandwidth-delay product** | How much data is on the way at once: bandwidth × round trip |
+
 !! I set goals with percentiles, for example p99 under 300 ms, because an average hides the slow requests.
 !! When one page calls many services, the slowest one decides, so I add time limits and can show the page without that part.
 !! I plan for about 60 to 70% load, because waiting time explodes near 100%.

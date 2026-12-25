@@ -105,6 +105,14 @@ They go together well: roll out the code, switched off, then switch it on for 1 
 
 > warn: The database does not switch with you|Nearly always both versions use the **same** database. If version 2 renames a column, version 1 breaks, and the way back is blocked. So first change the database in a way that both understand. ([How](schema-migrations.html))
 
+## The official words
+| They say | It means |
+| **Zero downtime** | Nobody notices |
+| **Blast radius (exposure)** | How many are hit when it goes wrong |
+| **Dark launch** | The new code runs already, but nobody sees its result |
+| **Rollback** | Back to the old version |
+| **maxSurge, maxUnavailable** | How many more, and how many fewer, during the change |
+
 !! Most failures come right after a change, so I choose the way by: how many are hit, and how fast can I go back?
 !! Rolling is my normal way. For risky changes I take a canary, for seconds back blue-green.
 !! Deploying is not releasing: with a feature flag the code is there, and I switch it on when I want.

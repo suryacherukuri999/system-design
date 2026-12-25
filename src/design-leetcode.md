@@ -231,6 +231,15 @@ Workers with boxes > Ranking: points
 | The ranking in memory | It is calculated again from the stored results |
 | A wrong hidden test | The tests get a new version, and all solutions of this task are judged again |
 
+## The official words
+| They say | It means |
+| **Sandbox** | A closed room for strange code |
+| **Container, microVM (Firecracker), gVisor** | Three walls of different thickness |
+| **Resource limit (cgroup)** | So much time and memory, and no more |
+| **Seccomp, no network** | What the code may not ask the system for |
+| **Submission queue** | Codes wait until a worker is free |
+| **Verdict** | Right, wrong, too slow, too much memory |
+
 !! "Untrusted code runs in a micro virtual machine with its own kernel, no network, hard limits, and it is used only once."
 !! "Submitting only stores the code and puts a message into a queue. That keeps the site fast, and the queue takes the peak."
 !! "Contests are known in advance, so I start the workers 15 minutes before, with their own queue."

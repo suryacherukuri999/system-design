@@ -113,6 +113,13 @@ cols: | Monolith | Modular monolith | Microservices
 ## Moving away, if you must
 Never rewrite everything at once. Take **one** part that hurts, put it into its own service, and lead its requests there. Then the next one. This is the [strangler fig](strangler-fig.html). More about the other side: [microservices](microservices.html).
 
+## The official words
+| They say | It means |
+| **Monolithic architecture** | One program that holds everything |
+| **Tight coupling** | One change makes you change other places too |
+| **Technology lock in** | Everything must be in the same language |
+| **Single deployment** | Everything goes out together, even for one small change |
+
 !! I start with a monolith: one program, quick calls, simple transactions, one release.
 !! It hurts when many teams share it: long builds, risky releases, growing only as a whole.
 !! The modular monolith keeps walls between the parts, so that I can cut one out later.

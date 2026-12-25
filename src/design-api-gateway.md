@@ -231,6 +231,15 @@ The gateways themselves remember nothing important. So you may add ten or switch
 | The rules store | Nothing. Only new rules have to wait |
 | One service | Its fuse opens, all others stay fast |
 
+## The official words
+| They say | It means |
+| **Reverse proxy** | It stands in front and passes the calls on |
+| **Trie (route matching)** | A tree that finds the longest fitting path |
+| **Middleware (plugin, filter chain)** | One small check after the other |
+| **Hot reload** | New rules without a restart |
+| **Stateless** | Any gateway can take any call |
+| **Kong, Envoy, NGINX** | Three that are often named |
+
 !! "The gateway is on the path of every request, so I keep routes, keys and public keys in memory. The request path never waits for a database."
 !! "Gateways hold no state, so I can add or remove them freely. Only the counters are shared, in Redis, and if that is down I let requests through."
 !! "I give each service its own limit of open calls and its own circuit breaker, so one slow service cannot fill the gateway."

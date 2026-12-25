@@ -143,6 +143,14 @@ If there are "only" some million players, it is much simpler: one [sorted set in
 | Kafka gets longer and longer | More counters, and an alarm on the delay |
 | The top 10 store is empty | Calculate it from the sums per minute |
 
+## The official words
+| They say | It means |
+| **Heavy hitters** | Those that come most often |
+| **Min heap** | A small heap that always gives away its smallest |
+| **Tumbling, sliding window** | One hour after the other, or always the last hour |
+| **Pre aggregation** | Each machine adds up its own part first |
+| **Lambda architecture (reconciliation)** | Quick now, and exactly again at night |
+
 !! I never write each event into the database. A stream adds them up per minute.
 !! I cut by video, so each counter can find its own ten best, and then I merge. A very hot video is spread over several counters.
 !! For trends an estimate is enough. For money I also count again exactly from the raw data at night.

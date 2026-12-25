@@ -127,6 +127,13 @@ cols: Thing | About
 {plain} Port of HTTPS, HTTP, Postgres, Redis | 443, 80, 5432, 6379
 ::
 
+## The official words
+| They say | It means |
+| **GeoDNS** | The phone book gives each user a near address |
+| **Exponential backoff, jitter** | Wait longer each time, plus a little by chance |
+| **Connection timeout, read timeout** | How long to wait for the connection, and for the answer |
+| **L4, L7** | Looks only at addresses, or reads the call itself |
+
 !! I cannot make the distance shorter, but I can save trips: keep connections open, ask in parallel, put copies near the user.
 !! TLS ends at the load balancer. Behind it is a private network that nobody can reach from outside.
 !! Every call has a time limit, two or three tries with growing pauses, and a bit of chance.

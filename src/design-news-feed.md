@@ -145,6 +145,15 @@ A post of a star gets 50,000 likes per second. Not one UPDATE each: collect them
 | Ben deletes a post | Do not search all lists. When showing, check: does it still exist? |
 | Anna stops following Ben | Filter when showing, clean the list later |
 
+## The official words
+| They say | It means |
+| **Fan out on write (push), on read (pull)** | Put it into every list, or collect it when somebody looks |
+| **Hybrid fan out** | Push for most, pull for the famous |
+| **Celebrity problem** | One person with millions of followers |
+| **Social graph** | Who follows whom |
+| **Ranking** | Which post stands on top |
+| **Cursor pagination** | Go on after the last post you saw |
+
 !! People read far more than they write, so I prepare a list for every user and only put post numbers in it.
 !! For stars I turn it round: their posts are fetched when somebody opens the page. That is the mixed way.
 !! For scrolling I use a cursor, not page numbers, because new posts push everything down.

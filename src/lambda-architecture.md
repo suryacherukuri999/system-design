@@ -103,6 +103,12 @@ cols: | Lambda | Kappa
 
 Good reasons for Lambda: money is paid by the exact number, and the night job needs things that the stream does not have, for example the robots list that comes only in the evening.
 
+## The official words
+| They say | It means |
+| **Master dataset (immutable)** | All raw events, never changed |
+| **Recompute** | Working it out again from the raw events |
+| **Two code bases** | The weak point: the same rule written twice |
+
 !! Lambda has two paths: a nightly job for exact numbers, a stream for the hours since then, and the answer adds both.
 !! All events are kept unchanged, so after a mistake I repair the program and calculate everything again.
 !! The price is the same logic written twice. If one stream can do it, I prefer Kappa.

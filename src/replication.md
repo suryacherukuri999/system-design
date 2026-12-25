@@ -182,6 +182,15 @@ Large systems use both: first [cut into parts](sharding.html), then keep three c
 
 > warn: A copy is not a backup|If somebody deletes a table by mistake, the followers delete it too, within milliseconds. You also need **backups**: a full copy every night plus the log, kept somewhere else. Then you can go back to any minute. And test it: a backup that was never restored is only a hope.
 
+## The official words
+| They say | It means |
+| **Primary, replica (leader, follower)** | The copy that takes the writes, and those that follow. Older books say master and slave |
+| **Synchronous, asynchronous, semi synchronous** | Wait for all copies, for none, or for one |
+| **Replication lag** | How far a copy is behind |
+| **Fencing** | Shutting the old main copy out, so that two never write |
+| **Multi leader, leaderless** | Several copies take writes, or all of them do |
+| **Monotonic reads** | After a newer state you never see an older one |
+
 !! One leader takes the writes, followers copy its log and answer reads. If the leader dies, a majority chooses a new one.
 !! Asynchronous copying is quick but may lose the last writes and shows old data for a moment. Synchronous loses nothing but each write waits.
 !! With quorum, W + R larger than N means that a read always meets the newest write.

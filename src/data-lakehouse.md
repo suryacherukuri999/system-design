@@ -154,6 +154,16 @@ cols: | Lake | Warehouse | Lakehouse
 
 **Take it** when you have a lot of data, and both reports and AI training need the same data. **Do not** take it if a warehouse with 500 GB does everything you need. It is simpler.
 
+## The official words
+| They say | It means |
+| **Open table format** | Delta Lake, Iceberg, Hudi: rules that make files behave like a table |
+| **Transaction log** | The list of which files belong to the table now |
+| **Snapshot** | The table as it was at one moment |
+| **Time travel** | Reading an older moment |
+| **ACID on files** | All or nothing, also in the lake |
+| **Schema enforcement, evolution** | Wrong columns are refused, new ones are added in order |
+| **Optimistic concurrency** | Two writers: the second one checks and tries again |
+
 !! A lakehouse keeps cheap files in object storage, and a diary says which files belong to the table now.
 !! A job writes its files first and then one line in the diary. So readers see all of a change or nothing.
 !! The diary also gives me old versions, fixed columns, and lets a question skip most files.

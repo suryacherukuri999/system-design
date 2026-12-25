@@ -218,6 +218,16 @@ Orders <> Later queue
 | The bank is slow | Make the 10 minutes longer for all who have started to pay |
 | Everything is on fire | Say "sold out" or "a little later". Never sell without the counter |
 
+## The official words
+| They say | It means |
+| **Overselling** | More sold than there is |
+| **Atomic decrement** | "Take one if there is one" as a single step |
+| **Virtual waiting room** | A queue in front of the shop |
+| **Load shedding** | Saying "sold out" early to those who cannot win |
+| **Bot protection** | Keeping machines out |
+| **Pre warming** | Everything is ready and full before the start |
+| **Asynchronous order** | The place is yours, the paper work follows |
+
 !! In a flash sale almost every request fails, so I optimise for a cheap "no": CDN, rate limit, and a sold-out flag in the memory of the gateways.
 !! The stock is one number in Redis, checked and reduced in one Lua script, so we never oversell. The database only sees the winners.
 !! A reservation lives ten minutes. A delayed message gives it back, and a job compares Redis with the database.

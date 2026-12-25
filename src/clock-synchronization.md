@@ -126,6 +126,15 @@ lane Write 1 :: 0-1 write:hot; 1-4 wait until it is surely past:warm; 4-5 done:o
 3. Never let "which time is later" decide about important data of two machines. Use [version numbers or counters](lamport-timestamps.html).
 4. Save times in UTC.
 
+## The official words
+| They say | It means |
+| **Offset, skew** | How far a clock is off, and how far two are apart |
+| **Drift** | How quickly a clock goes wrong |
+| **Round trip delay** | There and back. Half of it is the guess for one way |
+| **Stratum** | How many steps away from the best clock |
+| **Leap second** | One extra second that the world adds now and then |
+| **Commit wait (TrueTime)** | Waiting until the moment is surely over |
+
 !! Clocks on different machines always differ, by milliseconds with NTP. So I do not use wall time to order important events.
 !! For durations and timeouts I use the monotonic clock, because the wall clock can jump back.
 !! NTP takes four time stamps and assumes both ways take the same time. That is where its error comes from.

@@ -214,6 +214,14 @@ Sorter > Hot lists, trees
 | A counter is wrong | Every night the votes are counted again from the rows |
 | One post is opened by everybody | The ready tree is copied into the memory of each server, see [hot keys](hot-keys.html) |
 
+## The official words
+| They say | It means |
+| **Adjacency list, materialized path** | Each comment knows its parent, or its whole way down |
+| **Hot ranking** | Many votes and young stands high. It sinks with age |
+| **Denormalized counter** | The sum of votes, ready in the post |
+| **Vote fraud** | Many accounts that belong to one person |
+| **Subreddit** | One group with its own page |
+
 !! "Votes are rows with the key post plus person. That makes them idempotent and lets people change their mind. The score is a cached counter."
 !! "Hot is the logarithm of the votes plus a time bonus. It only changes on a vote, so I keep a sorted set per community."
 !! "Comments store a materialized path. One range query returns a whole branch in display order."

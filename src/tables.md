@@ -136,6 +136,14 @@ Database server +> Your app: rows
 
 You never touch the files. You talk to the **database server** in a language called **SQL**. Known databases of this kind (**relational**) are PostgreSQL, MySQL, SQL Server, Oracle and SQLite.
 
+## The official words
+| They say | It means |
+| **Relation** | The old word for a table. That is why we say relational database |
+| **Schema** | The plan: which tables and columns there are, and of which type |
+| **Constraint** | A rule that the database itself checks, like "never empty" |
+| **Tuple, attribute** | Book words for row and column |
+| **DBMS (database management system)** | The program that keeps the tables, like PostgreSQL |
+
 !! I start with a relational database, because the links and rules keep the data right, and one big machine goes a long way.
 !! One to many: the key goes into the many side. Many to many needs a table in between.
 !! I let the database enforce NOT NULL, UNIQUE and foreign keys, so a bug in the code cannot save wrong data.

@@ -249,6 +249,11 @@ lane One JOIN :: 0-1 all at once:ok
 
 Libraries that write SQL for you (ORMs) do this quietly. If a page is slow, look at how many questions it sends.
 
+## The official words
+| They say | It means |
+| **Execution plan** | The way the database chose, to be seen with EXPLAIN |
+| **Cartesian product** | Every row with every row, when the rule is forgotten |
+
 !! INNER keeps only pairs, LEFT keeps all rows of the left table. For "who has no orders" I use LEFT JOIN and IS NULL.
 !! WHERE filters rows before grouping, HAVING filters groups after it.
 !! For "the newest row per customer" I use ROW_NUMBER with PARTITION BY and keep number 1.

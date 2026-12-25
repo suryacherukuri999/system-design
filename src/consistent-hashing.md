@@ -153,6 +153,14 @@ note: Two places of the same machine would be no second copy. If that machine di
 
 > warn: What it cannot do|It shares out the **keys** evenly, not the **work**. If one key is asked for a million times per second, its machine is in trouble, ring or no ring. That is a [hot key](hot-keys.html), and it needs its own cure.
 
+## The official words
+| They say | It means |
+| **Virtual node (vnode)** | One machine stands on the ring at many places, so that the shares become equal |
+| **Rebalancing** | Moving keys when a machine comes or goes |
+| **Replication factor** | How many machines keep a copy of each key: the next ones on the ring |
+| **Partition** | The keys that belong to one machine |
+| **Hash ring** | The circle of all possible hash values |
+
 !! With modulo, changing the number of machines moves almost all keys. With the ring only about K / N keys move.
 !! Virtual nodes make the pieces even, spread the load of a dead machine over all others, and let strong machines take more.
 !! Inside it is a sorted list and a binary search, so finding the owner is almost free.

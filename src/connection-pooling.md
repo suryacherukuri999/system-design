@@ -134,6 +134,15 @@ The next one gets the same line. If you leave a transaction open or changed a se
 
 And if the pool is full: do not simply make it larger. Look first **why** the lines are out for so long.
 
+## The official words
+| They say | It means |
+| **Idle, active** | Free in the box, or in use right now |
+| **Pool exhaustion** | All are in use, and the next one has to wait |
+| **Connection timeout** | How long somebody waits before giving up |
+| **Connection leak** | Taken and never given back |
+| **Little's law** | In use = questions a second × seconds for each |
+| **HikariCP, PgBouncer** | A pool inside a Java app, and one in front of PostgreSQL |
+
 !! Opening a connection costs several round trips, so I keep a small pool open and lend them out.
 !! Needed lines = questions per second × seconds per question. More lines do not help a busy database.
 !! I count over all servers: instances × pool size must stay under the limit. If not, a proxy like PgBouncer sits in the middle.

@@ -126,6 +126,15 @@ Both are very good. MySQL sorts its tables by the primary key ([more here](index
 
 > warn: When not PostgreSQL?|Very many writes that never stop (hundreds of thousands per second): [wide-column store](cassandra-dynamo.html). Only key and value, in under 1 ms: [Redis](redis.html). Reports over billions of rows: a column store. Photos and videos: [object storage](file-storage.html).
 
+## The official words
+| They say | It means |
+| **Shared buffers** | The pages PostgreSQL keeps in memory |
+| **JSONB** | A column that holds JSON and can have an index |
+| **PostGIS** | The addition for places on a map |
+| **Streaming, logical replication** | The whole log goes to a copy, or only the rows of some tables |
+| **PITR (point in time recovery)** | Going back to any minute with the saved log |
+| **Extension** | An addition that the database loads, like pgvector |
+
 !! I start with PostgreSQL: safe, flexible, and one machine is enough for most systems.
 !! In front of it I put a connection pool, because every connection is a process.
 !! Before I think of shards I look at EXPLAIN, indexes, a larger machine, read copies and partitions.

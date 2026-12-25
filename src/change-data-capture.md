@@ -144,6 +144,16 @@ cols: Goal | What follows the changes
 
 **Not needed** if one program reads the same database anyway, or if a copy from last night is good enough.
 
+## The official words
+| They say | It means |
+| **Log based** | Reading the notebook of the database (WAL or binlog) |
+| **Query based, trigger based** | Asking for new rows, or a rule in the table |
+| **Debezium, Kafka Connect** | The best known tools for it |
+| **Initial snapshot** | First everything once, then only the changes |
+| **Replication slot** | PostgreSQL keeps the log until the reader has it. Watch the disk |
+| **Schema evolution** | A new column must not break the readers |
+| **At least once** | A change may come twice |
+
 !! I write to one database, and change data capture carries each change to the search, the cache and the warehouse.
 !! Reading the log is best: it sees deletions, keeps the order, and hardly loads the database.
 !! Messages can come twice, and a dead reader lets the log grow, so I watch how far it is behind.

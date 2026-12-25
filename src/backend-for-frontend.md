@@ -123,6 +123,13 @@ With [GraphQL](graphql.html) the app itself says which fields it wants, so one A
 **Yes:** apps that are really different, several teams, many services behind.
 **No:** only a website. Or all apps show about the same.
 
+## The official words
+| They say | It means |
+| **Aggregation** | Several answers put together into one |
+| **Partial failure** | One part does not answer, and the rest is still shown |
+| **Payload** | The data in the answer. Small for the phone |
+| **Ownership** | The team that builds the app also builds its server |
+
 !! Each kind of app gets a small backend of its own, which collects and shapes exactly what its screen needs.
 !! It belongs to the team of the app. Business rules stay in the services.
 !! A gateway checks and leads the way for all. A BFF knows one screen.

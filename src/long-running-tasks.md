@@ -186,9 +186,20 @@ cols: Thing | How
 ::
 
 ::cells Fair: everyone in turn
-row Not fair: Dev:hot, Dev:hot, Dev:hot, Dev:hot, ... 10000, Anna, Ben
+row Not fair: Dev:hot, Dev:hot, Dev:hot, Dev:hot, ..., Anna, Ben
 row Fair: Dev:hot, Anna:ok, Ben:ok, Dev:hot, Dev:hot, Cara:ok, Dev:hot
+note: Above, Anna waits until all 10,000 jobs of Dev are done.
 ::
+
+## The official words
+| They say | It means |
+| **Polling, webhook, SSE** | Ask again, be called, or keep a line open |
+| **Worker pool** | The programs that do the work in the background |
+| **Checkpoint, resume** | Note how far it is, and go on from there |
+| **Fan out, fan in** | Cut into parts, and put together again |
+| **Fairness** | One big customer must not block the small ones |
+| **Autoscaling on queue length** | The longer the queue, the more workers |
+| **Cancellation** | The worker looks now and then whether it should stop |
 
 ## In the interview
 ::steps Say it in this order

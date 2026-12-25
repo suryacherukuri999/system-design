@@ -174,6 +174,12 @@ Data warehouse > Reports: columns
 
 Sending every change as it happens is called **CDC** (change data capture). Copying everything once a night is called **ETL** (extract, transform, load).
 
+## The official words
+| They say | It means |
+| **Storage engine** | The part of a database that puts the rows on the disk |
+| **Encoding (serialization)** | How a row becomes bytes |
+| **Read amplification** | One question makes the disk read in several places |
+
 !! A B-tree changes pages in place and is good at reading. An LSM tree only appends and is good at writing, and it tidies up later with compaction.
 !! A Bloom filter answers "surely not here" or "maybe", so an LSM tree can skip most files.
 !! For reports I use a column store: it reads only the needed columns, and they compress very well.

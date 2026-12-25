@@ -161,6 +161,15 @@ The public number may be some minutes old. But creators earn money by it, so at 
 | Upload breaks | Go on with the missing piece |
 | The database is down | Running videos go on, because they come from the CDN |
 
+## The official words
+| They say | It means |
+| **Resumable upload** | Goes on after a break instead of starting again |
+| **Transcoding** | Making all the sizes and qualities |
+| **Adaptive bitrate** | The player changes the quality to fit your network |
+| **Segment** | A piece of a few seconds |
+| **Codec (H.264, VP9, AV1)** | How the picture is packed |
+| **Metadata** | Title, length, owner: everything but the film |
+
 !! I cut the video into pieces of a few seconds and make each one in several sizes. The player chooses the next size by the speed of the line.
 !! Upload goes directly into the object storage in pieces, and converting runs side by side through a queue.
 !! Nearly all traffic is served by the CDN. Our own servers only handle small data.

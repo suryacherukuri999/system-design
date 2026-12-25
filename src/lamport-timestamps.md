@@ -107,6 +107,13 @@ Each keeps all wishes sorted by (number, name). Whoever stands in front, and has
 counter 3 || the third thing with this same time
 ::
 
+## The official words
+| They say | It means |
+| **Happens before** | One thing could have caused the other |
+| **Tie breaker (process ID)** | Same number? Then the smaller name comes first |
+| **Mutual exclusion** | Only one at a time. That was Lamport's first use |
+| **HLC (hybrid logical clock)** | Real time and counter together |
+
 !! Lamport numbers give an order without clocks: count up at each event, and on receiving take the larger one plus 1.
 !! If A could have influenced B, A has the smaller number. The other direction is not certain.
 !! With the machine name as a tie break everybody gets the same total order.

@@ -113,6 +113,16 @@ One whole building may burn: six pieces are left, exactly enough.
 
 Many systems do both: new data gets three copies, and after some weeks a job in the night turns it into coded pieces.
 
+## The official words
+| They say | It means |
+| **Data chunk, parity chunk** | A piece of the file, and a piece that was calculated |
+| **Storage overhead** | How much space you need for each byte of the file |
+| **Durability** | How sure it is that nothing gets lost |
+| **Reconstruction** | Working out a lost piece from the others |
+| **Degraded read** | Reading while a piece is missing. It takes longer |
+| **LRC (local reconstruction code)** | Extra pieces for small groups, so that a repair reads less |
+| **Failure domain** | Things that break together, like one rack |
+
 !! Cut into k pieces, add m extra ones, and any k of them bring the file back.
 !! 6 + 3 needs 1.5 times the space and survives three losses. Three copies need 3 times and survive two.
 !! The price is repair: many pieces must be read to rebuild one. So it is for large, cold data.

@@ -248,6 +248,14 @@ Time service > Dispatcher
 | The map service is down | Use average times between the squares of the city |
 | Far too many orders | Close the farthest restaurants first, and make the promised times longer |
 
+## The official words
+| They say | It means |
+| **Dispatch (assignment)** | Which rider gets which order |
+| **Batching** | One rider takes two orders on one way |
+| **ETA** | When it will arrive |
+| **Surge pricing** | Dearer when too few riders are there |
+| **Geospatial index** | Which riders are near |
+
 !! The order is a state machine: every step is an allowed arrow, saved in the database, and sent out as an event that the dispatcher and the messages listen to.
 !! I do not take the nearest courier. I give points for real travel time, waiting time and direction, and in big cities I match many orders at once.
 !! The courier is called later than the kitchen starts, so that both are ready at the same minute.

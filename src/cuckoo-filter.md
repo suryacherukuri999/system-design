@@ -137,6 +137,14 @@ Good examples: usernames that become free again, entries of a [cache](caching.ht
 
 Not good: when you need a list of the content, when "maybe" is not enough, or when you cannot be sure that only real things are deleted.
 
+## The official words
+| They say | It means |
+| **Two buckets** | Each word has two possible places |
+| **Kick (eviction)** | The one who sits there must move to its other place |
+| **Load factor** | How full it is. It works up to about 95% |
+| **Insertion failure** | Too full: after many moves there is still no place |
+| **False positive** | Another word with the same few bits |
+
 !! A cuckoo filter stores a small fingerprint in one of two rows. So it can also delete.
 !! If both rows are full, it throws one out, and that one moves to its other row.
 !! I only delete what was surely added, otherwise the promise "surely not" is broken.

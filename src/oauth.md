@@ -112,6 +112,11 @@ Night program | Login service | Numbers API
 - **A signed one (JWT):** check the signature with the public key. Quick, but it cannot be called back.
 - **A meaningless one (opaque):** ask the login service "is this good?" Slower, but always up to date. Keep the answer for a minute.
 
+## The official words
+| They say | It means |
+| **Scope, consent** | The rights that are asked for, and your "yes" |
+| **State parameter** | A random word that proves the answer belongs to your own request |
+
 !! OAuth gives an app limited access without the password. OpenID Connect on top of it says who the user is.
 !! Only a short code travels through the browser. The token itself goes from server to server.
 !! PKCE protects the code, state protects the login, and a fixed way back protects both.

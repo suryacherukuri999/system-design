@@ -127,6 +127,15 @@ The differences go to a person. This finds every mistake that all other safety n
 | Our database is down | Then take no payments. Better closed than wrong |
 | Fraud | A quick check before: too many tries, unusual country, stolen card list |
 
+## The official words
+| They say | It means |
+| **PSP (payment service provider)** | The company that talks to the card networks, like Stripe |
+| **Authorize, capture** | Reserve the money, and take it later |
+| **Idempotency key** | One number for one payment, so that nobody pays twice |
+| **Double entry ledger** | Each payment is two lines whose sum is zero |
+| **Tokenization (PCI DSS)** | We keep a stand in for the card, never the card |
+| **Refund, chargeback** | We give it back, or the bank takes it back |
+
 !! This is about being right, not about speed: 1 million payments a day are only 10 per second.
 !! Each payment gets one key, saved before the first try. After silence I ask again with the same key.
 !! I keep a ledger with two sides whose sum is zero, never change entries, and compare every night with the payment company.

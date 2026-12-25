@@ -126,14 +126,25 @@ x: seconds after the crash
 y: thousand new connections per second
 xt: 0=0, 2=2, 10=10, 20=20
 yt: 0=0, 50=50
-line All at once [hot]: 0 0, 0.6 50, 1.6 50, 2.4 1, 20 0
-line Random wait [good]: 0 0, 2 6, 8 6, 16 6, 20 6
-mark 6 6 a: spread over 20 seconds
+line All at once [hot]: 0 0, 0.5 50, 1 50, 1.5 0, 20 0
+line Random wait [good]: 0 2.5, 20 2.5
+mark 8 2.5 a: 2,500 a second, for 20 seconds
 ::
 
 The cure is in the app: wait a **random** time before connecting, and longer after each failure: up to 1 second, up to 2, up to 4, up to 8 ([backoff and jitter](retries-breakers.html)).
 
 The same happens when you bring out a new version. So send people away from a server slowly, over some minutes, not all at once.
+
+## The official words
+| They say | It means |
+| **EventSource, Last-Event-ID** | The part in the browser for SSE, and where it had stopped |
+| **Upgrade** | The call that turns HTTP into a WebSocket |
+| **Connection gateway** | The servers that only hold the open lines |
+| **Connection registry** | The list of who hangs on which server |
+| **Presence** | Who is online now |
+| **APNs, FCM** | The post services of Apple and Google for phones that sleep |
+| **Connection draining** | Old servers let their people go slowly |
+| **Thundering herd** | After a break all come back in the same second |
 
 ## In the interview
 ::steps Say it in this order

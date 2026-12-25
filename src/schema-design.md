@@ -185,6 +185,17 @@ Sales, billions of rows > Shops
 
 This second kind of work is called **OLAP** (analysis), the daily work is **OLTP** (transactions). Why they like different storage: [how data lies on the disk](storage-engines.html).
 
+## The official words
+| They say | It means |
+| **Entity** | A thing you keep facts about, like an order |
+| **ER diagram (entity relationship diagram)** | The drawing of the things and how they belong together |
+| **Normalization** | Each fact stands in one place only |
+| **Denormalization** | The same fact stored again on purpose, to read quicker |
+| **Update anomaly** | One fact in many rows, and only some of them are changed |
+| **Junction table** | The table in the middle that connects two others |
+| **Soft delete** | The row stays, with a note that it is deleted |
+| **Expand and contract** | Add the new, move over, then take the old away |
+
 !! I find the things and the links first, then store every fact once (third normal form).
 !! Then I look at the most frequent questions. Where a join or a count would be too slow, I keep a copy on purpose and say how it stays correct.
 !! I change tables in small steps: add, write both, copy, switch, remove.

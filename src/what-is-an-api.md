@@ -93,6 +93,13 @@ You cannot force people to update their app. So:
 - **Safe to repeat.** A lost answer must not lead to a second order ([idempotency](idempotency.html)).
 - **Written down.** A description that people and tools can read (OpenAPI), with an example for every call.
 
+## The official words
+| They say | It means |
+| **Request, response** | The question, and the answer |
+| **Public, private API** | For everybody outside, or only for our own programs |
+| **Payload** | The data in the body |
+| **API key** | A secret word that says which program is asking |
+
 !! An API is a contract: which questions I understand and what the answers look like. The inside can change, the contract cannot.
 !! I only add optional fields, and I use a new version for changes that break clients.
 !! Every public API needs four things from the first day: login, limits, clear errors, and a version.

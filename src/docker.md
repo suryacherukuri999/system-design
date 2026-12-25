@@ -204,6 +204,16 @@ Go live | Exactly the same image. Not built again
 
 **Not** for: a big important database without experience, programs with windows, or one small program on one server that never changes.
 
+## The official words
+| They say | It means |
+| **Union filesystem (overlay2)** | Thin layers that look like one disk |
+| **Tag, digest** | A name that can move, and a fingerprint that never does |
+| **containerd, runc** | The programs below Docker that really start it |
+| **OCI** | The common rules, so that images run everywhere |
+| **Multi stage build, distroless** | Build in a big one, run in a tiny one |
+| **PID 1** | The first program. It must listen to the stop signal |
+| **Port mapping** | A door of the machine leads to a door of the container |
+
 !! Docker gives me the package, the orchestrator runs it. I build one image, tag it with the commit, and move the same image through all stages.
 !! Containers share the kernel, so they start in a second and are light. For code of strangers I add a virtual machine as a wall.
 !! The containers are stateless. Data goes to a managed database or a volume, never into the container.

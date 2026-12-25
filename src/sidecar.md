@@ -104,6 +104,15 @@ It may carry, encrypt, measure. It must **not** decide anything about the busine
 **Yes:** many services in several languages, and the same boring task in all of them. Or an old program that you cannot change.
 **No:** three services in one language. Take a library.
 
+## The official words
+| They say | It means |
+| **Sidecar pattern** | A helper program beside each program, in the same pod |
+| **Envoy proxy** | The best known helper. All traffic goes through it |
+| **Log shipping** | The helper reads the log and sends it on |
+| **Shared volume, localhost** | The two ways in which both talk to each other |
+| **Startup order, graceful shutdown** | The helper comes first and goes last |
+| **DaemonSet (node agent)** | One helper for a whole machine instead of one for each program |
+
 !! A sidecar is a second program in the same pod. It does the general work, such as logs, encryption and secrets.
 !! It shares network and folders with the service, so any language can use it without a change in the code.
 !! The price is memory for each copy, about a millisecond per call, and the order of starting and stopping.

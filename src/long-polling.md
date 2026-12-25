@@ -112,6 +112,12 @@ row With luck: 2 at 0.4:ok, 3 at 0.7:ok, 3 at 1.1:ok, 2 at 1.5:ok
 | Everything in between is old and only knows plain HTTP | Both sides talk a lot: [WebSocket](websockets.html) |
 | A quick solution without new parts | |
 
+## The official words
+| They say | It means |
+| **Held request** | The server keeps the question open until there is news |
+| **Cursor (last seen id)** | The place up to which the phone has everything |
+| **Backoff, jitter** | Wait longer after each failure, plus a little chance |
+
 !! With long polling the server holds the request until there is news or about 30 seconds are over.
 !! The client always sends the number of the last thing it saw, so nothing gets lost between two requests.
 !! After a restart all clients come back at once, so they wait with growing pauses and a random part.

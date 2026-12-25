@@ -208,6 +208,15 @@ Repair, check, clean > Disks in 3 buildings
 | The byte service in the middle of an upload | Bytes without a name. The cleaner removes them |
 | The facts database | Nothing can be found, although all bytes are there. So it gets the best care: copies in three buildings that [agree](consensus.html), and backups |
 
+## The official words
+| They say | It means |
+| **Data plane, metadata plane** | Where the bytes lie, and where the names are |
+| **Bucket, object, key** | The box, the file, its name |
+| **Multipart upload** | Large files in pieces |
+| **Scrubber** | A program that reads everything again and finds rotten bytes |
+| **Garbage collection** | Takes away the pieces nobody needs |
+| **Lifecycle rule** | Old files move to the cheap place by themselves |
+
 !! "I separate metadata from data. Metadata needs a strongly consistent database, data needs cheap disks and bandwidth."
 !! "I write the bytes first and the metadata last, so a crash leaves garbage, never a name that points to nothing."
 !! "Durability is redundancy plus repair speed. That is why the pieces of one disk are spread over hundreds of others."

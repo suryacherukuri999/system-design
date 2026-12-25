@@ -273,6 +273,15 @@ Questions <> Cache
 | A region is down | [DNS](dns.html) and load balancers send people to the next one |
 | A sudden rush for one question | The cache answers, and only one request makes the new answer |
 
+## The official words
+| They say | It means |
+| **Inverted index** | The list from each word to the pages that hold it |
+| **Posting list** | The pages of one word |
+| **Scatter gather** | Ask all parts of the index, then put the best together |
+| **Snippet** | The short piece of text under the title |
+| **Freshness** | How new the index is |
+| **Tail latency** | The slowest of many parts decides |
+
 !! I separate three systems: crawling, building the index, and serving. They share only storage, so each one can fail or grow alone.
 !! The index is cut by document: every query goes to all shards, each returns its top results, and a second, expensive ranking step looks only at the best 500.
 !! With 600 shards the slowest one sets the latency, so I send a second request to a replica after a short wait and accept partial results.

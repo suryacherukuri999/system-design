@@ -146,6 +146,15 @@ Viewers <> Chat
 | A CDN | The player gets a second address from the start and changes over by itself |
 | The chat | The film goes on. Watching is the last thing that may fail |
 
+## The official words
+| They say | It means |
+| **Ingest** | The place that takes the picture from the streamer |
+| **Transcoding** | Making all the sizes, while it is live |
+| **LL HLS (low latency HLS)** | Very small pieces, so that it is only seconds behind |
+| **Glass to glass latency** | From the camera to your eye |
+| **VOD, clip** | The whole show later, and a short piece of it |
+| **IRC** | The old chat language the chat is built on |
+
 !! "Delay is mostly the player's buffer. Two second segments give about seven seconds, partial segments about three."
 !! "A hot stream is one file wanted by everybody at once. Edges and an origin shield collapse the requests, so the origin sees one."
 !! "I transcode by demand: small channels get only the source, popular ones get the full ladder."

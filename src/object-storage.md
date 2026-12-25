@@ -134,6 +134,15 @@ CDN > Object storage^the bytes
 Backups, logs,^data for reports > Object storage^the bytes
 ::
 
+## The official words
+| They say | It means |
+| **Immutable** | An object is never changed, only replaced as a whole |
+| **Presigned URL** | A link that allows one thing for a few minutes |
+| **Storage class** | Warm and dear, or cold and cheap, like Glacier |
+| **Conditional write** | Save only if nobody was there before |
+| **Strong consistency** | After the "ok" everybody sees the new object at once |
+| **Azure Blob Storage, GCS** | The same thing at Microsoft and at Google |
+
 !! An object is data plus facts under one name. It is never changed, only replaced, and reached by web requests.
 !! The bytes are stored first and the name last, so nobody sees a half written object.
 !! Durability means it is not lost, availability means I can reach it now. Against my own mistakes I need versioning.

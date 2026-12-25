@@ -142,6 +142,16 @@ cols: | Example | Way
 
 > warn: A high hit rate does not mean "correct"|A cache can answer 99% of the questions, and all of them wrong. Take a small sample every minute, compare it with the database, and count the differences.
 
+## The official words
+| They say | It means |
+| **Stale data** | A copy that is older than the truth |
+| **Freshness** | How old a copy may be before it is a problem |
+| **Event driven invalidation** | A message about each change tells the cache what to delete |
+| **Race condition** | Two things happen at the same time, and the order decides the result |
+| **Versioned key** | The number is part of the name, so a new version has a new name |
+| **Multi level cache** | Browser, CDN, Redis: every level must hear about the change |
+| **Surrogate key (cache tag)** | A label on many pages, to delete them all with one call |
+
 !! When something changes, first the database gets the new value, then I throw the cache entry away. A lifetime helps if that second step gets lost.
 !! Even a lifetime of a few seconds catches most reads of a popular entry.
 !! For whole groups I put a version into the key, because nobody can delete 10,000 entries at the same moment.

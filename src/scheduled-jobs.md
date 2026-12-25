@@ -210,6 +210,17 @@ Anna | Table | Queue | Worker
 
 The same when she deletes it: the worker looks, finds nothing, and does nothing.
 
+## The official words
+| They say | It means |
+| **Cron expression** | Five fields for minute, hour, day, month, weekday |
+| **Conditional update (claim)** | Take the job only if nobody else has it |
+| **Time bucket** | All jobs of one minute lie together |
+| **Delayed queue (sorted set)** | Sorted by time, the next one is on top |
+| **Leader election, lease** | One is on duty, and only for a while |
+| **Misfire policy** | What to do with a job whose time was missed |
+| **DST (daylight saving time)** | An hour that is missing or comes twice. Plan in UTC and keep the zone |
+| **Jitter** | Not everything at 00:00:00 |
+
 ## In the interview
 ::steps Say it in this order
 Ask | How many jobs, how many in the worst minute, how exact, once or repeated?

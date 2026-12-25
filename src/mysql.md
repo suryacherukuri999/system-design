@@ -145,6 +145,15 @@ cols: Point | MySQL | [Postgres](postgres.html)
 
 In an interview: take the one you know, and say why a table database fits.
 
+## The official words
+| They say | It means |
+| **Clustered index** | The rows lie in the tree of the primary key |
+| **Leftmost prefix rule** | An index on (a, b) helps for a, not for b alone |
+| **MVCC (undo log)** | Old versions stay, so that readers need not wait |
+| **Next key lock (gap lock)** | It locks a row and the gap before it, against new rows |
+| **Semi synchronous replication** | Wait until one copy has it |
+| **Online schema change (gh-ost)** | Change a huge table without stopping |
+
 !! Users, orders and payments go into MySQL with InnoDB: transactions, locks on single rows, and it is well known.
 !! Reads go to copies. Right after an own change the user reads from the leader.
 !! I use half synchronous copying, so the death of the leader loses no saved order.

@@ -153,6 +153,17 @@ cols: Question | SQS | RabbitMQ | Kafka
 
 Not for: an answer that the user waits for (call the service directly), reading old messages again, or millions of events with several readers.
 
+## The official words
+| They say | It means |
+| **Receive, delete** | Taking a message does not remove it. You delete it when done |
+| **Receipt handle** | The ticket that you need to delete it |
+| **In flight** | Taken, but not yet done |
+| **maxReceiveCount, redrive** | After so many tries it goes aside, and later it can come back |
+| **Message group ID, deduplication ID** | Keeps the order of one group, and stops copies for 5 minutes |
+| **Partial batch response** | "7 of 10 worked", so only 3 come again |
+| **Extended client** | Large content goes to S3, only the address goes in here |
+| **Noisy neighbour** | One customer fills the queue for all |
+
 !! The worker deletes the message only after the work is done. If it dies, the message becomes visible again.
 !! It can come twice, so I note the message number in the same transaction as the work.
 !! After five tries it goes to a dead letter queue, and that raises an alarm.

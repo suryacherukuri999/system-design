@@ -112,6 +112,16 @@ Is it sound or video? > WebSocket: no
 
 Good for: chat, games, working together on one document, trading screens. Too much for: a small red number that changes twice a day.
 
+## The official words
+| They say | It means |
+| **Full duplex** | Both sides may speak at the same time |
+| **Upgrade handshake (101)** | A normal HTTP request that turns into a WebSocket |
+| **Persistent connection** | The line stays open |
+| **Sticky connection** | The line hangs on one certain server until it ends |
+| **Backplane (pub/sub)** | The channel behind the servers. A message reaches the server that holds the line |
+| **Presence** | Who is online right now? |
+| **Heartbeat (ping, pong)** | A small sign of life in both directions |
+
 !! A WebSocket starts as an HTTP request with an upgrade and then stays open, so both sides can send at any time.
 !! With many servers I need a way to find the right one: a pub/sub channel per user, or a list of who is where.
 !! The hard part is not the sending. It is coming back: growing pauses, a new login, and "give me everything after message X".

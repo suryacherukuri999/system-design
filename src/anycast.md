@@ -121,6 +121,13 @@ The router calculates a hash from the two addresses and the two ports, and picks
 
 Many large systems use both. And hardly anybody builds anycast alone: you get it by using a CDN or a cloud provider's global load balancer.
 
+## The official words
+| They say | It means |
+| **Advertise, withdraw** | A place says "this address is here", or takes it back |
+| **Failover** | The packets simply flow to the next place |
+| **Blackhole** | Packets still go to a place that no longer answers |
+| **Prefix** | The block of addresses that is announced, at least a /24 |
+
 !! Anycast: many places announce the same IP address, and routing brings each user to the nearest one.
 !! Nearest means the best way for the routers, not the shortest distance.
 !! The announcement must depend on a health check, otherwise a dead place becomes a black hole.

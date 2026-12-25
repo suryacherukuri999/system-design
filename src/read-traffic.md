@@ -135,6 +135,16 @@ cols: Trap | Cure
 {plain} Somebody asks for things that do not exist | Remember also "not there", for a short time
 ::
 
+## The official words
+| They say | It means |
+| **Read heavy** | Far more reading than writing |
+| **Replication lag** | The copy is a little behind |
+| **N+1 problem** | One question for the list, and one more for each line |
+| **Negative caching** | Also remember "there is nothing" |
+| **Stale while revalidate** | Give the old copy now, fetch the new one behind it |
+| **Precomputation (materialized view)** | Work it out before anybody asks |
+| **Event driven invalidation** | A change sends a message, and the copy goes |
+
 ## In the interview
 ::steps Say it in this order
 Ask | How many reads for one write? How many per second at the peak? How old may it be? Is it the same for everybody?

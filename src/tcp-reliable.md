@@ -121,6 +121,13 @@ The ACK is sent by the operating system of the other machine. It means "the byte
 
 Together they can make each side wait for the other. Programs that send many small messages turn Nagle off with a setting called `TCP_NODELAY`.
 
+## The official words
+| They say | It means |
+| **Acknowledgement (ACK)** | "I have everything up to this byte" |
+| **Reordering** | Packets arrive in another order, and TCP sorts them |
+| **Byte stream** | TCP knows no messages, only one long row of bytes |
+| **Selective ACK (SACK)** | The receiver also says which later pieces it already has |
+
 !! TCP numbers every byte, confirms with ACKs, and resends after a timeout or after three duplicate ACKs.
 !! A TCP ACK only means the other machine's system has the bytes. For real safety I want an answer from the application, and requests that are safe to repeat.
 !! One lost packet blocks everything behind it on that connection. That is why HTTP/3 uses QUIC over UDP.

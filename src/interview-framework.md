@@ -188,6 +188,13 @@ cols: You hear | Think of
 
 > tip: Practise aloud|Take a well-known app, set a clock to 45 minutes, and explain it to the wall, with paper. Reading about it is only half. The words must have been in your mouth once.
 
+## The official words
+| They say | It means |
+| **High level design** | The large picture with all the boxes |
+| **Deep dive** | One part, looked at closely |
+| **Bottleneck** | The part that is full first |
+| **Trade off** | What you win and what you pay for it |
+
 !! Before I draw, may I ask a few questions about size and what matters most?
 !! I start with the simplest design that works, and then look what breaks first.
 !! I choose this because of ..., and the price for it is ...

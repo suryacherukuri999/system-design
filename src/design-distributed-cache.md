@@ -184,6 +184,15 @@ Program + library > Database: only on a miss
 | The whole cache | Without protection the database falls too. So limit the questions to it, and fill the cache slowly ([warming](cache-warming.html)) |
 | The memory is full | The oldest uses go. If too much goes too early, add machines |
 
+## The official words
+| They say | It means |
+| **Consistent hashing, hash slot** | Two ways to say which machine has a key |
+| **LRU eviction** | The longest unused goes first |
+| **Cluster map** | The list of which machine has what |
+| **Asynchronous replication** | The copy follows a moment later |
+| **Failover** | The copy takes over |
+| **Cache stampede** | A popular copy is gone, and all run to the database |
+
 !! "Memory decides the number of machines here: about 1 TB of entries, 48 GB usable each, so 20 machines plus a copy of each."
 !! "I use consistent hashing, so a new machine moves only its own share, about 5% of the keys, instead of nearly all of them."
 !! "On a miss the cache gives out a lease. That stops old values from being written back, and it lets only one caller go to the database."

@@ -257,6 +257,12 @@ curl -X POST https://httpbin.org/post \
      -d '{"title": "Dune"}'
 ```
 
+## The official words
+| They say | It means |
+| **Safe method** | It only reads and changes nothing: GET, HEAD |
+| **Persistent connection (keep-alive)** | The same connection is used for many requests |
+| **Payload** | The content in the body |
+
 !! GET, PUT and DELETE are idempotent, POST is not, so for payments I add an idempotency key.
 !! 4xx means the client must change something, 5xx means my side failed, and only 5xx and 429 are worth retrying.
 !! HTTP is stateless, so any server can take any request. I keep sessions in a shared store such as Redis.

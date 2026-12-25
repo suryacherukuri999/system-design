@@ -195,6 +195,16 @@ Alarm manager > Phone, chat
 | The phone company | A second one is used, and the chat as well |
 | The whole system | The tiny watcher in another place calls |
 
+## The official words
+| They say | It means |
+| **Pull, push** | The server fetches the numbers, or they are sent |
+| **Agent, scrape** | The small helper on each machine, and fetching from it |
+| **TSDB (time series database)** | A database for numbers over time |
+| **Cardinality** | How many different rows of numbers |
+| **Downsampling, retention** | Coarser with age, and gone at some time |
+| **Alert evaluator** | Checks the rules every minute |
+| **Silence, escalation** | Quiet for a while, and who is next if nobody answers |
+
 !! "Writes are many and append only, so points go through Kafka into a time series store. Recent data stays in memory, because the alerts read only the last minutes."
 !! "An alert has states: pending, firing, resolved. The 'for 5 minutes' avoids noise, and a stable alert name avoids duplicates."
 !! "Grouping and inhibition turn 800 alerts into one call. And an independent heartbeat tells me when the monitoring itself is dead."

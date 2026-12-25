@@ -131,6 +131,16 @@ Each write needs one trip to the followers and one write to the disk: within a c
 
 Everything goes through **one** leader. So large databases do not have one Raft group but thousands: one for each part of the data, with leaders spread over all machines (CockroachDB, TiKV).
 
+## The official words
+| They say | It means |
+| **Leader, follower, candidate** | The boss, those who copy, and one who wants to be boss |
+| **Log replication** | The leader passes every line on |
+| **Commit index** | Up to here more than half have it |
+| **Randomized election timeout** | Everybody waits a different time, so mostly only one stands up |
+| **Election restriction** | Only who has all the fixed lines can win |
+| **Joint consensus (membership change)** | The careful way to add or take away machines |
+| **Pre vote** | Asking first whether one could win, so that nobody is disturbed |
+
 !! Raft keeps the same list of commands on all machines. A leader adds lines, and a line counts when more than half have it.
 !! Each message carries the place and term of the line before, so differences are found and repaired.
 !! Only somebody with a complete enough list can win the election, so confirmed lines are never lost.

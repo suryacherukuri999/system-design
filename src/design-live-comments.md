@@ -96,7 +96,7 @@ The number of viewers works in the same way: every server reports its open lines
 [comments] video, time, nr, who, text
 7, 20:15:03, 8812, Ben, Goal!
 7, 20:15:03, 8811, Cara, Wow
-7, 20:15:02, 8810, Dan, Come on!
+7, 20:15:02, 8810, Dev, Come on!
 ::
 
 2,000 writes per second, questions only "for video 7, by time": a [wide-column store](cassandra-dynamo.html) with the video as the key. For a very hot video add the minute to the key (`7 + 20:15`), so that not everything lands on one machine.
@@ -151,6 +151,13 @@ Distributor Europe > Line servers Europe
 | A line server dies | Phones connect to another one and ask for everything after number 8812 |
 | The distributor loses a message | One comment of 2,000 is missing, nobody notices |
 | Everything is overloaded | Send fewer comments per second. The **video** itself must never suffer |
+
+## The official words
+| They say | It means |
+| **Fan out** | One comment goes to everybody who watches |
+| **Sampling** | With too many comments only some are shown |
+| **Room (channel)** | All who watch the same video |
+| **Batching** | Many reactions in one message |
 
 !! One comment goes to 50 servers and from there to 5 million lines. Two stages instead of one.
 !! Nobody can read 2,000 comments per second, so I choose about 3 for each viewer and save all of them.

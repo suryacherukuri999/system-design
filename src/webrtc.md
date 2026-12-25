@@ -113,6 +113,14 @@ Nearly all video services use the **SFU**. One more trick: each laptop sends its
 
 The whole service is built in [the video call design](design-zoom.html).
 
+## The official words
+| They say | It means |
+| **Peer-to-peer (P2P)** | Straight from one browser to the other |
+| **Signalling** | Exchanging the first facts through a normal server |
+| **SDP offer, answer** | The two letters with "this is what I can do" |
+| **NAT hole punching** | Both send at the same time, so both routers open the door |
+| **DTLS, SRTP** | The locks for the keys and for sound and picture |
+
 !! WebRTC sends sound and video directly between devices over UDP, because old packets are worthless in a call.
 !! A signaling server passes the notes, STUN tells me my public address, and TURN carries the traffic when no direct way works.
 !! For groups I use an SFU: everybody sends once, and the server forwards.

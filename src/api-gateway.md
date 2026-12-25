@@ -128,6 +128,16 @@ A large system uses all three. You do not build a gateway yourself: Amazon API G
 **Yes:** several services, and apps or partners from outside.
 **No:** one program. A normal [reverse proxy](proxies.html) is enough.
 
+## The official words
+| They say | It means |
+| **Authentication, authorization** | Who are you, and what may you do |
+| **SSL termination** | The lock is opened here, inside it goes on without |
+| **Request aggregation** | One call outside, several calls inside, one answer |
+| **Protocol translation** | REST outside, gRPC inside |
+| **North south, east west traffic** | In and out of the system, and between the services |
+| **Single point of failure** | The one part that stops everything, so run several |
+| **Kong, AWS API Gateway, NGINX** | Three that are often named |
+
 !! The gateway is the single front door: it ends encryption, checks the token, limits, routes and hides the services behind it.
 !! It asks who you are. Whether you may see this order is decided by the service that owns the order.
 !! It is in every way, so I run several copies without memory and keep business rules out of it.

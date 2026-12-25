@@ -128,6 +128,11 @@ cols: | Paxos | [Raft](raft.html)
 
 In an interview you do not have to draw Paxos. Say what it does, name the majority, and explain Raft if somebody wants details.
 
+## The official words
+| They say | It means |
+| **Ballot (proposal number)** | The number that decides who is newer |
+| **Livelock (dueling proposers)** | Two outbid each other for ever and nothing is decided |
+
 !! Paxos lets a group choose one value safely, even if messages are lost and some machines fail.
 !! First you ask for a promise with a number, then you ask for the vote. A majority in the second round decides.
 !! If a voter has already accepted a value, the next proposer must take that value. So a decision never changes.

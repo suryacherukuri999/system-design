@@ -186,6 +186,16 @@ Flight **and** hotel from two companies? Then there is no common transaction. Ho
 ## Sometimes it is wanted
 Airlines sell 184 tickets for 180 seats, because a few people never come. Hotels do it too. So ask in the interview: **strictly never**, or a controlled few more? For concerts and doctors it is "never".
 
+## The official words
+| They say | It means |
+| **Pessimistic locking (FOR UPDATE), deadlock** | Lock first. And two who wait for each other for ever |
+| **Optimistic concurrency control** | Save only if the version is still the same |
+| **Reservation (hold) with a TTL** | Kept for ten minutes, then free again |
+| **Exclusion constraint** | The database itself refuses overlapping dates |
+| **Fencing token** | A growing number, so that a late buyer is refused |
+| **Virtual waiting room** | A queue in front of the shop |
+| **Overbooking** | Selling a little more than there is, on purpose |
+
 ## In the interview
 ::steps Say it in this order
 What? | Fixed pieces or time spans? Is a little too much allowed?

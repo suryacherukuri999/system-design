@@ -207,6 +207,16 @@ Visitors > 180 cities
 | The control service | No new settings and no purges for a while. The files keep flowing |
 | An attack with 2 Tbit/s | It is spread over 180 cities. Each one gets 11 Gbit/s, and that is bearable |
 
+## The official words
+| They say | It means |
+| **PoP (edge)** | One of the many small places near the users |
+| **Anycast, GeoDNS** | One address in many places, or a near address for each |
+| **Origin shield (tiered cache)** | One more level in front of the origin |
+| **Purge (invalidation)** | Forget this copy now, everywhere |
+| **Cache key** | What counts as the same thing |
+| **TLS termination** | The lock is opened near the user |
+| **One hit wonder** | Asked for only once. Not worth a place on the disk |
+
 !! "Inside a location I use consistent hashing, so each object has one owner and the disks of all machines add up to one large cache."
 !! "Misses go to a regional shield first. It collapses them into one request, so the origin sees each object only once."
 !! "A purge is an entry in a numbered log. The edges do not search and delete, they compare the time of the entry with the time the object was stored."

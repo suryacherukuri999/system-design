@@ -247,6 +247,15 @@ Switch | For a moment stop writes, then the router points to the new machine
 Clean up | Delete the old part some days later
 ::
 
+## The official words
+| They say | It means |
+| **Horizontal partitioning** | The book word: the rows are shared out over machines |
+| **Celebrity problem (hot shard)** | One part gets far more work than the others |
+| **Resharding, rebalancing** | Cutting anew, and moving rows until it is even again |
+| **Cross shard query (scatter gather)** | Asking all parts and putting the answers together |
+| **Directory based sharding** | A list says where each key lives |
+| **Global secondary index** | An index over all parts by another column |
+
 !! I shard only when one machine cannot hold the data or take the writes. Before that: indexes, bigger machine, cache, read copies.
 !! The shard key needs many different values, even use, and it must be in most questions.
 !! With modulo, adding a machine moves nearly everything. With consistent hashing or fixed slots only a small part moves.

@@ -197,6 +197,17 @@ cols: You want | Take
 {plain} Once per hour is enough | A normal night job
 ::
 
+## The official words
+| They say | It means |
+| **Dataflow: source, operator, sink** | Where it comes from, what is done, where it goes |
+| **JobManager, TaskManager** | The head that plans, and the machines that work |
+| **Parallelism, key group** | How many side by side, and the parcels of keys they share |
+| **State backend (RocksDB)** | Where the numbers in between are kept |
+| **Idempotent, transactional sink** | Writing twice does no harm, or nothing counts until the end |
+| **Allowed lateness, side output** | How long late ones still count, and where the others go |
+| **Async I/O** | Asking another service without standing still |
+| **CEP (complex event processing)** | Finding patterns, like three wrong PINs and then a payment |
+
 !! Kafka keeps the events, Flink counts them per advert and minute by the time of the click.
 !! Every minute it saves a snapshot with the places in Kafka. After a crash it goes back there, so every click counts exactly once.
 !! Results are written as "advert 42, minute 12:05 = 41", so writing twice does no harm.

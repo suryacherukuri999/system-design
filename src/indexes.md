@@ -227,6 +227,13 @@ Check with EXPLAIN | Is it really used?
 Remove what nobody uses | The database counts how often each index was read
 ::
 
+## The official words
+| They say | It means |
+| **Composite index** | One index over several columns |
+| **Leftmost prefix rule** | An index on (a, b) helps for a, and for a with b, not for b alone |
+| **Secondary index** | Every index beside the one of the primary key |
+| **Full table scan** | Reading every row, because no index helps |
+
 !! An index is a B+ tree: wide and flat, so any row of a billion is about 4 pages away, and ranges are read along the linked leaves.
 !! For an index on two columns the order matters: equal first, then range or sorting. It works only from the left.
 !! Each index makes reading quicker and writing slower. I add them for real questions and check with EXPLAIN.

@@ -141,6 +141,17 @@ cols: | Distributed file system | Object storage
 
 Today most new systems take object storage, because nobody has to run it. The older way is still found in large data centres and in machines for scientific computing and AI training.
 
+## The official words
+| They say | It means |
+| **GFS, HDFS** | The system of Google, and the free one built after it (Hadoop) |
+| **Chunk (block)** | One piece of a file, 64 or 128 MB |
+| **Metadata server (NameNode)** | Knows which piece is where, but holds no pieces |
+| **Replication factor** | How many copies each piece has, mostly 3 |
+| **Rack awareness** | The copies stand in different racks, so one broken rack is no harm |
+| **Replication pipeline** | Each machine passes the copy on to the next |
+| **Data locality** | The work goes to the machine that has the data |
+| **Ceph, Lustre** | Two other systems of this kind |
+
 !! A name server keeps only the list of blocks. The data goes directly between the program and the data servers.
 !! Large blocks, three copies, one in one rack and two in another. Dead machines are noticed by missing heartbeats and repaired automatically.
 !! It is made for huge files that are written once and read from start to end, not for small files or changes in the middle.

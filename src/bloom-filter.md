@@ -162,6 +162,16 @@ row Together: 1:ok, 0, 1:ok, 1:ok, 0, 0, 1:ok, 0
 | How often? | [Count-min sketch](count-min-sketch.html) |
 | How many different ones? | [HyperLogLog](hyperloglog.html) |
 
+## The official words
+| They say | It means |
+| **Bit array** | A long row of zeros and ones |
+| **Hash functions (k)** | How many places each word marks |
+| **False positive rate** | How often it says "maybe" for something new |
+| **No false negatives** | A "no" is always true |
+| **Cache penetration** | Questions for things that do not exist. The filter stops them |
+| **Counting, scalable Bloom filter** | One that can delete, and one that can grow |
+| **One hit wonder** | Asked for only once. Not worth a place in the cache |
+
 !! A Bloom filter says "surely not" or "maybe". A "no" is always right, so I save the expensive look.
 !! 10 bits per thing give 1% false alarms, however long the things are.
 !! Nothing can be taken out. For that I take a counting filter or a cuckoo filter.

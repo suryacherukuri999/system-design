@@ -144,6 +144,15 @@ cols: | Good at | Think of
 
 Often you need none of them. If each event can be handled alone, a normal program that reads from the queue is enough. If numbers from last night are fine, take a [batch job](batch-stream.html).
 
+## The official words
+| They say | It means |
+| **Source, operator, sink** | Where it comes from, what is done, where it goes |
+| **Event time, processing time** | When it happened, and when it was seen |
+| **Tumbling, sliding, session window** | One after the other, overlapping, or until it is quiet |
+| **State backend (RocksDB)** | Where the numbers in between are kept |
+| **Checkpoint barrier** | A mark in the stream that makes a clean copy possible |
+| **Parallelism** | How many work side by side |
+
 !! A stream engine splits by key, keeps its memory beside the calculation, and saves photos of it for a crash.
 !! I count by the time of the event, and a watermark says when a window may be closed.
 !! Exactly once inside the engine is not enough. The target must also ignore doubles or take whole blocks.

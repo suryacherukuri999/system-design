@@ -244,6 +244,15 @@ Workers > Servers of the site: release
 | The Git server sends nothing | Every few minutes we ask: is there a commit without a run? |
 | A release stops in the middle | Old and new servers both work. The step is started again, or back |
 
+## The official words
+| They say | It means |
+| **Runner** | The machine that does one step |
+| **Artifact, dependency cache** | The finished package, and loaded parts kept for the next time |
+| **Ephemeral environment** | A fresh room for each run, thrown away afterwards |
+| **Webhook** | GitHub calls us when somebody saves |
+| **Canary, rollback** | A few users first, and back if it goes wrong |
+| **Secret masking** | Passwords are blacked out in the log |
+
 !! "The load is not requests per second, it is machine minutes. So the worker pool must grow and shrink with the day."
 !! "Steps form a DAG. When one is done, I mark it and queue the next ones in one transaction, and a sweeper finds what was lost."
 !! "Every job gets a fresh sandbox and short-lived secrets. The artifact is built once and the same one goes to every stage."

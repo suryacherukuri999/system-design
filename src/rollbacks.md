@@ -93,6 +93,14 @@ The rule for the night: **first back, then think.** Nobody writes good code at 2
 ### The machine can do it
 After each roll-out the pipeline watches for 10 to 30 minutes: errors, speed, orders. If one of them crosses its limit, it goes back by itself and tells the team. Take limits that react to real trouble, not to every small wave, otherwise nobody trusts it.
 
+## The official words
+| They say | It means |
+| **Immutable infrastructure** | A server is never changed, only replaced |
+| **Golden image (AMI)** | The ready picture that every new server starts from |
+| **Infrastructure as code (Terraform)** | The servers are written down like a program |
+| **Automated rollback** | A bad number, and it goes back by itself |
+| **Roll forward** | Not back, but quickly on to a repaired version |
+
 !! I never repair a running server. I start new ones from a numbered image and throw the old ones away.
 !! So the way back is simple: start the image from yesterday. It must still be on the shelf.
 !! A way back does not repair wrong data or sent emails. So I add to tables first and remove much later.

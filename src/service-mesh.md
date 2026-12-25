@@ -123,6 +123,15 @@ Somebody who can look after it? > Take a mesh: yes
 
 Known names: **Istio** (can do everything, much to learn), **Linkerd** (small and simple), and the built-in ones of the clouds.
 
+## The official words
+| They say | It means |
+| **Envoy, Istio, Linkerd** | The helper, and two well known meshes |
+| **mTLS (mutual TLS)** | Both sides show who they are |
+| **Traffic splitting** | 95 of 100 to the old version, 5 to the new one |
+| **Observability** | You can see from outside what goes on inside |
+| **East west traffic** | Calls between the services |
+| **Ambient mesh (sidecarless)** | One helper for each machine instead of one for each program |
+
 !! A mesh moves retries, encryption and measuring out of the services into proxies beside them. A control plane gives the rules.
 !! With mutual TLS both sides prove who they are, so I can say which service may call which.
 !! It costs some milliseconds, memory and knowledge, so it only pays with many services.

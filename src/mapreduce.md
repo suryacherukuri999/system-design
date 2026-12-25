@@ -171,6 +171,13 @@ cols: | MapReduce | Spark
 
 In interviews nobody wants you to program it. But the ideas are everywhere: cut the data, work side by side, bring equal keys together, avoid the network, repeat what failed.
 
+## The official words
+| They say | It means |
+| **Partitioner** | Decides which word goes to which adder |
+| **Data locality** | The work goes to the data |
+| **Hadoop, HDFS** | The free system, and its files |
+| **DAG (directed acyclic graph)** | A plan of many steps without a circle. Spark uses it |
+
 !! Map works on each piece alone, the shuffle brings equal keys together, reduce adds them up.
 !! The shuffle is the expensive part, so I add up early with a combiner, if the calculation allows it.
 !! One very frequent key makes one machine slow. I split it into several keys and add up in a second step.

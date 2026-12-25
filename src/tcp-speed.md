@@ -111,6 +111,12 @@ If the window is smaller than this, the pipe is never full. With an old 64 KB wi
 
 > note: Buffers that are too big|Routers with very large queues do not drop packets, they make them wait. Then loss comes late, and everything feels slow although nothing is lost. This is called **bufferbloat**.
 
+## The official words
+| They say | It means |
+| **Receive window (rwnd)** | The free room that the receiver reports |
+| **Zero window** | "I am full, please wait" |
+| **Congestion window (cwnd)** | The sender's own limit |
+
 !! The sender is limited by the smaller of two windows: the receiver's free space and what the network can carry.
 !! New connections start slow, about 14 KB in the first round trip, so I keep connections open and make the first answer small.
 !! For big transfers over long distance I use several connections in parallel, and large windows.

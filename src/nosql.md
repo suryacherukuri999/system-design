@@ -194,6 +194,14 @@ And one company may use both, each for its own part of the data.
 
 > warn: Three things people say that are not true|"SQL cannot grow": it can, with [copies](replication.html) and [sharding](sharding.html), and one good machine already takes thousands of writes per second. "NoSQL has no schema": it has one, but it is hidden in your program. "NoSQL is always quicker": only for the question it was built for.
 
+## The official words
+| They say | It means |
+| **Access pattern** | The questions the app will ask. The data is laid out for them |
+| **Denormalize** | Keep the same fact in several places, so that one read is enough |
+| **Embed, reference** | Put the small thing inside the big one, or only its number |
+| **Single table design** | All kinds of things in one table, found by clever keys |
+| **Schema on read** | The app, not the database, knows which fields to expect |
+
 !! I start with SQL. I choose NoSQL for a clear reason: huge write load, simple access by key, or a very flexible shape.
 !! In NoSQL I design from the questions. The partition key decides the machine, the sort key the order.
 !! Without joins I store copies on purpose, and I say how they are kept up to date.

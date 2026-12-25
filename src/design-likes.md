@@ -97,11 +97,11 @@ The list of changes comes out of the database itself ([change data capture](chan
 
 ::tables One second of a star's post
 [list of changes] post, change, how often
-9, +1, 20300 times
+9, +1, 20,300 times
 9, -1, 300 times
 op add up
 [one message] post, change
-9, +20000 !ok
+9, +20,000 !ok
 ::
 
 ::bars Changes of this one number, per second
@@ -190,6 +190,14 @@ Like service <> Numbers, last hearts
 | Redis | Numbers are read from the last saved copy, red hearts from the book. Slower, but right |
 | One star, one machine too hot | The servers keep this one number in their own memory for 5 seconds ([hot keys](hot-keys.html)) |
 | The guest book | The phone keeps the tap and sends it again later |
+
+## The official words
+| They say | It means |
+| **Idempotent toggle** | Twice "like" is still one |
+| **Sharded counter** | Ten small counters instead of one |
+| **Write behind (aggregation)** | Collect for a second, then save the sum |
+| **Eventual consistency** | The number may be a little old |
+| **Denormalized count** | The sum stands ready in the post |
 
 !! "I separate two questions. The count may be a few seconds old, but the user's own like must always be right."
 !! "The primary key is post plus user, and the client sends the wanted state, not plus one. So retries and double taps do no harm."

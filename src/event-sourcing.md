@@ -140,6 +140,15 @@ cols: | Event sourcing | [Event-driven](event-driven.html)
 
 **No:** simple data, a profile page, a small app. Often a normal table plus a table "changes" is enough.
 
+## The official words
+| They say | It means |
+| **Append only** | New lines are added, old ones are never changed |
+| **Replay** | Going through all the lines again to get the state |
+| **Optimistic concurrency** | Add only if nobody else has added since I looked |
+| **Compensating event** | A new line that corrects an old one |
+| **Audit trail (audit log)** | Who did what and when, complete |
+| **Crypto shredding** | Deleting the key, so that a person's data can never be read again |
+
 !! I store every change as an event that is never altered. The state is the result of applying them in order.
 !! The version number of the stream makes sure that two writers cannot both add the same next event.
 !! Reading goes through projections, long streams get snapshots, and a mistake is fixed with a new event.

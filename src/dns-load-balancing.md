@@ -125,6 +125,14 @@ Balancer USA > Server 3
 
 The other way to spread people over the world is one address in many places at once: [anycast](anycast.html).
 
+## The official words
+| They say | It means |
+| **Weighted routing** | 90% of the answers show the old place, 10% the new one |
+| **Geolocation routing** | The answer depends on the country of the visitor |
+| **Latency-based routing** | The answer is the region with the quickest way |
+| **GSLB (global server load balancing)** | Choosing between regions with the help of DNS |
+| **Failover record** | If the health check fails, the answer is the other region |
+
 !! DNS chooses the region, the load balancer in the region chooses the server.
 !! DNS reacts slowly, because answers are kept for the length of the TTL and sometimes longer.
 !! Round robin DNS alone has no idea who is alive or busy, so I add health checks.

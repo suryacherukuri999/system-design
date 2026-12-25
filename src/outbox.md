@@ -159,6 +159,15 @@ mark 20 60 al: dead since here
 - No: it does not matter if a message gets lost now and then: "somebody looked at this page".
 - No: the reader can simply look into the same database.
 
+## The official words
+| They say | It means |
+| **Transactional outbox pattern** | The change and the news are saved in one transaction |
+| **Dual write problem** | Saving in two places, and only one of them works |
+| **Message relay (publisher)** | Reads the box and sends the news |
+| **Polling, CDC (Debezium)** | Looking again and again, or reading the log of the database |
+| **Inbox (idempotent consumer)** | The list of numbers already done |
+| **Poison event** | One that breaks the sender each time. Put it aside |
+
 !! Saving and telling are two systems. I write the message into an outbox table in the same transaction, and a messenger sends it later.
 !! The message can come twice, so each receiver notes the numbers it has done, in the same transaction as the work.
 !! I watch the age of the oldest unsent message. It tells me at once when the messenger is dead.

@@ -150,6 +150,15 @@ Load balancer Mumbai > Servers Mumbai
 ## Adding servers by itself
 A load balancer goes well with **autoscaling**: when the servers are more than 60% busy for some minutes, start two more. When they are bored, stop some. New servers need a minute or two, so start early, and always keep a little spare.
 
+## The official words
+| They say | It means |
+| **Backend pool** | The group of servers behind the balancer |
+| **TLS termination** | The balancer opens the lock, so the servers need not |
+| **Failover** | The second balancer takes over by itself |
+| **High availability (HA)** | It goes on although one machine is gone |
+| **Connection draining** | A leaving server finishes its work but gets nothing new |
+| **Virtual IP** | The one address that everybody uses. It can move to another machine |
+
 !! I use a layer 7 load balancer for HTTP, with health checks, and keep the servers stateless so any of them can take any request.
 !! Least connections is safer than round robin when some requests take much longer than others.
 !! The balancer must not be a single point of failure, so it runs as a pair or as a managed service over several zones.

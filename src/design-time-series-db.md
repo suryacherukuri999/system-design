@@ -185,6 +185,14 @@ The machines answer for the newest hours, the block readers for everything older
 | Someone asks for everything | Limits: at most so many series and points per question, otherwise a clear error |
 | This whole system | It must not depend on what it watches. A tiny second one only watches the first |
 
+## The official words
+| They say | It means |
+| **Delta of delta, XOR (Gorilla)** | Store only what changed. 16 bytes become about 1.4 |
+| **Head block, WAL** | The newest hours in memory, and the notebook for them |
+| **Compaction** | Small files become large ones |
+| **Cardinality explosion** | Far too many rows because of one bad label |
+| **Downsampling** | Old numbers become coarser |
+
 !! "New points go to a write-ahead log and to memory. Every two hours the memory becomes one immutable block, cut by time."
 !! "A query first throws away blocks by time, then finds series through an inverted index of labels, and only then reads points."
 !! "Each point is written to three nodes and acknowledged by two. On read I merge the copies, because points never change."

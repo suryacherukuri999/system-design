@@ -132,6 +132,16 @@ cols: | Document | Relational
 
 Good for: products, articles, profiles, settings, forms. Not so good for: bookkeeping, and reports over everything.
 
+## The official words
+| They say | It means |
+| **JSON, BSON** | The form you read, and the packed form that MongoDB stores |
+| **Embedding, referencing** | Putting the thing inside, or only its number |
+| **Aggregation pipeline** | A question made of steps: filter, group, sort |
+| **Multikey index** | An index on a list, with one entry for each thing in it |
+| **Replica set** | One main copy, and others that can take over |
+| **Write concern** | How many copies must confirm a write |
+| **Couchbase, Firestore** | Two other document databases beside MongoDB |
+
 !! I put inside what is read together and has an end. I point to what grows without end or belongs to many.
 !! A change to one document is atomic. If I need many documents in one transaction, a relational database fits better.
 !! Flexible schema means that my program must cope with old and new forms.

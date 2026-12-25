@@ -169,6 +169,13 @@ note: old:4 was at the end, so it had to go
 
 Both steps take the same short time, whether there are 100 or 100 million keys. (This is also a favourite coding question.)
 
+## The official words
+| They say | It means |
+| **Consistent hashing, virtual nodes** | A ring on which each machine stands many times |
+| **Replication factor (N), W, R** | How many copies, how many confirm, how many are read |
+| **Vector clock** | Tells which change is newer, or that both are |
+| **Memtable, SSTable** | Sorted in memory, then a sorted file |
+
 !! Consistent hashing spreads the keys, each key has three copies in three buildings, and two of three must answer.
 !! Short failures are bridged by hinted handoff, long ones are repaired with Merkle trees.
 !! There is no boss. The machines tell each other by gossip who is alive.

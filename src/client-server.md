@@ -117,6 +117,13 @@ In this model only the client starts to talk. But what if a message for Anna arr
 
 The other extreme is a system without a middle, where everybody is client and server at once: [peer to peer](peer-to-peer.html).
 
+## The official words
+| They say | It means |
+| **Request, response** | The question of the client, and the answer of the server |
+| **Two tier, three tier** | App and database, or page, app and database apart |
+| **Presentation, business logic, data** | What you see, what is decided, what is kept |
+| **Stateless server** | It remembers nobody, so any server can answer |
+
 !! The client asks and shows, the server decides and keeps. The server never trusts what the client says.
 !! Three tiers: browser, server, database. Each can grow and change alone.
 !! Servers should be stateless, so any of them can answer the next request.

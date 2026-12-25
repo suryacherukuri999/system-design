@@ -136,6 +136,15 @@ cols: Structure | Best at
 {hot} **Hash table** | Only "find exactly this one". It has no order
 ::
 
+## The official words
+| They say | It means |
+| **Express lane (level)** | A quicker lane that jumps over many |
+| **Probability (coin flip)** | Chance decides how high each one stands |
+| **O(log n)** | Twice as many entries, only one step more |
+| **Range query** | From this one to that one, along the lowest lane |
+| **Sorted set (ZSET), memtable** | Where it is used: Redis, and LSM databases |
+| **Lock free** | Several threads at once without waiting. Easier here than in a tree |
+
 !! A skip list is a linked list in order, with express lines above it. Searching takes about 40 looks for a million entries.
 !! A coin decides how high an entry goes. So nothing must ever be rebalanced.
 !! Redis uses it for sorted sets, and adds jump widths so it also knows the rank.

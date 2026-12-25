@@ -135,6 +135,15 @@ Queue | Orders wait here
 Workers | As fast as the database can stand
 ::
 
+## The official words
+| They say | It means |
+| **Flash crowd (surge)** | Very many people at the same minute |
+| **Capacity planning, headroom** | How much we have, and how much is still free |
+| **Pre warming** | Machines and caches ready before the start |
+| **Load levelling** | A queue in front turns the peak into a flat line |
+| **Admission control (token bucket)** | Only so many may come in |
+| **Retry storm** | Everybody tries again and makes it worse |
+
 !! First I ask how high the peak is, how fast it comes and whether we know the time. Autoscaling takes minutes, a spike takes seconds.
 !! For a known event I scale ahead, warm the caches and use a waiting room, so the backend sees a rate that we have tested.
 !! If it is still too much I shed low priority work with 503 and Retry-After, and keep checkout alive.

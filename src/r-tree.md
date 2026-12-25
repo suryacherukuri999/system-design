@@ -172,6 +172,14 @@ cols: You have | Take
 {hot} A million moving cars | Grid or geohash in memory
 ::
 
+## The official words
+| They say | It means |
+| **MBR (minimum bounding rectangle)** | The smallest box around some things |
+| **Node split** | A full box becomes two |
+| **R* tree** | A version that puts things in again, for less overlap |
+| **Bulk loading (STR)** | Building it at once from sorted data |
+| **Nearest neighbour search** | The closest ones first |
+
 !! An R-tree puts a rectangle around each shape, and rectangles around groups of rectangles.
 !! The search is rough first, with rectangles, and exact only for the few that are left.
 !! For delivery zones I take PostGIS. It has this index built in.

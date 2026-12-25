@@ -139,6 +139,14 @@ Language model > Answer
 | Made only for this | Pinecone, Qdrant, Milvus, Weaviate | Very many vectors, very many questions |
 | A library | FAISS | You build everything yourself |
 
+## The official words
+| They say | It means |
+| **Cosine similarity, Euclidean distance** | Compare the directions, or how far apart the ends are |
+| **ANN (approximate nearest neighbour)** | Finds nearly the best ones, but very much quicker |
+| **Quantization** | Rounder numbers, so that more of them fit into memory |
+| **Chunk** | A piece of a long text with its own list of numbers |
+| **Metadata filter** | Search only among the rows of this customer or this year |
+
 !! An embedding turns meaning into numbers, and similar things lie close together.
 !! Exact search over everything is too slow, so I use an approximate index like HNSW and measure its recall.
 !! If the embedding model changes, all vectors must be calculated again.

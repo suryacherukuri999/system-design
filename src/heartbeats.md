@@ -110,6 +110,13 @@ So ask for **progress**, not only for life:
 3. "Dead" must be safe also when it was wrong: use [numbers against the old one](split-brain.html).
 4. Let the heartbeat stop when the real work stops.
 
+## The official words
+| They say | It means |
+| **Failure detection** | Finding out that somebody is gone |
+| **False positive** | Called dead, but only slow |
+| **SWIM** | Ask others to try too, before calling somebody dead |
+| **Liveness, readiness probe** | Is it alive, and can it take work already |
+
 !! Nodes send a small sign of life. If several are missing, the node is treated as failed.
 !! A short timeout finds failures quickly but gives wrong alarms. I take several intervals.
 !! Alive is not the same as working. I check progress too, not only the heartbeat.

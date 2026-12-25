@@ -241,6 +241,13 @@ The post service only saves and says "there is a new post". Lists, sizes and sea
 | Ben deletes a post | Mark it as deleted at once, tell the CDN to forget the photos, clean the lists later |
 | A whole region is down | Files and database have a copy in a second region ([more](multi-region.html)) |
 
+## The official words
+| They say | It means |
+| **Presigned URL** | A link that lets the phone upload the photo directly |
+| **Fan out on write, on read** | Put it into every list, or collect it when somebody looks |
+| **Thumbnail** | The small version of a photo |
+| **Explore (recommendation)** | Photos from people you do not follow |
+
 !! I separate two roads: the phone sends photos straight to object storage with a pre-signed address, and my servers only handle the small data about them.
 !! After the upload one event goes to Kafka, and three independent workers make the sizes, fill the follower lists and update the search index.
 !! I divide the data by user, and the post number contains the machine, so I find every post without a lookup table.

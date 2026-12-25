@@ -121,6 +121,15 @@ This is how [WebRTC](webrtc.html) works. If two homes cannot reach each other be
 
 **No:** nearly everything else. A shop needs one truth, quick answers, and somebody who is responsible. That is [client and server](client-server.html).
 
+## The official words
+| They say | It means |
+| **P2P (peer to peer)** | Everybody gives and takes, there is no boss |
+| **Tracker** | A small server that knows who has the file |
+| **Tit for tat** | You give to me, so I give to you |
+| **Free rider** | Takes and never gives |
+| **Flooding** | Asking everybody, who ask everybody |
+| **NAT traversal (STUN, TURN)** | Getting through the home routers |
+
 !! In peer to peer everybody takes and gives, so more users bring more capacity.
 !! The hard part is finding things. A distributed hash table does it in about log2(n) steps, without a centre.
 !! You trust nobody: every piece is checked with its fingerprint.

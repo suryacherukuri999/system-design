@@ -229,6 +229,14 @@ Kafka > Mail, hooks
 | An app of another firm | Its calls wait and are repeated. The till does not wait for it |
 | Redis | Pages come from the database, and each shop gets a smaller limit for a while |
 
+## The official words
+| They say | It means |
+| **Multi tenancy** | Many shops in one system |
+| **Tenant isolation** | One shop never sees the data of another |
+| **Shard key (shop ID)** | All of one shop lies together |
+| **Inventory reservation** | Kept until it is paid |
+| **Custom domain (SNI)** | Their own name, and the right certificate for it |
+
 !! "All shops share the same tables with a shop id in each row, and I shard by shop id into pods. Each pod is a full copy of the stack, so a failure hits only a few shops."
 !! "Against noisy neighbours I use limits per tenant, a waiting room for the shop with the sale, and a move to its own pod if it stays big."
 !! "Products are read all day, stock is written all day. So I keep them apart: products in caches, stock in one row per variant with a conditional update."

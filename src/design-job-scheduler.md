@@ -157,6 +157,16 @@ Then the others wait behind them. Cure: a queue for each customer (or group), an
 | The queue is full at 9:00 | More workers. Important tasks have their own queue |
 | The database is down | Replica takes over. Some seconds late, nothing lost |
 
+## The official words
+| They say | It means |
+| **Cron expression** | Five fields that say when |
+| **Leader election** | Only one looks for jobs that are due |
+| **Lease (visibility timeout)** | A job is yours for a while. No sign, and another one gets it |
+| **Timing wheel** | A round table with a slot for each second |
+| **At least once, idempotent** | It may run twice, so twice must do no harm |
+| **Heartbeat** | The worker says "still at it" |
+| **Misfire policy** | What to do with a job whose time was missed |
+
 !! Seeing that it is time and doing the work are two things. The clock only puts due tasks into a queue.
 !! A worker gets a task on loan and sends signs of life. No sign means somebody else gets it.
 !! So a task can run twice, and every task must be built to bear that.

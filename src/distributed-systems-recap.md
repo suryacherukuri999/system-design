@@ -143,6 +143,15 @@ cols: Problem | Tool
 ## Seeing into it
 Three eyes: [logs](logging.html) (what happened), [metrics](metrics.html) (how much, how quick), [traces](tracing.html) (the way of one request through all services). Without them you are blind in a system of twenty parts.
 
+## The official words
+| They say | It means |
+| **Quorum** | Enough copies agree, mostly more than half |
+| **Failure detection** | Finding out that somebody is gone |
+| **Linearizability** | As if there were only one copy |
+| **Conflict resolution** | Making one out of two different states |
+| **Fencing token** | A growing number that shuts an old leader out |
+| **Observability** | You can tell from outside what goes on inside |
+
 !! In a distributed system part of it can fail, and I cannot tell slow from dead. So everything has a time limit and is safe to repeat.
 !! I choose the consistency per feature: strong for the seat, eventual for the view count.
 !! For agreement I use a small group of 3 or 5 (ZooKeeper, etcd), not my own code.

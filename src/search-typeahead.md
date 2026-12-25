@@ -197,6 +197,16 @@ note: Very many searches begin with c (chicken, chocolate, cake), so c has a ser
 
 And Anna's **own** last searches? They lie on her phone and are simply mixed in at the top.
 
+## The official words
+| They say | It means |
+| **Tokenising, stemming, stop words** | Cut into words, make them alike, leave out "the" |
+| **Edit distance (fuzzy)** | How many letters must change |
+| **Relevance, reranking** | First a quick choice, then a careful order for the best |
+| **Scatter gather (coordinating node)** | One asks all shards and puts the answers together |
+| **Near real time (refresh)** | New texts are found after about a second |
+| **Trie, top k** | A tree of letters, with the best few kept at each |
+| **Debounce** | Ask only when the typing stops for a moment |
+
 ## In the interview
 ::steps Say it in this order
 Ask | What is searched, how much, how fresh? Suggestions too?

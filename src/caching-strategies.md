@@ -130,6 +130,13 @@ Is it hardly ever read? > Cache aside: no
 
 And always ask: **what if the cache is down?** With cache aside the program goes to the database by itself. With the others the cache stands in the way, so it needs a second machine.
 
+## The official words
+| They say | It means |
+| **Cache aside (lazy loading)** | The app asks the cache, then the database, and fills the cache itself |
+| **Stale data** | A copy that is no longer right |
+| **Dirty entry** | Changed in the cache, not yet saved in the database |
+| **Flush** | Saving the dirty entries |
+
 !! I start with cache aside and delete on change. It is simple, and a dead cache does not stop the app.
 !! Write through is always fresh but slow to write. Write back is quick but can lose the last changes.
 !! Before I choose, I ask how often it is read, how often written, and how much may get lost.

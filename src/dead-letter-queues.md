@@ -101,6 +101,14 @@ cols: Way | What happens | Price
 
 The first is usually the best.
 
+## The official words
+| They say | It means |
+| **Transient failure, permanent failure** | Gone after a while, or wrong for ever |
+| **Max receive count** | How many tries are allowed |
+| **Redrive (replay)** | Sending the repaired messages back |
+| **Exponential backoff** | Waiting longer after each try |
+| **Retention** | How long the messages are kept there |
+
 !! After a few tries a broken message goes to a dead letter queue, so that the good ones behind it can go on.
 !! Passing mistakes get more tries with longer pauses. Lasting ones go to the side at once.
 !! A dead letter queue needs an alarm, an owner and a safe way to bring messages back.

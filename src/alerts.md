@@ -121,6 +121,16 @@ wait 0: 1 minute
 
 And **look from outside**: a small robot in another place opens the page every minute, logs in and puts something into the cart. It also finds what no server knows about: a wrong [DNS](dns.html) entry, an expired certificate.
 
+## The official words
+| They say | It means |
+| **Threshold** | The line that must not be crossed |
+| **Severity** | Wake somebody up, or a ticket for tomorrow |
+| **On call, escalation** | Who is on duty, and who is next if nobody answers |
+| **Alert fatigue** | So many alarms that nobody looks any more |
+| **Black box, synthetic monitoring** | Testing from outside like a user |
+| **Dead man's switch (heartbeat alert)** | An alarm because the usual sign did not come |
+| **PagerDuty, Alertmanager** | Two well known tools |
+
 !! An alarm means that a person must do something now. Everything else is a ticket or a line on a screen.
 !! I ring for what users feel, and by how fast the error budget is being used up.
 !! One failure gives one call. And something outside watches the alarm system itself.

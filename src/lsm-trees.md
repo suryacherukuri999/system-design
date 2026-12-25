@@ -129,6 +129,16 @@ Every file may hold a part of the answer. So all files are read side by side, li
 | Work in the background | Little | A lot |
 | Used by | PostgreSQL, MySQL, Oracle | Cassandra, ScyllaDB, RocksDB, HBase |
 
+## The official words
+| They say | It means |
+| **LSM tree (log structured merge tree)** | The whole idea: write in memory, save sorted files, merge them later |
+| **SSTable (sorted string table)** | The sorted file on the disk, never changed again |
+| **WAL (write ahead log)** | The notebook that saves you after a power cut |
+| **Flush** | The full list in memory becomes a file |
+| **Size tiered, leveled** | Merge files of similar size, or keep levels without overlaps |
+| **Sparse index** | Only some keys are noted. From there it is a short look |
+| **RocksDB, LevelDB** | Two well known programs that work this way |
+
 !! An LSM tree never changes data in place. It writes to memory and a log, and then puts sorted files on disk.
 !! Reads look at the newest data first, and a Bloom filter skips the files that surely do not have the key.
 !! Compaction merges files in the background. I pay with extra writes to get quick reads and less space.

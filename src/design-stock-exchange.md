@@ -266,6 +266,11 @@ The engine never waits for a database. It puts each trade into a queue, and othe
 | A listener missed news | It sees a gap in the numbers and asks again |
 | Something is wrong and nobody knows what | Stop trading for this share. Better a pause than wrong trades |
 
+## The official words
+| They say | It means |
+| **Bid, ask, spread** | The best buyer, the best seller, and the gap between them |
+| **Circuit breaker** | Trading stops when prices fall too fast |
+
 !! The matching engine is one thread per symbol, with the order book in memory: sorted prices, and a first-in-first-out queue at each price.
 !! A sequencer gives every order one number. The engine is deterministic, so replaying the numbered log after a snapshot rebuilds exactly the same book.
 !! Only the matching path must be fast. Storing trades, updating accounts and sending market data happen behind a queue.

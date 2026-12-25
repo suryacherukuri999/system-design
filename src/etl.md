@@ -130,6 +130,14 @@ cols: | ETL | ELT
 ## Each night, or all the time?
 Reports for the morning: once a night is simple and cheap. If you need numbers that are a minute old, the same steps run all the time as a [stream](batch-stream.html): fetch from Kafka, clean, load. That costs more and is harder to repair. So ask first: "What would you do differently if the number were from one minute ago?"
 
+## The official words
+| They say | It means |
+| **Full load, incremental load** | Everything again, or only what is new |
+| **Staging area** | The place for raw data in between |
+| **Orchestration (Airflow)** | Starts the steps in order and again after a failure |
+| **Idempotent load** | Run twice, same result. Mostly by replacing one whole day |
+| **Data quality checks** | No empty names, no lost rows, no strange numbers |
+
 !! ETL fetches from many sources, cleans, and loads into one place. With strong warehouses I load raw first and clean there.
 !! Each job works on a fixed day and replaces that day. So it can run twice without damage, and I can repeat old days.
 !! Before anybody sees the report, I check the number of rows, doubles, empty values and whether the sum is believable.

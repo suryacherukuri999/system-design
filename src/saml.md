@@ -194,6 +194,14 @@ cols: | What for | Format | Where
 
 OAuth alone does not say who somebody is. OpenID Connect is built on top of it and adds exactly that. If you sell to companies, you will need both SAML and OpenID Connect.
 
+## The official words
+| They say | It means |
+| **SP initiated, IdP initiated** | You start at the app, or at the company page |
+| **Entity ID, ACS URL** | The name of each side, and the address where the letter goes |
+| **Replay attack** | Somebody sends an old letter again |
+| **JIT provisioning, SCIM** | The account is made at the first visit, or kept in step all the time |
+| **OIDC (OpenID Connect)** | The younger way, with JSON instead of XML |
+
 !! With SSO the application never sees the password. It gets a signed statement from the identity provider and then makes its own session.
 !! I check the signature with the key from the metadata, the audience, the time window, the request number, and that it was not used before. With a library.
 !! Leaving employees: short sessions, and SCIM to close accounts at once.

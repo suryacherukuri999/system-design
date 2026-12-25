@@ -204,6 +204,11 @@ Sender > Other servers#2
 | The search | Reading and sending go on. The indexer catches up later |
 | A whole data centre | Rows and texts have copies in another city, which takes over |
 
+## The official words
+| They say | It means |
+| **SMTP, IMAP** | How mail is sent on, and how it is read |
+| **Attachment deduplication** | A file sent to a hundred people is stored once |
+
 !! "Sending is asynchronous: store in Sent, queue a job, retry 4xx answers with growing waits for days, and return a bounce on 5xx."
 !! "Before I answer 250 the mail is stored on several machines, because from then on it is my responsibility."
 !! "Metadata rows are partitioned by user and sorted by time, bodies and attachments are in the object store, attachments once per content hash."

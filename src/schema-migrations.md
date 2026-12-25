@@ -120,6 +120,15 @@ On your laptop with 1,000 rows everything takes a second. So try each change on 
 
 > note: Databases without fixed columns|In [MongoDB](document-databases.html) you do not need a command for a new field. But then old and new forms lie side by side, and your **program** must understand both. The problem has moved, it has not disappeared.
 
+## The official words
+| They say | It means |
+| **Expand and contract (parallel change)** | Add the new, use both, then take the old away |
+| **Backfill** | Filling the new column in small steps |
+| **Access exclusive lock** | Nobody may read or write. It must be very short |
+| **Backward compatible** | The old code still works with the new table |
+| **Online schema change (gh-ost, pt-osc)** | A copy of the table is filled, then the names are swapped |
+| **Forward only** | No way back. The next change repairs it |
+
 !! During a roll-out two versions run, so every change of a table must fit both.
 !! I rename in steps: add the new column, write both, fill old rows in small bites, read the new one, remove the old one days later.
 !! Even a quick command can block everybody while it waits for a lock. So I set a short lock timeout.

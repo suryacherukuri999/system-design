@@ -238,6 +238,16 @@ Minute table > Shop's reports
 | Redis with the seen numbers dies | Its copy takes over. Double clicks that slip through are found at night |
 | A mistake in the counting program | Repair it, and count the raw notes of these days again |
 
+## The official words
+| They say | It means |
+| **Click stream** | All clicks as an endless row of events |
+| **Stream aggregation (Flink)** | Adding up while they come |
+| **Tumbling window, watermark** | One minute after the other, and "nothing older will come" |
+| **Idempotency (impression ID)** | One number for each shown ad, so a click counts once |
+| **Reconciliation** | Counted again at night from the raw clicks |
+| **Click fraud** | Clicks by machines or rivals |
+| **OLAP store** | A database for big questions about many rows |
+
 !! Raw events are the truth: I store every click unchanged, so any number can be computed again.
 !! Live numbers may be a little wrong, the bill may not. So a stream makes the dashboard and a nightly batch job makes the invoice.
 !! I remove duplicates with a click ID that is created and signed when the ad is shown, and I write totals instead of increments, so a retry does no harm.

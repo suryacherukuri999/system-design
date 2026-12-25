@@ -133,6 +133,16 @@ Channel stream 88 > Server 50
 Server 2 > 2,000 viewers: each
 ::
 
+## The official words
+| They say | It means |
+| **Fan out on write (push model)** | Put it into every list at once |
+| **Fan out on read (pull model)** | Collect it when somebody looks |
+| **Hybrid model** | Push for most, pull for the famous |
+| **Write amplification** | One post becomes millions of writes |
+| **Celebrity problem** | One person with millions of followers |
+| **Tombstone** | A note "deleted" instead of taking it out of every list |
+| **Backfill** | Filling the list of somebody who was away or is new |
+
 ## In the interview
 ::steps Say it in this order
 Ask | How many followers has a normal person, and the biggest? How often is it read, how often written?

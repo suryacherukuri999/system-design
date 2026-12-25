@@ -215,6 +215,14 @@ Two services, because they have different needs: the click service gets 100 time
 | One building is down | Servers, Redis and database stand in three buildings |
 | The make service is down | No new links for a moment. All old links still work |
 
+## The official words
+| They say | It means |
+| **Read heavy** | About a hundred clicks for one new link |
+| **301, 302 redirect** | "It moved for ever" (the browser remembers), or "for now" (each click comes to us) |
+| **Custom alias** | A short name that the user chooses |
+| **Expiry (TTL)** | The day after which the link is dead |
+| **Key generation** | How the short name is made without two being the same |
+
 !! It is a reading system, 100 clicks for each new link. So a CDN and Redis answer 98% before the database is asked.
 !! I count instead of hashing: servers take blocks of numbers from Redis, write them in Base62 with 7 signs, and mix them so that nobody can guess the next one.
 !! I answer with 302, because then a blocked or changed link works correctly at once.

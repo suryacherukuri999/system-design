@@ -123,6 +123,12 @@ Good for: backup, "make me a test copy of the real database", and moving into an
 | Photos, films, backups | [Object storage](object-storage.html) |
 | Many servers read and write the same folders | File storage, or a [distributed file system](distributed-file-systems.html) |
 
+## The official words
+| They say | It means |
+| **Attach, detach** | Plugging it into a server, and out again |
+| **SAN (storage area network)** | Disks in another box, reached over a very fast network |
+| **HDD, SSD** | The turning disk, and the one without moving parts |
+
 !! Block storage gives numbered boxes that can be changed one by one. That is why databases sit on it.
 !! IOPS × access size = throughput. For many tiny accesses the IOPS are the limit.
 !! A network volume survives the death of the server, but it lives in one zone and belongs to one server at a time.

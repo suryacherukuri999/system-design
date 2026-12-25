@@ -103,6 +103,16 @@ Errors all, the rest 1 of 20 | 0.03 TB a day | 30 | good
 ## Where to?
 Not into a file on the server: servers come and go, and nobody wants to open 200 of them. The program simply writes to its normal output (*stdout*), and a collector brings all lines to one place. That is the next lesson: [collecting logs](log-aggregation.html).
 
+## The official words
+| They say | It means |
+| **Structured logging (JSON)** | Fields instead of a sentence, so that a machine can search |
+| **Log level** | DEBUG, INFO, WARN, ERROR |
+| **Correlation ID** | One number for one call, in every line |
+| **PII redaction (masking)** | Names and cards are blacked out |
+| **Sampling** | Keep only a part of the harmless lines |
+| **Asynchronous logging** | The app does not wait for the disk |
+| **Retention** | How long the lines are kept |
+
 !! I write fields, not sentences: time, level, service, trace number, who, what, why.
 !! The trace number is in every line, so I find all lines of one request over all services.
 !! Never passwords, cards or tokens. And each error once, not in every layer.

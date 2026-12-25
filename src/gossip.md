@@ -111,6 +111,15 @@ So never use it for "exactly one gets it". For a second two can believe differen
 
 Three screws to turn: how often (each second), to how many (2 or 3), and after how long is somebody dead (10 seconds or more). More of each is quicker, but costs more messages or brings wrong alarms.
 
+## The official words
+| They say | It means |
+| **Epidemic protocol** | News spreads like a cold |
+| **Fan out** | How many are told in each round |
+| **Membership list** | Who belongs to the group and is alive |
+| **Anti entropy, rumor mongering** | Compare everything now and then, or pass on only the news |
+| **Convergence** | The moment when all know it |
+| **SWIM, indirect ping** | Ask others to try too, before calling somebody dead |
+
 !! With gossip each node tells a few random others what it knows, and after about log N rounds everybody knows it.
 !! It has no central place and each node sends the same small amount, so it works with thousands of nodes.
 !! It is only eventually consistent. For a decision that must be unique I use consensus.

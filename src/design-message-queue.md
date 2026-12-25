@@ -195,6 +195,15 @@ Copies ~> Old files
 | All readers for an hour | Nothing. The messages wait, 7 days if needed. Watch how far behind they are |
 | One customer with very many messages | One line is too full. Split the key, for example customer + number 0 to 9 |
 
+## The official words
+| They say | It means |
+| **Broker, partition, offset** | The machine, one row of messages, the place in it |
+| **Segment** | One file of that row on the disk |
+| **Consumer group, rebalance** | Readers who share the work, and sharing it anew |
+| **acks, ISR, high water mark** | How many copies confirm, who is up to date, up to where it may be read |
+| **Idempotent producer** | A repeated message is stored only once |
+| **Retention, log compaction** | How long it stays, or only the last value of each key |
+
 !! "The heart is an append-only file per partition. Sequential writes, the page cache and zero copy make it fast."
 !! "A write is confirmed when all in-sync replicas have it, and at least two must be in sync. Consumers only see what is safe."
 !! "I promise at least once, and order only inside a partition. Consumers must be able to handle a message twice."

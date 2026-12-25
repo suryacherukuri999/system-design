@@ -30,9 +30,9 @@ Room for swipes | 800 million × 50 bytes | 40 GB per day
 x: hour of the day
 y: swipes per second
 xt: 0, 6, 12, 18, 24
-yt: 0, 10=10000, 20=20000, 30=30000, 40=40000
-line swipes: 0 8, 3 2, 6 1.5, 9 4, 12 6, 15 5, 18 11, 20 25, 21 36, 22 30, 24 8
-mark 21 36 al: 9 in the evening
+yt: 0, 10000, 20000, 30000, 40000
+line swipes: 0 8000, 3 2000, 6 1500, 9 4000, 12 6000, 15 5000, 18 11000, 20 25000, 21 36000, 22 30000, 24 8000
+mark 21 36000 al: 9 in the evening
 ::
 
 So the servers must grow in the afternoon and shrink at night ([scaling](scaling.html)). The peak comes every day at the same time, so we do not wait for it: we add servers at 6 pm.
@@ -247,6 +247,14 @@ CDN > Phone
 | Ben blocks Anna | Take him out of her pile, hide the match, refuse messages, all at once |
 | A robot says yes to everybody | Free users get 100 yes per day, and swiping too evenly looks suspicious |
 | Stolen photos | Compare with known pictures, ask for a live photo of the face |
+
+## The official words
+| They say | It means |
+| **Geospatial index** | An index for places on a map |
+| **Race condition** | Both swipe at the same moment, and the match may be missed |
+| **Atomic operation** | Save and check in one step |
+| **Location privacy** | Show "about 3 km", never the exact place |
+| **Candidate generation** | Choosing the people who may be shown at all |
 
 !! The main point is the race: both answers of a pair go into one box in Redis, and saving and looking is one atomic step, so exactly one of the two finds the match.
 !! I find people with a geo index first, because that cuts 50 million down to a few thousand. Age, wishes and "already seen" come after that.

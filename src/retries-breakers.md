@@ -181,6 +181,13 @@ Retry | At most twice, with backoff and jitter, with the same key
 Fallback | Something useful instead of an error page
 ::
 
+## The official words
+| They say | It means |
+| **Retry amplification (retry storm)** | Every level tries again, and the load is many times bigger |
+| **Hedged request** | Ask a second machine if the first is slow, and take the quicker answer |
+| **Retry budget** | Only a small share of all calls may be second tries |
+| **Cascading failure** | One slow part takes the next ones down |
+
 !! Every call over the network gets a timeout. I retry only what may help, with backoff and jitter, and at one place in the chain.
 !! Before I retry something that changes data, it needs an idempotency key.
 !! When a service is clearly down, a circuit breaker answers at once and gives it time to recover.

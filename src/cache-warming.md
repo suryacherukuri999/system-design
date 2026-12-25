@@ -110,6 +110,15 @@ Cache => Real favourites thrown out
 | How many warmed entries were really read | Most of them. If only 5%, the list is bad |
 | How long the warm-up takes | Shorter than you can wait for a new server |
 
+## The official words
+| They say | It means |
+| **Preloading** | Filling the cache before the first user comes |
+| **Thundering herd** | Thousands of misses run to the database at the same moment |
+| **Request coalescing** | Many people with the same question wait for one answer |
+| **Predictive warming** | Guessing what will be asked, from what was asked before |
+| **Refresh ahead** | Renewing a popular copy shortly before its time is over |
+| **Readiness check** | A new server gets users only when its cache is warm |
+
 !! After a restart the cache is cold and everything hits the database. So I load the favourites before the server takes traffic.
 !! The list comes from yesterday's most asked keys, and I load them slowly.
 !! A new cache machine is empty as well. I let it take its share step by step.

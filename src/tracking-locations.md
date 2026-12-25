@@ -230,6 +230,16 @@ cols: Idea | How
 {plain} More copies | Good if there is more reading than writing, for example with restaurants
 ::
 
+## The official words
+| They say | It means |
+| **Geospatial index** | An index for places on a map |
+| **Proximity search** | What is near me |
+| **Stale location (TTL)** | A dot that has not moved for long is taken off |
+| **ETA** | When it will arrive |
+| **Map matching** | Putting a jumping dot back onto the road |
+| **Interpolation** | The picture moves smoothly between two real dots |
+| **Geofence (polygon)** | An area on the map that rings a bell when you enter it |
+
 ## In the interview
 ::steps Say it in this order
 Ask | Does it stand still, does it move, or both? How many, how often?

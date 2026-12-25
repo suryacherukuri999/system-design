@@ -134,6 +134,15 @@ Every one takes at most 12 KB. In analytic databases it hides behind a function:
 
 > tip: When not|If only a few thousand things are counted, take a normal set. If the number is on an invoice or in a law case, count exactly.
 
+## The official words
+| They say | It means |
+| **Cardinality estimation** | About how many different ones |
+| **Leading zeros** | A long row of zeros at the start is rare, so many must have come |
+| **Registers (buckets)** | Many small counters, so that luck evens out |
+| **Standard error** | About 0.81% in Redis with 12 KB |
+| **Harmonic mean** | A way to take the middle that is not fooled by one huge number |
+| **Merge** | Two of them make one, and nobody is counted twice |
+
 !! HyperLogLog counts how many different things there are, with 12 KB and less than 1% mistake.
 !! It looks at the longest row of zeros in the hash values. Long rows are rare, so they mean many visitors.
 !! Two counters are put together by taking the larger record in each box. So days and servers can be combined without counting anybody twice.

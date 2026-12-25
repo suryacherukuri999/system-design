@@ -116,6 +116,14 @@ cols: Number | Question | Good teams
 
 The interesting thing: quick teams also break **less**. Small changes are easier to understand, to test and to take back.
 
+## The official words
+| They say | It means |
+| **Artifact** | The finished package. The same one goes everywhere |
+| **Pipeline, stage** | The line of steps, and one of them |
+| **Trunk based development** | Small changes, all into one main branch, every day |
+| **Promotion** | The same package moves on to the next place |
+| **DORA metrics** | How often, how quickly, how many fail, how fast repaired |
+
 !! Every change goes through the same stations: build, test, pack once, try out, roll out.
 !! The same package goes through all worlds. Only the settings come from outside.
 !! Small changes many times a day are safer than one big change a month.

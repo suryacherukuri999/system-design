@@ -126,6 +126,15 @@ For really large streams take [Kafka](kafka.html).
 ## Redis or Memcached?
 Memcached can only do "key and text", but uses several threads. It is a good plain cache. In a new system nearly everybody takes Redis (or Valkey, its free sister), because of all the other kinds of values.
 
+## The official words
+| They say | It means |
+| **Persistence (RDB, AOF)** | A photo from time to time, or a line for each change |
+| **Eviction policy** | What is thrown out when the memory is full |
+| **Single threaded** | One command after the other, so nobody comes in between |
+| **Lua script** | Several commands as one step |
+| **Hash slot** | One of 16,384 boxes that are shared out over the machines |
+| **Pipelining** | Many commands sent together, without waiting for each answer |
+
 !! Redis runs one command after the other, so each command is atomic. That is perfect for counters, limits and locks.
 !! For a leaderboard I take a sorted set: adding, the top 10 and "my rank" are all under a millisecond.
 !! It is my quick copy. What must never get lost is in the real database.

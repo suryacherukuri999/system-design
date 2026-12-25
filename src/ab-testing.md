@@ -121,6 +121,16 @@ row Layer "search": test 3:warm, test 3:warm, test 3:warm, test 3:warm
 - **People talk to each other:** if Anna gets a new chat function and Ben does not, both are influenced.
 - **No difference is also an answer.** Then take the simpler one.
 
+## The official words
+| They say | It means |
+| **Control, treatment (variant)** | The old way, and the new way |
+| **Randomization unit** | What is shared out by chance, mostly the user |
+| **Primary metric, guardrail metric** | The number that decides, and those that must not get worse |
+| **Sample size, statistical power** | How many are needed to see the difference |
+| **p value, significance** | How likely such a difference is by luck alone. Under 5% counts |
+| **Sample ratio mismatch** | You wanted half and half and got something else. Stop |
+| **Novelty effect** | New things are clicked only because they are new |
+
 !! Two groups at the same time, one difference, one goal that I write down before the start.
 !! A hash of test name and user decides the group, and I count only people who have really seen the difference.
 !! I fix the time before and do not stop at the first good day, otherwise I find winners that are none.

@@ -157,6 +157,15 @@ App | API | Worker
 
 > tip: Before you say it is done|Plural nouns. Right status codes. Pages for every list. One error format. Idempotency keys on POST. Login and limits. A version in the address. Docs (OpenAPI).
 
+## The official words
+| They say | It means |
+| **Resource** | A thing with an address: /orders/42 |
+| **Endpoint** | An address together with a method, for example GET /orders |
+| **CRUD** | Create, read, update, delete |
+| **Nested resource** | A thing inside another: /users/7/orders |
+| **Filtering, sorting** | Choosing with words in the address: ?status=open&sort=date |
+| **Optimistic locking (ETag, If-Match)** | A change is refused if somebody else was quicker |
+
 !! I name things with plural nouns and let the HTTP method be the verb.
 !! For feeds I use cursor pagination, because offset gets slow and shows doubles when data changes.
 !! Every POST that costs money takes an idempotency key.

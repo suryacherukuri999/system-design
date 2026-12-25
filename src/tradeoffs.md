@@ -144,6 +144,15 @@ Say the price | "Writing gets more expensive. For stars with millions of followe
 - Never say "always" or "the best". Say "here" and "for this".
 - Then ask: "Does that fit what you have in mind?" It is a talk.
 
+## The official words
+| They say | It means |
+| **Latency, throughput** | How quick one is, and how many go through |
+| **Strong, eventual consistency** | Always right, or right a little later |
+| **Synchronous, asynchronous** | Wait for it, or go on |
+| **Normalization, denormalization** | Each fact once, or again on purpose |
+| **Vertical, horizontal scaling** | A bigger machine, or more machines |
+| **Stateful, stateless** | It remembers you, or anybody can answer |
+
 !! I take A, because here X matters more than Y. The price is Z, and we can live with it because...
 !! Different parts of one system may choose differently: a loose cart, a strict checkout.
 !! I start with the simple side, and I say at which number I would change to the other one.

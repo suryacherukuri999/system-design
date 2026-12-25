@@ -136,6 +136,15 @@ All want to change the **same row**, one after the other: about 1,000 per second
 
 The same design works for hotels (a room per **night** is the "seat"), flights, doctor's appointments and Airbnb.
 
+## The official words
+| They say | It means |
+| **Double booking** | Two people get the same seat |
+| **Reservation with a TTL** | Kept for ten minutes, then free again |
+| **Pessimistic, optimistic locking** | Lock first, or check at the end |
+| **Virtual waiting room** | A queue in front of the shop |
+| **Idempotent payment** | A second click does not pay twice |
+| **Read heavy** | Very many look, few buy |
+
 !! Ask and take in one step: UPDATE ... WHERE it is still free. 0 rows changed means somebody was quicker.
 !! A held seat has an end. So nobody has to clean up, and closed pages do no harm.
 !! For the rush I put a waiting room in front, so the database sees only as many people as it can serve.

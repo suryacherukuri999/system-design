@@ -209,6 +209,12 @@ cols: | Pessimistic | Optimistic
 
 > tip: Holding a seat for 10 minutes while the user pays|Never keep a database lock that long. Write it into the row: `status = 'held', held_until = 18:10`. When the time is over, the seat counts as free again.
 
+## The official words
+| They say | It means |
+| **Non repeatable read, phantom read** | The same row reads differently, or new rows appear |
+| **Snapshot isolation** | You see the data as it was when you began |
+| **Race condition** | The result depends on who is quicker |
+
 !! The default in PostgreSQL is read committed. For "read, think, write" I need more: one atomic UPDATE, SELECT FOR UPDATE, or a version number.
 !! MVCC keeps old versions of rows, so readers and writers do not block each other.
 !! Deadlocks are normal. The database stops one, I repeat it. Locking in the same order makes them rare.

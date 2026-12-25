@@ -159,6 +159,13 @@ Many systems use several at once: REST outside, gRPC inside, a WebSocket for the
 
 > tip: The short answer|Outside REST, inside gRPC, GraphQL when many screens differ a lot, a live connection only where something is really live, and a webhook when another company has news for you.
 
+## The official words
+| They say | It means |
+| **Resource** | A thing with an address, for example an order |
+| **N+1 problem** | One question for the list, then one more for every entry |
+| **Service definition (.proto)** | The file from which gRPC makes the code for both sides |
+| **Request-response, event-driven** | One asks and waits, or one tells and the others listen |
+
 !! My default is REST outside and gRPC between my own services. I add a live connection only where people really see things change.
 !! REST names things, RPC names actions. GraphQL lets the client name the fields.
 !! With webhooks I check the signature, answer quickly, and expect the same message twice.

@@ -164,6 +164,15 @@ Watch one number: **how old is the oldest message?** If it grows, the workers ar
 
 > warn: When not to use a queue|If the user needs the answer now ("is my password right?"), a queue only makes it slower and harder. Use it for work that may happen a moment later.
 
+## The official words
+| They say | It means |
+| **Asynchronous** | Nobody waits for the result |
+| **Decoupling** | Both sides may be slow, broken or new without the other noticing |
+| **Visibility timeout** | A taken message is hidden for a while. Without a "done" it comes back |
+| **Competing consumers** | Several workers at one queue, each message goes to one of them |
+| **Queue depth (backlog)** | How many messages are waiting |
+| **Dead letter queue (DLQ)** | The place for messages that fail again and again |
+
 !! I do only the needed part while the user waits, and put the rest into a queue. So peaks and failures do not reach the user.
 !! Most queues deliver at least once, so my workers must be idempotent.
 !! After some tries a message goes to a dead letter queue with an alarm, so one bad message does not block the others.

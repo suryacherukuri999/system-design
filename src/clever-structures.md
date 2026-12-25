@@ -141,6 +141,14 @@ cols: Question | Helper | Mistake
 {plain} Where do two copies differ? | Merkle tree | None
 ::
 
+## The official words
+| They say | It means |
+| **Probabilistic data structure** | Small and quick, but only nearly right |
+| **Cardinality (distinct count)** | How many different ones |
+| **Approximate** | Nearly right, with a known error |
+| **False positive, false negative** | Wrongly yes, or wrongly no |
+| **Error rate** | How often or how far it is wrong |
+
 !! A Bloom filter says "surely not" or "maybe". I ask it before I go to the disk.
 !! For counting different visitors I take HyperLogLog: 12 KB, less than 1% mistake.
 !! I say openly that these are estimates, and ask whether that is good enough here.

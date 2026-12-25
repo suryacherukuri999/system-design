@@ -115,6 +115,15 @@ Sender ~> Given up, please look: after 3 days
 | Your own services tell each other something | A [queue](queues.html). It is safer and in your hands |
 | You cannot be reached from outside | Ask regularly (polling) |
 
+## The official words
+| They say | It means |
+| **Callback URL** | The address that you give them |
+| **Provider, consumer** | The one who calls, and the one who is called |
+| **HMAC signature** | The seal made with a shared secret |
+| **Replay attack** | Somebody sends an old, genuine message once more |
+| **Retry with backoff** | They try again, and wait longer each time |
+| **Dead letter queue** | The place for calls that never got through |
+
 !! A webhook is an HTTP request in the other direction: they call my address when something happens.
 !! I check the signature, store the event, answer 200 at once, and do the work behind a queue.
 !! Events come at least once and in any order, so I remember their ids and look at versions.

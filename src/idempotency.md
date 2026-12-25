@@ -153,6 +153,13 @@ Queue | Worker | Table "done"
 
 > note: "Exactly once"|Nobody can promise that a message **arrives** exactly once. But "arrives at least once" plus "safe to do twice" has the same **effect** as exactly once. That is what people mean.
 
+## The official words
+| They say | It means |
+| **Naturally idempotent** | Safe by itself, for example "set the name to Anna" |
+| **Deduplication** | Noticing the second copy and leaving it out |
+| **Race condition** | Two copies arrive at the same moment, and both think they are first |
+| **Retention period** | How long the numbers are remembered |
+
 !! The client cannot know whether the request or only the answer was lost, so it must retry, and I must make the retry safe.
 !! The client sends one key per wish. I write the key with a unique constraint before I do the work, and I return the saved answer for repeats.
 !! At least once delivery plus an idempotent worker gives the effect of exactly once.

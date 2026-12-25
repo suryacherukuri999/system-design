@@ -189,6 +189,14 @@ The rule is: **the music must go on**.
 | A CDN city | The app takes the next city |
 | The counting | Events wait on the phone and in Kafka. Not one play is lost |
 
+## The official words
+| They say | It means |
+| **Prefetch, gapless playback** | The next song is loaded early, so there is no pause |
+| **Fractional index** | A song between 1 and 2 gets 1.5, so nothing else moves |
+| **Royalty** | Money for each play, so the count must be right |
+| **DRM licence** | The key for a locked song |
+| **Offline cache** | Songs that are kept on the phone |
+
 !! "The control path checks rights and returns a signed URL, the data path is the CDN. The hits are one percent of the songs and fit into every edge location."
 !! "Playlist items have positions with gaps, so an insert writes one row. Clients send changes, not whole lists, so offline edits merge."
 !! "Plays are money, so events carry an id, are kept raw, and count only after 30 seconds."

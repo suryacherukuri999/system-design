@@ -168,6 +168,15 @@ cols: You need | Take
 {app} The top ten | Sketch plus list, or split by song
 ::
 
+## The official words
+| They say | It means |
+| **Race condition (lost update)** | Two read 5, both write 6 |
+| **Atomic increment** | "Plus one" as one step in the database |
+| **Optimistic concurrency** | Write only if the number is still the one I saw |
+| **Reconciliation** | Count again at night from the real rows |
+| **Tumbling window** | One minute after the other, without overlaps |
+| **Heavy hitters (top k)** | The few that come most often |
+
 !! First I ask whether the count must be exact, whether it counts events or unique users, and which time window it covers.
 !! For hot counters I use sharded counters or aggregate per server for one second. The shown number is cached for two seconds.
 !! For billing every click has a unique ID, I deduplicate, and a nightly batch job over the raw events gives the final number.

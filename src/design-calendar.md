@@ -245,6 +245,16 @@ Push, mail > Phone
 | The mail service | The meeting is saved, the mail waits in the queue |
 | One database machine | Its copy takes over. Only the people on it wait some seconds |
 
+## The official words
+| They say | It means |
+| **Recurrence rule (RRULE)** | "Every Monday" as one line instead of a thousand rows |
+| **Exception (override)** | Only this one Monday is different |
+| **Time zone, DST** | Keep the local time and the zone, not only UTC |
+| **Free busy query** | When has everybody time |
+| **Interval overlap** | Two meetings touch if each begins before the other ends |
+| **RSVP** | Yes, no or perhaps |
+| **Sync token** | "Give me what changed since this" |
+
 !! "A series is one rule plus exceptions. I expand it only for the range on the screen, and precompute the next months."
 !! "Single events are stored in UTC. A series keeps local time and the zone name, so 9 o'clock stays 9 o'clock when the clocks change."
 !! "I shard by user, so a week view hits one shard. Each guest gets a small copy through a queue, with a version number."

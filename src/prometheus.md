@@ -203,6 +203,16 @@ cols: You need | Take
 {hot} Exact bills, "who logged in when" | No Prometheus. It looks only every 15 seconds. Use [Kafka](kafka.html) or a database
 ::
 
+## The official words
+| They say | It means |
+| **Cardinality** | How many different rows of numbers |
+| **rate, irate, increase** | How quick, how quick just now, how much in all |
+| **Grouping, inhibition, silence** | One mail for many, the big alarm hides the small ones, quiet for a while |
+| **Pending, firing** | Bad, but not for long enough yet. And now it calls |
+| **Head block, WAL** | The newest numbers in memory, and the notebook for them |
+| **Remote write (Mimir, Thanos)** | Sent on to a store for years |
+| **Relabeling** | Changing or dropping labels on the way in |
+
 !! Every service exposes /metrics, Prometheus scrapes it every 15 seconds, Grafana shows it and Alertmanager routes the alarms.
 !! I keep labels bounded: route template, method, status. Never a user ID, because each value makes a new time series.
 !! I alert on symptoms like error rate and p95 latency, with a duration, so a short peak does not wake anybody.

@@ -143,6 +143,15 @@ The order service writes the order into its database and **then** publishes. If 
 - **Harder to follow:** nobody sees in one place who reacts to an event. Give each event an id and [trace](tracing.html) it.
 - **No answer:** if you need a result now ("is the card valid?"), call the service directly.
 
+## The official words
+| They say | It means |
+| **Publisher, subscriber** | Who speaks, and who listens |
+| **Fan-out** | One message becomes many copies |
+| **Ephemeral, durable** | Only those who listen now get it, or it is kept for later |
+| **Consumer group** | Several workers that share one subscription |
+| **Consumer lag** | How far a listener is behind |
+| **Schema evolution** | New fields without breaking old listeners |
+
 !! In a queue each message goes to one worker. In pub/sub every subscription gets its own copy.
 !! The publisher does not know its readers, so a new team can sign up without a change in the order service.
 !! I ask two things about every product: does it keep messages while a reader is away, and what order does it promise?

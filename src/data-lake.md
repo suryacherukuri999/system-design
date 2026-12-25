@@ -139,6 +139,15 @@ New **table formats** (Delta Lake, Apache Iceberg, Hudi) put a small diary besid
 
 **Take a lake** for very much data of all kinds, for AI training, and to keep raw data for years. **Do not** take one for 50 GB of neat tables. There a normal database is enough.
 
+## The official words
+| They say | It means |
+| **Raw zone, curated zone** | As it came, and cleaned |
+| **Bronze, silver, gold (medallion)** | The same idea in three steps |
+| **Data catalog (Glue, Hive metastore)** | The list of what is there and who owns it |
+| **Partitioning** | Folders for each day, so that less must be read |
+| **Small files problem, compaction** | Too many tiny files, and merging them |
+| **Data swamp** | A lake in which nobody finds anything |
+
 !! A lake keeps everything raw and cheap in object storage. The form is decided when reading.
 !! I store Parquet, in folders by day, and in three zones: raw, clean, ready.
 !! Without owners and a catalogue it becomes a swamp. And for safe changes I need a table format such as Iceberg.

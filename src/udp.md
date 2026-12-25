@@ -104,6 +104,12 @@ It also joins the connection hello and the encryption hello into one round trip,
 - Keep a message under about 1,200 bytes. If it does not fit in one packet it is cut up, and losing one part loses all of it.
 - Home routers forget UDP conversations after about 30 seconds of silence, so long ones send a small sign of life.
 
+## The official words
+| They say | It means |
+| **Connectionless** | No greeting before, no goodbye after |
+| **Best effort** | It tries, but it promises nothing |
+| **Jitter** | The packets arrive at uneven times |
+
 !! I use UDP when fresh data is worth more than complete data: calls, live games, metrics.
 !! For money, files and messages I use TCP, because every byte must arrive.
 !! HTTP/3 runs on QUIC over UDP: it builds reliability per stream, so one loss does not stop the others.

@@ -108,6 +108,16 @@ Before that comes the better question: which lines has nobody read in the last t
 ## Who may read it?
 Everything lies in one place now, which is also nice for thieves. So: log in with your own name, each team sees its own services, sensitive parts only for a few, and it is written down who has searched for what. Lines for the auditors go to a store where nobody can change them.
 
+## The official words
+| They say | It means |
+| **Centralized logging** | All lines of all servers in one place |
+| **Shipper (agent), collector** | Reads the lines on each server, and gathers them |
+| **Fluent Bit, Logstash** | Two well known tools for that |
+| **Parsing, enrichment** | Cutting into fields, and adding facts like the region |
+| **ELK stack, Loki** | Elasticsearch, Logstash and Kibana, or the cheaper one from Grafana |
+| **Buffer (Kafka)** | Holds the lines when the store is slow |
+| **Hot tier, cold tier** | New and quick, or old and cheap |
+
 !! An agent on each machine reads the lines and sends them on, a queue catches the wave, then they are cleaned and stored.
 !! Elasticsearch indexes every word: quick but big. Loki indexes only labels: cheap, but you must know the service and the time.
 !! New lines lie on quick disks, old ones in cheap storage. And the shop never waits for the log system.

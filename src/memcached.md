@@ -129,6 +129,16 @@ cols: Point | Memcached | [Redis](redis.html)
 
 Speed is **not** the difference, both are about equally fast. Some large sites use both.
 
+## The official words
+| They say | It means |
+| **Slab allocator (slab class, chunk)** | Memory in drawers of fixed sizes, so that it never crumbles |
+| **LRU** | The longest unused goes first, in each drawer |
+| **Ketama (consistent hashing)** | The app itself knows which server has the key |
+| **CAS (check and set)** | Save only if nobody was quicker |
+| **Cache stampede** | A popular copy is gone, and all run to the database |
+| **Soft expiry** | Renew it a little early, while the old copy still answers |
+| **Multi get** | Many keys in one question |
+
 !! I need only get and set, and everything can be made again from the database. So Memcached is enough.
 !! The client finds the server by consistent hashing. The servers know nothing of each other.
 !! If a cache server dies, I only have to protect the database from the wave.

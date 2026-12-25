@@ -155,6 +155,16 @@ cols: Point | Leader asks all (2PC) | Step by step (saga)
 {good} Where? | Inside databases | Between services
 ::
 
+## The official words
+| They say | It means |
+| **Coordinator, prepare phase** | The one who asks all, and the first question |
+| **Choreography, orchestration** | Each reacts to the news, or one conductor tells them |
+| **Compensating transaction** | The step that undoes an earlier one |
+| **TCC (try, confirm, cancel)** | Reserve, then take it, or let it go |
+| **Transactional outbox** | The change and the news in one transaction |
+| **Dual write problem** | Saving in two places, and only one of them works |
+| **CDC (Debezium)** | Reads the log of the database and sends the news |
+
 ## In the interview
 ::steps Say it in this order
 Avoid | Could these data live in one database?

@@ -133,6 +133,14 @@ cols: Tool | Answers
 {tcp} [Bloom filter](bloom-filter.html) | "Is it perhaps in there?" No proof, sometimes wrong
 ::
 
+## The official words
+| They say | It means |
+| **Root hash** | One short number for everything below |
+| **Merkle proof (audit path)** | The few neighbours that prove a block belongs to it |
+| **Data synchronisation** | Sending only the blocks that differ |
+| **Data integrity** | Nothing was changed |
+| **Git, Dynamo, Bitcoin** | Three that use it |
+
 !! A Merkle tree hashes the blocks, then the hashes, up to one root. Equal roots mean equal data.
 !! To find a difference I go down only where the hashes differ. For a million blocks that is about 40 hashes.
 !! It also gives short proofs: with a few hashes beside the path I can show that something belongs to the root.

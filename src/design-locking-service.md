@@ -173,6 +173,14 @@ Program with library > Storage checks ticket
 | A slow disk at the leader | Every line waits for the disk. So these machines get their own quick SSDs, and nothing else runs there |
 | Our whole service | Programs keep what they have for a few seconds, then stop. So use locks only where they are really needed |
 
+## The official words
+| They say | It means |
+| **Consensus (Raft)** | More than half must have it |
+| **Keepalive (session)** | The sign that renews the time |
+| **Watch** | "Tell me when it is free" |
+| **Herd effect, fair queue** | All wake up at once, or only the next one |
+| **Chubby, etcd, ZooKeeper** | Three that are often named |
+
 !! "The state is tiny, so I keep it in memory and replicate it with Raft over five nodes in three zones. A lock counts only after a majority has it."
 !! "Locks belong to a session with a lease of 15 seconds. The client stops itself after 10, so it always gives up before the server gives the lock away."
 !! "The log index is my fencing token. It only grows, and the storage refuses writes with an older token."

@@ -169,6 +169,12 @@ Learn | A test for it, and a check on settings. Nobody is blamed | write-up
 
 First make it work again, **then** search for the cause. A good screen and a written plan help with that: [screens and plans](dashboards-runbooks.html).
 
+## The official words
+| They say | It means |
+| **RED method, USE method** | For services: rate, errors, duration. For machines: use, waiting, errors |
+| **SLI, SLO** | What is measured, and the goal for it |
+| **Correlation ID (trace ID)** | One number that ties everything of one call together |
+
 !! For each service I watch traffic, errors, latency (p50, p95, p99) and how full it is.
 !! Metrics say that something is wrong, traces say where, logs say why. The trace id ties them together.
 !! I wake people for what users feel, not for a busy processor.

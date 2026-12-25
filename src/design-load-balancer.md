@@ -178,6 +178,14 @@ Settings (etcd) ~> Clever row (L7)
 | The settings store | Everything stays as it is. Nothing can be changed for now |
 | An attack with millions of connections | The quick row throws away most of it, before anything expensive happens ([limits](rate-limiting.html)) |
 
+## The official words
+| They say | It means |
+| **VIP (virtual IP)** | One address that several machines can take over |
+| **ECMP, anycast** | Routers spread the calls over many balancers |
+| **DSR (direct server return)** | The answer goes straight to the user, not back through it |
+| **Connection draining** | No new calls, the old ones may finish |
+| **Sticky session** | The same user comes to the same server |
+
 !! "I use two layers. L4 balancers spread packets by consistent hashing, behind them L7 balancers terminate TLS and route by path."
 !! "With direct server return the large responses bypass the L4 layer, so a few small machines can carry a million requests per second."
 !! "If more than half of the servers fail the health check, I distrust the check and send traffic to all of them."

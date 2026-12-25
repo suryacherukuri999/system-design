@@ -169,6 +169,16 @@ GET /rides?limit=20&after=.. || login, only my own
 
 Five lines, five minutes. More detail only for the call that is the hard one: here the reservation.
 
+## The official words
+| They say | It means |
+| **Resource, endpoint** | The thing, and the address where it is asked for |
+| **Safe, idempotent** | Changes nothing, or changes nothing more the second time |
+| **Status code** | 200, 201, 400, 401, 403, 404, 409, 429, 500 |
+| **Cursor pagination** | Go on after the last one, not "page 7" |
+| **Optimistic concurrency (ETag, If-Match)** | Save only if nobody was quicker |
+| **Long running operation (202)** | "I have it", and an address to ask how far it is |
+| **Backward compatible** | Old apps go on working |
+
 !! The user comes from the token, never from the body.
 !! POST gets an idempotency key, because phones send things twice.
 !! For lists I use a cursor, because page numbers get slow and slip when new entries arrive.

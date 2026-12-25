@@ -148,6 +148,11 @@ PostgreSQL^orders, payments > Elasticsearch^search: changes
 
 > warn: Each one costs you|Every further database must be watched, backed up, updated and kept in step. A small team is happiest with one. PostgreSQL alone can also do documents (JSON), simple search and vectors.
 
+## The official words
+| They say | It means |
+| **NoSQL** | All the kinds that are not tables with SQL |
+| **OLTP, OLAP** | Many small quick changes, or few big questions about everything |
+
 !! I start with a relational database and name the reason when I take something else.
 !! I choose by the questions: how do I look things up, how much is written, must it be exact?
 !! Search engines and caches are copies. One database stays the original.

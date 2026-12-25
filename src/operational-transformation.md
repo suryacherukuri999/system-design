@@ -122,6 +122,13 @@ cols: | Operational transformation | [CRDT](crdts.html)
 
 For a new project most people take a ready CRDT library today. For the interview question "[design Google Docs](realtime-updates.html)" both answers are good, as long as you can explain **why** the number must be corrected.
 
+## The official words
+| They say | It means |
+| **Transform function** | The rule that does the shifting |
+| **Revision number** | Which state somebody has seen |
+| **Pending operation** | Sent, but not yet confirmed |
+| **Convergence, intention** | All end with the same text, and it is what each one meant |
+
 !! In OT an edit is an operation such as "insert S at 3". Before I apply yours, I adjust its position for what I did in the meantime.
 !! A central server gives all operations one order, so only two sides ever have to be compared.
 !! CRDTs give each letter a fixed name instead. They need no server but more memory.

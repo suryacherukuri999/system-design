@@ -155,6 +155,15 @@ Orders service: may Anna see order 42? +> 200 and the order: her order
 ## Where to keep it in the browser
 Best: a cookie with these three marks. `HttpOnly`: scripts cannot read it. `Secure`: only over HTTPS. `SameSite=Lax`: other sites cannot use it to send requests in your name (that attack is called **CSRF**). Do not keep tokens in localStorage, because every script on the page can read them.
 
+## The official words
+| They say | It means |
+| **Authentication (AuthN)** | Who are you? |
+| **Authorization (AuthZ)** | What may you do? |
+| **MFA (multi-factor authentication)** | Two different proofs, for example password and phone |
+| **RBAC, ABAC, ACL** | Rights by role, by facts such as country or time, or by a list on each thing |
+| **Least privilege** | Everybody gets only the rights they need |
+| **Deny by default** | What is not allowed is forbidden |
+
 !! Authentication asks who you are, authorization asks what you may do. The gateway checks the first, each service checks the second.
 !! I use access tokens of about 15 minutes with a refresh token, so a stolen one is soon useless.
 !! Passwords are stored with a salt and a slow hash such as argon2, never encrypted and never plain.

@@ -163,6 +163,16 @@ Millions of rows per day, never changed much, always asked by user and time: a [
 | Settings database is slow | Cache the settings for some minutes |
 | A team sends the same thing 1,000 times by mistake | The number stops it, and a limit per team |
 
+## The official words
+| They say | It means |
+| **APNs, FCM** | The post services of Apple and Google |
+| **Template** | The text with empty places for the names |
+| **User preferences, opt out** | What somebody wants to get, and what not |
+| **Priority queue** | The login code goes before the advertising |
+| **Deduplication** | The same message is not sent twice |
+| **Exponential backoff, dead letter queue** | Wait longer each time, and put aside what never works |
+| **Quiet hours** | Nothing at night |
+
 !! Each way has its own queue and workers, so a broken email company does not slow down push messages.
 !! Login codes have their own fast road that adverts can never fill.
 !! The queue delivers at least once, and the message number makes sure nobody gets it twice.

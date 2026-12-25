@@ -165,6 +165,16 @@ cols: Way | Good | Careful
 
 **Error budget:** 99.9% also means that 0.1% **may** go wrong. With 10 million requests a month, 10,000 may fail. Is there budget left? Then bring out new things. Is it used up? Then first make it stable.
 
+## The official words
+| They say | It means |
+| **Redundancy** | More than one of every important part, so that one may break |
+| **Failover** | The spare part takes over, without a person |
+| **Uptime, downtime** | The time it works, and the time it does not |
+| **SPOF** | Short for single point of failure: the part that takes everything down with it |
+| **In series, in parallel** | One after the other, so every part must work. Or side by side, so one is enough |
+| **Chaos engineering** | Breaking parts on purpose, to see if the rest holds |
+| **Disaster recovery** | The plan for the day when a whole region is gone |
+
 !! I look for every part that exists only once and double it, in different buildings.
 !! Parts in a row multiply their failures, parts side by side protect each other.
 !! New versions go out step by step (canary), so that a mistake hits few users and can be taken back.

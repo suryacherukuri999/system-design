@@ -157,6 +157,15 @@ scale: log
 
 > warn: A number is not a lock|Even if nobody can guess `/orders/8f3a...`, always check on the server whether this user may see the order. See [security](security.html).
 
+## The official words
+| They say | It means |
+| **Snowflake ID** | Time, machine and counter in 64 bits |
+| **Sortable by time** | The newer one has the bigger number |
+| **Clock skew** | The clock of a machine goes back, and numbers could come twice |
+| **Ticket server (range allocation)** | Hands out numbers in blocks |
+| **Base62** | Digits, small and large letters, for short names |
+| **Index locality** | New rows lie together, so the index stays quick |
+
 !! With one database I simply let it count. With many servers I take UUID v7 or a Snowflake number.
 !! Numbers sorted by time are friendly to the index, because new rows land at the end.
 !! Snowflake depends on the clock. If it jumps back, the machine must wait.

@@ -210,6 +210,11 @@ Read a plan from the inside out: the line that is moved in the most runs first. 
 | Quick alone, slow with many users | Waiting for locks or a free connection | Shorter transactions, a pool |
 | 100 small questions for one page | N+1 | One [JOIN](joins.html) |
 
+## The official words
+| They say | It means |
+| **Query optimizer (planner)** | Thinks of several ways and takes the cheapest |
+| **Execution plan** | The chosen way, step by step |
+
 !! The database parses the SQL, the planner picks the cheapest plan with the help of statistics, and the executor runs it, page by page, from memory if possible.
 !! For a slow query I start with EXPLAIN ANALYZE. I look for a full scan over a large table and for wrong guesses.
 !! I use a connection pool, because opening a connection costs several round trips and memory in the database.

@@ -219,6 +219,14 @@ People of one call may sit on different signal servers. "Ben is muted" goes thro
 | The meeting database | Running calls do not notice. Its copy takes over |
 | The company network forbids UDP | The app goes through a [TURN server](webrtc.html), a bit slower |
 
+## The official words
+| They say | It means |
+| **SFU (selective forwarding unit)** | A server that passes each picture on |
+| **MCU** | A server that makes one picture out of all. Dear |
+| **FEC (forward error correction)** | Extra pieces, so that a lost one can be worked out |
+| **STUN, TURN** | Find my address outside, or go through a server in between |
+| **Active speaker detection** | Who is speaking now gets the large picture |
+
 !! "I separate signaling and media. Control messages use websockets, media goes over UDP to a forwarding server near the people."
 !! "Each client uploads three sizes once. The server forwards only what is on the screen and fits the line, it never re-encodes."
 !! "Audio has priority. When the line gets weak I reduce video step by step, down fast and up slowly."

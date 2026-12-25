@@ -125,6 +125,11 @@ Do people look at their own data? > Eventual: no, likes
 
 You choose it **for each piece of data**, not for the whole system. A shop: stock strict, the profile per session, "others also bought" sometime.
 
+## The official words
+| They say | It means |
+| **Linearizability (strong consistency)** | As if there were only one copy |
+| **Tunable consistency (W, R, N)** | You choose how many copies must answer |
+
 !! A consistency model is a promise about what a reader can see after a write.
 !! I choose it per feature: strong for money and stock, read-your-writes for profiles, eventual for likes.
 !! Strong consistency costs waiting time, and it stops working for some users when the network is cut.

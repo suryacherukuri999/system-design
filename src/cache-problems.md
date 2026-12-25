@@ -161,6 +161,12 @@ Nothing found | Do I remember that too?
 Cache dead | Does the database survive?
 ::
 
+## The official words
+| They say | It means |
+| **Cache stampede (thundering herd, dogpile)** | A popular copy runs out, and thousands ask the database at once |
+| **Cache penetration** | Questions for things that do not exist pass the cache every time |
+| **Cache avalanche** | Very many copies run out together, or the whole cache is gone |
+
 !! Against a stampede: only one request fetches, the others wait or get the old value.
 !! I add jitter to every TTL, so that entries do not end together.
 !! I always say what happens when the cache is down: limit the requests, serve a simple answer, protect the database.

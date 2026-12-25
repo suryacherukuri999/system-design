@@ -173,6 +173,15 @@ cols: Way | Good | Bad
 {good} [Put together](design-google-docs.html) | Both changes stay | Much work to build
 ::
 
+## The official words
+| They say | It means |
+| **Source of truth, derived data** | The one that is right, and what is made from it |
+| **CDC (WAL, binlog)** | Every change is read from the log of the database |
+| **Consumer lag** | How far the second store is behind |
+| **External versioning** | An older change can never overwrite a newer one |
+| **Snapshot, backfill** | First everything once, then only the changes |
+| **Reindex, alias switch** | Build a new one beside it, then change the name over |
+
 ## In the interview
 ::steps Say it in this order
 Where? | Name all places with the same data, and which one is the truth

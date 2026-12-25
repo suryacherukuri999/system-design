@@ -121,6 +121,14 @@ All facts | about 100 TB | 100 | good
 | Blocks nobody has read for 90 days into cold storage | A quarter of the price or less |
 | Keep only some old versions | "All of the last 30 days, then one per week" |
 
+## The official words
+| They say | It means |
+| **Chunking** | Cutting a file into pieces |
+| **Delta sync** | Only the changed pieces are sent |
+| **Metadata service** | Knows which pieces make which file |
+| **Conflict copy** | Two changed it at once, so both are kept |
+| **Long polling, push notification** | How the other devices hear of a change |
+
 !! I cut files into blocks and name each block by its content. So only changed blocks travel, and the same content is stored once.
 !! Blocks first, then the list of blocks. So there is never a file with a hole.
 !! If two people changed the same version, I keep both and let them decide.

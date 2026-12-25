@@ -162,6 +162,13 @@ Name the weak spots | What breaks first, and what you would do | 5 min
 
 More about this in [the interview lesson](interview-framework.html).
 
+## The official words
+| They say | It means |
+| **High-level design (HLD)** | The large parts and the arrows between them. This is what the interview is about |
+| **Low-level design (LLD)** | The inside of one part: classes, methods, data structures |
+| **Architecture** | The way the parts are put together |
+| **Component** | One part of the system, for example a cache or a database |
+
 !! System design means choosing the parts, saying what each one does, and explaining how they work together under load and when something breaks.
 !! I start with what the system must do and how well it must do it, because without that no design is right or wrong.
 !! Every part I add solves one problem and brings a new one, so I say both.

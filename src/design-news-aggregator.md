@@ -173,6 +173,14 @@ Readers > Page service
 | The vector search | Doubles are not found for a while. Two cards instead of one, nothing worse |
 | The own lists | The page shows "important now" and the lists of the country |
 
+## The official words
+| They say | It means |
+| **RSS feed** | A list of the newest texts that a site offers |
+| **Polling, conditional GET** | Ask again and again, and "only if it changed" |
+| **Near duplicate (SimHash)** | The same news with a few other words |
+| **Trending** | Rising fast, not only much read |
+| **Freshness decay** | Points shrink with age |
+
 !! "Only 12 articles per second come in, so all heavy work, like topics, clustering and embeddings, happens at write time."
 !! "I group articles into stories: exact match first, then near duplicate hashing, then embedding similarity within a time window."
 !! "The page has a shared block for breaking news and a personal list. So breaking news is one cache update, not 80 million."

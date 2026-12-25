@@ -112,6 +112,14 @@ cols: | What it is | Take it for
 {app} [Cache](caching.html) | An answer in memory for a short time | The same request again and again
 ::
 
+## The official words
+| They say | It means |
+| **Precomputed** | Worked out before anybody asks |
+| **Aggregate** | A number made of many rows, like a sum |
+| **Stale** | Not renewed yet, so a little old |
+| **CDC (change data capture)** | Every change is passed on as a message |
+| **Read model** | A form of the data made only for reading |
+
 !! A materialized view stores the result, a normal view only the query.
 !! The question is always freshness: how old may the answer be, and who refreshes it?
 !! A full refresh is simple and right. An incremental one is cheap but must handle corrections, late and double events.

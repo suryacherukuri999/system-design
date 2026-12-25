@@ -100,6 +100,16 @@ Set the limits **before** you start: "errors at most twice as many, answers at m
 
 > note: Canary is not an experiment|A canary asks: "Is it broken?" An [A/B test](ab-testing.html) asks: "Do people like it more?" It runs for weeks and needs half of the users.
 
+## The official words
+| They say | It means |
+| **Canary release** | A few users first, then more and more |
+| **Sticky routing** | The same user stays with the same version |
+| **Baseline** | The old version, to compare with |
+| **Error rate, p99 latency** | The two numbers that are watched first |
+| **Automated canary analysis** | A program compares and decides |
+| **Statistical significance** | Enough users, so that it is not only luck |
+| **Argo Rollouts, Flagger** | Tools that do it by themselves |
+
 !! A canary gets 1 percent of the users first. I compare it with the old version at the same time, and only then give it more.
 !! Each user stays with one version, chosen by a hash of the user's ID.
 !! I set the limits before, and besides errors and speed I look at orders, because some mistakes make no error.

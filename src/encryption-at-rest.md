@@ -194,6 +194,15 @@ cols: What happens | Does it help?
 
 So it never replaces rights, login and alarms. Rights decide who may ask. Encryption makes sure that whoever goes around the question gets nothing.
 
+## The official words
+| They say | It means |
+| **AES 256** | The usual lock |
+| **KMS (key management service)** | The strong box for keys |
+| **DEK, KEK** | The key for the data, and the key that locks this key |
+| **Key rotation** | New keys from time to time |
+| **Disk, database, field level** | Lock the whole disk, the files of the database, or single columns |
+| **Deterministic encryption** | The same text always looks the same, so it can be searched |
+
 !! Everything at rest is encrypted, that is one switch. For passport and card numbers the app also encrypts the field, so the database never sees them.
 !! I use envelope encryption: a data key per record or customer, locked by a main key that never leaves the KMS.
 !! Encryption at rest helps against stolen disks and backups. It does not help against a stolen login or a hacked server.

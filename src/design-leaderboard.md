@@ -220,6 +220,13 @@ Line servers > Viewers
 | A wrong result must go | Send a new event "round 77 does not count", and set the player's number again |
 | The final has just ended | Freeze the list, count everything once more from the stored results, then announce the winner |
 
+## The official words
+| They say | It means |
+| **Sorted set (ZSET)** | A list in Redis that is always in order |
+| **Tie breaking** | Same points, and who is first |
+| **Sharding by score** | Each machine holds one range of points |
+| **Approximate rank** | "You are about number 40,000" |
+
 !! I use a Redis sorted set: writing a score, the top ten and one player's rank each take about log n steps.
 !! If one machine is not enough I split by score range, not by player, because then a rank is the local rank plus the size of the higher machines.
 !! For live viewers I collect the changes for half a second and send one packet down a tree of WebSocket servers.

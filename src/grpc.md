@@ -157,6 +157,14 @@ Layer 7 balancer +> Server 2: call 2, 4, 6
 
 The fix: a layer 7 balancer that understands HTTP/2, or a client that knows all servers and takes turns by itself.
 
+## The official words
+| They say | It means |
+| **Protocol Buffers (protobuf)** | The language of the contract, and the small binary form of the data |
+| **Bidirectional streaming** | Both sides send whenever they like, over one connection |
+| **Deadline propagation** | The time that is left travels along to the next service |
+| **Interceptor** | Code that runs around every call: login, logging, measuring |
+| **Transcoding** | A door that turns normal JSON requests into gRPC |
+
 !! Inside the system I use gRPC: small messages, a strict contract, deadlines and streaming. Outside I offer REST.
 !! In Protobuf the numbers matter, not the names. I add new fields with new numbers and never reuse old ones.
 !! gRPC needs a layer 7 load balancer, because it keeps one long connection.

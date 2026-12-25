@@ -111,6 +111,16 @@ But careful: the robot needs a limit. "Restart at most two servers in ten minute
 ## After it is over
 When it works again, the team writes one page: what happened when, why, what helped, what will we change? Without "who is guilty?". Whoever is afraid tells only half, and then the same thing happens again.
 
+## The official words
+| They say | It means |
+| **Overview, drill down** | The large picture first, then click into one part |
+| **Panel, heatmap** | One picture on the board, and one that shows by colour |
+| **Annotation** | A mark on the curve: here a new version went out |
+| **Runbook (playbook)** | What to do, step by step, at night |
+| **Incident, mitigation** | Something is broken, and first the bleeding is stopped |
+| **MTTR (mean time to recovery)** | How long until it works again |
+| **Post mortem (blameless)** | Written afterwards: what happened and what we change, blaming nobody |
+
 !! My screen has what users feel at the top, below it what the service depends on, and the machines at the bottom.
 !! Each alarm links to a page with clear steps: look here, if this then do that, then call these people.
 !! First stop the pain, then look for the reason. Steps that repeat are done by a program, with a limit.

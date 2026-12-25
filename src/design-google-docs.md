@@ -157,6 +157,13 @@ Only one server may be responsible at a time, otherwise there would be two order
 | Two servers believe they own the document | The lease, and a number in the diary that only one can write |
 | Somebody deletes everything | Old version from the diary |
 
+## The official words
+| They say | It means |
+| **Collaborative editing** | Several people write in one text at once |
+| **Presence (cursor)** | Where the others are in the text |
+| **Conflict resolution** | Making one text out of two changes |
+| **Snapshot, revision log** | The text at one moment, and all the changes since |
+
 !! Everybody types locally at once and sends only the change. One server per document puts all changes in one order.
 !! OT corrects the places when something has happened in between. A CRDT gives each letter a fixed name instead.
 !! I save changes in a diary and now and then a snapshot. That also gives old versions.

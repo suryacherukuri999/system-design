@@ -124,6 +124,16 @@ Three rules: say before what you expect, have a button to stop, and sit next to 
 | Dead letters that nobody reads | Data is lost, only quietly |
 | A plan B that was never tried | It is broken, too |
 
+## The official words
+| They say | It means |
+| **Fault tolerance** | It goes on although a part is broken |
+| **Resilience** | It comes back quickly after a blow |
+| **Graceful degradation** | A simpler page instead of no page |
+| **Load shedding** | Saying no to some, so that the others get an answer |
+| **Backpressure** | Telling the sender to go slower |
+| **Chaos engineering, game day** | Breaking parts on purpose, to practise |
+| **Invariant** | A rule that must hold at every moment, like "never below zero" |
+
 !! "First I say what must never be wrong, even in a failure, and what may degrade. Payments and permissions fail closed, recommendations just disappear."
 !! "Every remote call gets a timeout, a small number of retries with jitter, a circuit breaker and a fallback."
 !! "Most outages come from changes. So I roll out slowly, and a jump in errors rolls back by itself."

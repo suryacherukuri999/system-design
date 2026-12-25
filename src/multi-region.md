@@ -202,6 +202,15 @@ cols: Setup | Who writes | A write takes | Lost if a region fails | Difficult?
 
 Grow in this order: one region with good backups, then copies for reading, then a second region that is ready, and only then writing everywhere.
 
+## The official words
+| They say | It means |
+| **Active passive, active active** | One region waits, or all of them work |
+| **GeoDNS, latency based routing** | Each user is sent to the quickest region |
+| **Warm standby, pilot light** | A small copy runs, or only the data is there |
+| **Conflict resolution (last write wins, CRDT)** | What to do when both regions changed it |
+| **Geo partitioning, data residency** | People's data stays in their own region, as the law wants (GDPR) |
+| **Split brain, fencing** | Two regions both think they lead, and how to stop one |
+
 ## In the interview
 ::steps Say it in this order
 Why? | Far people, whole region, or the law

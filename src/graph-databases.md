@@ -141,6 +141,17 @@ A singer with 80 million followers is one node with 80 million lines. Every walk
 
 **No,** for simple lists, for sums over everything, for very many writes. And if you only need **one** step ("who are Anna's friends?"), a normal table with an index is perfectly fine. Even large social networks store their friendships in simple tables with a cache.
 
+## The official words
+| They say | It means |
+| **Property graph** | Points and lines that both carry facts |
+| **Label** | The kind of a point, like Person or Film |
+| **Traversal, hop** | Walking along the lines. One line is one hop |
+| **Index free adjacency** | Each point knows its neighbours, so no search is needed |
+| **Cypher, Gremlin** | Two languages for asking a graph |
+| **Knowledge graph** | Facts about the world as points and lines |
+| **Graph partitioning** | Cutting a graph over machines, which is hard |
+| **Neo4j, Neptune** | Two well known ones |
+
 !! In a graph database relationships are stored as real things, so following one costs the same in a small and in a huge graph.
 !! It shines when I walk several steps: recommendations, fraud rings, permissions.
 !! Hard parts are splitting the graph over machines and nodes with millions of lines.

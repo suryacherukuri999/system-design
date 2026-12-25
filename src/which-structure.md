@@ -185,6 +185,12 @@ dot 86 8 [hot] r: question
 ::
 More: [vector databases](vector-databases.html).
 
+## The official words
+| They say | It means |
+| **Append only log** | Only write at the end. The quickest way to write |
+| **WAL (write ahead log)** | The notebook that is written first |
+| **Space complexity, time complexity** | How much memory, and how many steps |
+
 !! The question decides about the structure: one key, a range, a word, a place, or only "about how many".
 !! B-tree for reading and ranges, LSM tree for very much writing. That is the main difference between Postgres and Cassandra.
 !! Exact counting of a billion visitors needs gigabytes. HyperLogLog needs 12 KB and is less than 1% off.

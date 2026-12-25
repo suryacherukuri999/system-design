@@ -201,6 +201,15 @@ Make it one form > shop.com/shoes#1
 
 And pages that are only **nearly** the same (one other date at the top)? SHA-256 gives a totally different number. For this there are special fingerprints, SimHash and [MinHash](minhash.html), which stay similar when the text is similar.
 
+## The official words
+| They say | It means |
+| **Deduplication window** | How long the seen numbers are remembered |
+| **Content defined chunking (rolling hash)** | Cuts a file where its content says so, not every 4 MB |
+| **Reference count** | How many still use this piece |
+| **Canonical URL (normalisation)** | Many ways to write one address become one |
+| **Near duplicate** | Almost the same. SimHash or MinHash finds it |
+| **Effectively once** | It may come twice, but it counts once |
+
 ## In the interview
 ::steps Say it in this order
 Where from? | Network, queue, people

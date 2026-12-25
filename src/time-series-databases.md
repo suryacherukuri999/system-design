@@ -138,6 +138,16 @@ So **never** use something as a label that has endless values: user number, emai
 
 Take one for: [monitoring](metrics.html), sensors, prices, energy meters. Not for orders or users.
 
+## The official words
+| They say | It means |
+| **Chunk (block)** | The numbers of some hours together in one piece |
+| **Delta of delta** | Only the change of the change is stored |
+| **XOR compression (Gorilla)** | Only the bits that differ from the last number are stored |
+| **Rollup (downsampling)** | Old numbers become one number an hour or a day |
+| **Retention** | How long numbers are kept |
+| **Cardinality** | How many different rows of numbers there are |
+| **InfluxDB, Prometheus, TimescaleDB** | Three well known ones |
+
 !! Time-series data is only added, asked by time, and loses its value with age. The database uses all three.
 !! It cuts by time, packs neighbours tightly, thins out old data and drops whole boxes.
 !! The number of series is the danger. I never put user ids into labels.

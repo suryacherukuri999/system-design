@@ -222,6 +222,15 @@ Night check > Wallets, book
 | The bank | Loading and paying out wait. Sending between people goes on |
 | The risk check | Small sums go through, large ones wait |
 
+## The official words
+| They say | It means |
+| **Double entry ledger** | Each payment is two lines whose sum is zero |
+| **Idempotency key** | A second click does not pay twice |
+| **Pessimistic lock, lock ordering** | Lock both accounts, always the smaller number first |
+| **Hold (money in transit)** | Left here, not yet arrived there |
+| **Saga (compensation)** | The step that gives the money back |
+| **Reconciliation** | Compare our book with the bank every day |
+
 !! "The balance and two ledger entries change in one ACID transaction, with a conditional update, so nobody can spend the same money twice."
 !! "I always lock the wallet with the smaller id first. That prevents deadlocks when two people pay each other."
 !! "For loading I charge first and credit second, for withdrawals I debit first and send second. So a failure never creates money."

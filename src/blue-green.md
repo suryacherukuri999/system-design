@@ -101,6 +101,15 @@ cols: Good | Not so good
 {plain} You want to test in the real surroundings | Much lies in the memory of the servers
 ::
 
+## The official words
+| They say | It means |
+| **Idle environment** | The one that waits |
+| **Traffic switch (cutover)** | One change in the load balancer, and all go to the new one |
+| **Smoke test** | A quick look at the most important things |
+| **Connection draining** | Open calls may finish on the old one |
+| **Shared database** | Both use the same one, so changes must fit both |
+| **Instant rollback** | Switch back, that is all |
+
 !! I prepare the new version on a second set of servers, test and warm it up, and switch everybody at the load balancer.
 !! The way back is the same switch, so it takes seconds, as long as the database still fits the old version.
 !! Everybody moves at once. If that is too risky, I start with a canary.

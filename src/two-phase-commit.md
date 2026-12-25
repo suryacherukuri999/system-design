@@ -141,6 +141,13 @@ cols: Situation | Better
 {tcp} The two rows could live together | Put them into **one** database, then you need none of this
 ::
 
+## The official words
+| They say | It means |
+| **Prepare phase, commit phase** | "Can you?" and then "do it" |
+| **Blocking protocol** | Those who said yes must wait with their locks until they hear more |
+| **Recovery log** | What each side wrote down before it spoke |
+| **3PC (three phase commit)** | One more round against the waiting. Rarely used |
+
 !! Two-phase commit: first everybody promises, then the coordinator writes down the decision. That line in the log is the commit point.
 !! Its weakness: whoever has said yes must wait, with locks held, if the coordinator dies.
 !! Inside a database with shards I accept it, with a coordinator made of several machines. Between services I take a saga.

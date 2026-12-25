@@ -112,6 +112,15 @@ lane Write :: 0-3.5 waits:dim; 3.5-5 visible for all:ok
 | Counters, sets, texts | CRDT |
 | Sorting events for people to read | Normal time, a few ms do not matter |
 
+## The official words
+| They say | It means |
+| **Clock skew** | The difference between two clocks |
+| **Happens before (causality)** | One thing could have caused the other |
+| **Concurrent** | Neither knew of the other |
+| **Logical clock** | A counter instead of a time |
+| **Total order, partial order** | Everything in one row, or only some pairs in order |
+| **TrueTime** | Google's clock that also says how wrong it may be |
+
 !! I do not trust clocks to decide who was first. Two machines can differ by many milliseconds.
 !! The easiest order comes from one leader that counts.
 !! If several places can write, version lists show me real conflicts, and then I merge or ask the user.

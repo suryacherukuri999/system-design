@@ -129,6 +129,16 @@ Very many writes, too much data for one machine, several countries, and you know
 
 Do **not** take it for a small shop, for bookkeeping, or when new questions come every week.
 
+## The official words
+| They say | It means |
+| **Sparse** | A row holds only the columns it really has |
+| **Query first design** | One table for each question, even if facts are stored twice |
+| **Replication factor** | How many copies there are, often 3 |
+| **Tunable consistency** | Each question says how many copies must answer |
+| **Memtable, SSTable** | The list in memory, and the sorted file on the disk |
+| **Upsert** | Insert or overwrite, without looking first |
+| **Bigtable, Cassandra, HBase** | Three well known ones |
+
 !! The partition key says which machine, the clustering key says which order. A good read touches one partition.
 !! I start with the questions and make one table for each. Data is stored several times on purpose.
 !! With three copies I write and read with quorum, so I always see the newest value and one machine may fail.

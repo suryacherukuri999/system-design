@@ -183,6 +183,19 @@ cols: You have | Take
 {hot} Only "give me the value for this key" | [DynamoDB](dynamodb.html), [Redis](redis.html)
 ::
 
+## The official words
+| They say | It means |
+| **BSON, ObjectId** | The packed form it stores, and the number it gives each document |
+| **Embedding, referencing** | Put it inside, or only its number |
+| **Subset, bucket, computed pattern** | Only the newest inside, many readings in one, a ready sum |
+| **WiredTiger** | The part that puts it on the disk |
+| **Compound, multikey, 2dsphere index** | Several fields, lists, places on a map |
+| **Covered query** | The index alone can answer |
+| **Primary, secondary, election** | The main copy, the others, and choosing a new one |
+| **Read preference** | Which copy may answer |
+| **Chunk, balancer** | A piece of the data, and what moves it to keep things even |
+| **Scatter gather** | Without the shard key all shards must be asked |
+
 !! What is read together goes into one document. What grows without end gets its own collection.
 !! Orders are written with majority, so an "ok" survives the death of the leader.
 !! I shard by customer, because nearly every question names the customer and then goes to one shard.

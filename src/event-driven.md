@@ -129,6 +129,15 @@ And watch the **lag**: how many events are waiting for a listener? If the number
 
 **No:** you need the answer right now ("is this password correct?"), or the whole thing is a small program with three functions.
 
+## The official words
+| They say | It means |
+| **Producer, consumer** | Who tells the news, and who listens |
+| **Event broker** | The post office in the middle, like Kafka |
+| **Eventual consistency** | The others are right a little later |
+| **Idempotent consumer** | A second copy of the same news changes nothing |
+| **Dual write problem** | Saving and telling are two steps, and the second may fail |
+| **Schema evolution** | New fields without breaking old listeners |
+
 !! A command tells one receiver what to do. An event says what has happened, and the sender does not know who listens.
 !! I gain speed and independence, and pay with "a bit later", doubles and disorder.
 !! Every listener must cope with the same event twice, and saving plus sending is done with an outbox.

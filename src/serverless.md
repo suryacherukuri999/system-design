@@ -133,6 +133,13 @@ cols: | Function | Container without servers
 
 **No:** steady heavy traffic, answers that must always come within milliseconds, long calculations, lines that stay open for hours ([WebSockets](websockets.html)).
 
+## The official words
+| They say | It means |
+| **FaaS (function as a service)** | You give only a function, the cloud runs it |
+| **AWS Lambda, Azure Functions** | Two well known ones |
+| **Stateless** | Nothing is remembered from one call to the next |
+| **Provisioned concurrency** | Paying for some that are always warm |
+
 !! Serverless means I give a function, the cloud starts copies per event and stops them again. I pay per run.
 !! The traps are cold starts, no memory between runs, too many database connections, and being tied to one cloud.
 !! It is good for events, peaks and pauses. For steady heavy load normal servers are cheaper.

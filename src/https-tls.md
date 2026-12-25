@@ -155,6 +155,13 @@ Load balancer#3 +> Server#3: not opened
 
 > tip: Make sure nobody stays on HTTP|Answer port 80 with a 301 to https. Then add the header `Strict-Transport-Security`, so the browser never even tries plain HTTP again.
 
+## The official words
+| They say | It means |
+| **Symmetric, asymmetric encryption** | One key for both sides, or a public and a private key |
+| **TLS termination** | The load balancer opens the lock, so the servers behind it need not |
+| **Mutual TLS (mTLS)** | Both sides show a certificate, for example service to service |
+| **Man in the middle** | Somebody between you and the server who reads or changes things |
+
 !! TLS uses a key pair once, to prove the server and agree on a key, then a fast shared key for the data.
 !! I end TLS at the load balancer and use mTLS between services when the data is sensitive.
 !! TLS 1.3 costs one round trip, TLS 1.2 costs two, and a kept-open connection costs none.

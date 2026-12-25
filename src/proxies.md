@@ -151,6 +151,13 @@ Orders' proxy +> Payment's proxy: encrypted, retried, measured
 Payment's proxy > Payment: plain, same machine
 ::
 
+## The official words
+| They say | It means |
+| **Backend** | The servers behind it |
+| **TLS termination** | The proxy opens the lock for the servers behind it |
+| **Ingress, egress** | Traffic that comes in, and traffic that goes out |
+| **Access control** | Who may go through, and where to |
+
 !! A forward proxy hides the clients, a reverse proxy hides the servers.
 !! I put a reverse proxy in front for TLS, routing, limits and caching, and I keep business rules out of it.
 !! The database is not reachable from the internet. Its firewall only allows the app servers.

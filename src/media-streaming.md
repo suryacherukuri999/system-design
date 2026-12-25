@@ -218,6 +218,15 @@ cols: Number | Question
 {warm} Errors | Which pieces did not come, or could not be played?
 ::
 
+## The official words
+| They say | It means |
+| **ABR (adaptive bitrate streaming)** | The player changes the quality to fit your network |
+| **Manifest (playlist)** | The list of all small pieces and qualities |
+| **Codec (H.264, HEVC, AV1)** | How the picture is packed. Newer is smaller, but costs more work |
+| **I frame, P frame, B frame** | A whole picture, and those that only hold the changes |
+| **Origin shield (tiered cache)** | One more level in front of your own servers |
+| **Rebuffering, startup time** | How often it stops, and how long until it begins |
+
 ## In the interview
 ::steps Say it in this order
 Ask | Stored films or live? How many at once? Which devices? Must it be protected?

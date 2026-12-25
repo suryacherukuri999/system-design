@@ -200,7 +200,7 @@ Its memory is gone. But each move was in the **log** before anybody heard of it.
 
 ::cells The new server plays game 812 again, in a millisecond
 row Number: 1, 2, 3, 4, 5, 6
-row Move: d4, Nf6, c4, e6, Nc3, Bb4
+row Move: d4, Nf6, c4, e6, Nf3, d5
 row Clock left: 301 s, 302 s, 300 s, 299 s, 297 s, 296 s
 ::
 
@@ -262,6 +262,15 @@ Log > After the game
 | A gateway | The phone connects to another one and gets the position |
 | The matcher | The waiting lists are in Redis. A second matcher goes on |
 | The directory | Its copy takes over. If all is gone, each game server reports its games again |
+
+## The official words
+| They say | It means |
+| **Authoritative server** | Only the server decides whether a move is allowed |
+| **Matchmaking** | Finding somebody of the same strength |
+| **Elo rating** | Points that say how strong you are |
+| **Lag compensation** | The time on the way is not taken from your clock |
+| **Spectator fan out** | Each move goes to all who watch |
+| **Reconnect** | Come back and get the whole game again |
 
 !! "One server owns each game and keeps it in memory. So all moves have one order, and I need no locks."
 !! "Every move gets a number and is written to a log before it is sent out. So crashes and repeated messages do no harm."

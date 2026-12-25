@@ -128,6 +128,15 @@ cols: | Virtual machine | Container (Docker)
 
 A container also solves "but it works on my machine": the program travels together with everything it needs, and runs the same everywhere. A manager such as **Kubernetes** decides which container runs on which machine, and starts a new one when one dies.
 
+## The official words
+| They say | It means |
+| **HDD, SSD** | The old disk with a turning plate, and the new one without moving parts |
+| **I/O (input and output)** | Reading and writing disk or network. The processor mostly waits meanwhile |
+| **Context switch** | The processor puts one thread aside and takes up another |
+| **Kernel** | The core of the operating system. Programs ask it for disk and network |
+| **Virtual machine (VM)** | A whole computer, played by a program. A hypervisor runs several on one machine |
+| **Garbage collector** | Frees memory that nobody needs any more, sometimes with a short pause |
+
 !! Most servers wait more than they work. So async code lets one machine hold very many connections.
 !! For heavy calculation async does not help. There I need more cores, or I move the work to workers.
 !! Threads share memory, so two threads that change the same thing need a lock.

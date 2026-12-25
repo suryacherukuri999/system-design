@@ -120,6 +120,13 @@ One small thing: `EventSource` can only send a GET without own headers. A chat n
 
 The browser can still talk to the server while an SSE line is open: with a normal POST. For many apps this is all they need.
 
+## The official words
+| They say | It means |
+| **text/event-stream** | The content type of this never-ending answer |
+| **Heartbeat** | A small sign of life, so that nobody closes the silent line |
+| **Backpressure** | A slow reader cannot keep up, so its messages pile up at the server |
+| **Connection draining** | Before an update, the lines are moved away slowly |
+
 !! SSE is one HTTP request with an answer that never ends. It is the simplest choice when only the server has news.
 !! Reconnecting is built in: the browser sends the id of the last event, and the server sends what was missed.
 !! I decide early what to do with slow listeners: newest state only, drop old ones, or close the line.

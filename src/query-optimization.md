@@ -133,6 +133,15 @@ Fix one thing | Index, wording, fewer columns, one question instead of many
 Measure again | Is it really better? With real amounts of data, not with 100 test rows
 ::
 
+## The official words
+| They say | It means |
+| **Query optimizer** | The part that chooses the way |
+| **Sequential scan** | Reading the whole table from start to end |
+| **Offset pagination** | Skipping rows each time. The later the page, the slower |
+| **Keyset pagination (cursor)** | Going on after the last row you saw |
+| **Statistics** | What the database knows about how many rows and which values there are |
+| **Batching** | Many rows in one statement |
+
 !! I look for the question with the most total time, not only the slowest one.
 !! EXPLAIN ANALYZE shows the way the database takes. "Read a lot, kept a little" means an index is missing.
 !! For deep pages I use "after this id" and not OFFSET.

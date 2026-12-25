@@ -186,6 +186,13 @@ Then, at each login, replace the wrapped one by a clean Argon2id hash. That is w
 **Turn the wheel** | Raise the cost, finish an old MD5 move
 ::
 
+## The official words
+| They say | It means |
+| **Rainbow table (lookup table)** | A ready list of hashes. The salt makes it useless |
+| **Brute force** | Trying everything |
+| **Credential stuffing** | Passwords stolen elsewhere, tried here |
+| **MFA (multi factor authentication)** | A second proof, like the phone |
+
 !! I never store passwords, only a slow salted hash: Argon2id or bcrypt, with a cost of about 100 ms.
 !! The salt makes equal passwords look different. The slowness makes guessing expensive. You need both.
 !! Login has a limit per account and per address before the hash is calculated, and a second factor.

@@ -165,6 +165,16 @@ cols: Layer | What I do
 {plain} **Afterwards** | Write down who did what, alarms, and a plan for the bad day
 ::
 
+## The official words
+| They say | It means |
+| **Authentication, authorization** | Who are you, and what may you do |
+| **Defense in depth** | Several walls, one behind the other |
+| **Zero trust** | Nobody is trusted only because they are inside |
+| **XSS (cross site scripting), CSRF, SQL injection** | Strange code in the page, a call in your name, a command in a text field |
+| **IDOR (broken access control)** | Changing the number in the address and seeing somebody else's order |
+| **WAF, DDoS protection** | Filters bad calls, and stops floods |
+| **Encryption in transit, at rest** | Locked on the way, and locked on the disk |
+
 !! I check on the server, for each request, whether this user may touch this very thing. Being logged in is not enough.
 !! User text never becomes part of a command: prepared statements for SQL, escaping for HTML.
 !! Several layers, few rights and a private network, so that one mistake does not open everything.

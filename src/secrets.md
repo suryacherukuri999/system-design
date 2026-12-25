@@ -171,6 +171,13 @@ row People: no:dim, no:dim, no:dim
 
 If changing a secret is one command, a leak costs you minutes. If nobody knows how, it costs days.
 
+## The official words
+| They say | It means |
+| **Hardcoded credentials** | A password in the code. Never do it |
+| **Lease, revocation** | How long it counts, and ending it early |
+| **Least privilege** | Each app gets only its own secrets |
+| **Workload identity (IAM role)** | The machine proves who it is, without a password |
+
 !! Secrets are never in the code or in the image. The service gets them at run time from a secrets manager, with its machine identity.
 !! Database logins are short-lived: one user per copy, good for an hour. A leak dies by itself, and the log shows who it was.
 !! For rotation old and new are valid together for a while. I switch the old one off only when nobody uses it any more.

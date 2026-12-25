@@ -171,6 +171,12 @@ LAST-ACK > CLOSED again: get ACK
 
 The left side is the client, which opens and closes first. The right side is the server. If you ever run `netstat` or `ss` on a machine, these are the words you will see.
 
+## The official words
+| They say | It means |
+| **Three-way handshake** | The three messages before the first byte: SYN, SYN-ACK, ACK |
+| **Connection-oriented** | First connect, then send. TCP is, UDP is not |
+| **TIME_WAIT** | After closing, the port is kept for a while, because late packets may still arrive |
+
 !! TCP needs one round trip to open and TLS 1.3 adds another, so I would keep connections open and use a connection pool.
 !! If calls hang and then time out, I would suspect a firewall or a dead machine. If they are refused at once, the service is not listening.
 !! A service that opens a new connection per request can run out of ports because of TIME-WAIT, so I would reuse connections.

@@ -207,6 +207,17 @@ cols: Product | Take it when
 
 Not for Nginx: your business rules ("may Anna give a discount?"). They belong in your code.
 
+## The official words
+| They say | It means |
+| **Event loop (epoll, kqueue)** | One worker looks after thousands of connections |
+| **Master process, worker process** | One that leads, and one for each core |
+| **TLS termination** | The lock is opened here |
+| **Session resumption, OCSP stapling** | Two tricks for a quicker lock |
+| **limit_req, limit_conn** | How many calls a second, and how many connections |
+| **VRRP (virtual IP)** | A second machine takes over the address |
+| **Active passive, active active** | One waits, or both work |
+| **Graceful reload** | New rules without losing a connection |
+
 !! I put Nginx, or a managed balancer, at the edge. It ends TLS, routes by path, limits per client and serves static files.
 !! For the hot home page I use a one second micro cache with a lock, so the backend sees one request per second instead of thousands.
 !! The limits are per instance. If the quota must be exact, I count in Redis.

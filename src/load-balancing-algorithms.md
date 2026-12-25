@@ -189,6 +189,14 @@ The cure: change weights only in small steps, and smooth the numbers.
 
 > tip: Say it like this|"I start with round robin. If the requests take very different times I change to least requests, and with many balancers to two random choices." One sentence, three ideas, and each with its reason.
 
+## The official words
+| They say | It means |
+| **Power of two choices (P2C)** | Pick two servers by chance and take the less busy one |
+| **EWMA** | A moving average in which new measurements count more |
+| **Thundering herd** | All run to the same "least busy" server, and it drowns |
+| **Locality-aware routing** | First the servers in the same building, others only if needed |
+| **Sticky session (session affinity)** | The same user always goes to the same server |
+
 !! Round robin counts requests, not work. When requests differ, I take the server with the fewest open requests.
 !! Two random choices give almost perfect balance without any shared memory, and avoid that everybody runs to the same server.
 !! I use hashing only when the same user or key should meet the same server again, for example for a cache.

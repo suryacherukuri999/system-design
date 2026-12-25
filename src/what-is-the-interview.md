@@ -105,6 +105,14 @@ Without these questions you might have built an editor for photos that nobody wa
 ## You do not have to learn finished designs by heart
 You need one way that always works: **ask, count, draw, go deep, weigh up.** Together with the building blocks from this course it carries you through questions you have never heard before.
 
+## The official words
+| They say | It means |
+| **Open ended question** | There is no single right answer |
+| **Clarifying question** | Asked at the start, to know what is really wanted |
+| **Scope** | What you build today, and what you leave out |
+| **Trade off** | What you win and what you pay for it |
+| **Signal** | What the interviewer writes down about you |
+
 !! Before I draw, may I check what is in and what is out? (This is always a good first sentence.)
 !! I start with something simple that works, and then I go to the places where it breaks first.
 !! I chose A and not B, because here X matters more. The price is Y, and that is all right for this product.

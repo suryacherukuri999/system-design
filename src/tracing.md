@@ -121,6 +121,14 @@ row Keep?: no:dim, no:dim, yes:ok, no:dim, no:dim, yes:ok, no:dim, 1 of 100:ok
 
 > note: Strange pictures|Sometimes a child begins before its parent. That is no time travel: the [clocks](clock-synchronization.html) of two machines differ by some milliseconds.
 
+## The official words
+| They say | It means |
+| **Distributed tracing** | Following one call through all services |
+| **Context propagation (traceparent)** | The number travels along in a header |
+| **Head sampling, tail sampling** | Decide at the start, or at the end when you know it was slow |
+| **Critical path** | The pieces that decide the total time |
+| **Jaeger, Zipkin, Tempo** | Places to keep and look at them |
+
 !! A trace follows one request through all services. Each step is a span with a start, an end and its parent.
 !! The trace number travels in a header, and also in messages of a queue. One service that forgets it breaks the chain.
 !! I keep all slow and broken traces and 1 percent of the normal ones.

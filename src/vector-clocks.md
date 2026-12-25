@@ -97,6 +97,14 @@ If the list gets too long, some throw out the oldest places. Then it can happen 
 
 > note: Do not mix them up|Amazon's old system **Dynamo** used vector clocks. The product **DynamoDB** that you can rent today does not: it has a leader for each part.
 
+## The official words
+| They say | It means |
+| **Causality** | Which change came because of which |
+| **Concurrent versions (siblings)** | Two changes that did not know of each other. Both are kept |
+| **Conflict resolution** | Making one out of the two |
+| **Pruning** | Cutting old entries off, so that the list stays short |
+| **Last write wins (LWW)** | The easy way: the later time wins, the other is lost |
+
 !! A vector clock has one counter per node. Comparing two of them tells me: before, after, or concurrent.
 !! Concurrent means a possible conflict. I keep both versions until somebody or some rule joins them.
 !! With a single leader I do not need it, a version number is enough.

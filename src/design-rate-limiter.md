@@ -68,7 +68,7 @@ They are very different things, so they live in different places.
 ::tables Few rules that rarely change, many counters that change all the time
 [rules] who, where, bucket_size, refill
 plan free, every address, 20, 100 per minute
-plan gold, every address, 500, 5000 per minute
+plan gold, every address, 500, 5,000 per minute
 IP address, /login, 5, 5 per minute !hot
 [counters] key, coins, last_time
 anna:plan, 13, 10:15:02.110
@@ -169,7 +169,7 @@ Program | Gateway | Redis
 One customer may send 50,000 requests per second. All of them would hit one single key on one machine. So each gateway fetches **a handful of coins at once** and spends them itself.
 
 ::cells Coins in packets of 100
-row In Redis: 50000 coins:cool
+row In Redis: 50 thousand coins:cool
 row Gateway 1 takes: 100 coins:ok
 row Gateway 2 takes: 100 coins:ok
 note: One call for every 100 requests. Coins that are not used go bad after a second
@@ -218,6 +218,16 @@ Good programs read these lines and slow down by themselves, before they hit the 
 | All of Redis is slow | Stop asking after 5 ms, normal limits open, login counted locally |
 | A new rule is wrong | First only write down whom it **would** block, then switch it on |
 | A customer complains | The logs show which rule said no, and when |
+
+## The official words
+| They say | It means |
+| **Token bucket, leaky bucket** | Coins that come back slowly, or a bucket with a hole |
+| **Fixed window, sliding window** | Counted by the clock minute, or over the last 60 seconds |
+| **Lua script (atomic)** | Read and count as one step in Redis |
+| **Fail open, fail closed** | When the counter is broken: let all in, or nobody |
+| **HTTP 429, Retry-After** | "Too many", and when to come again |
+| **Quota, throttling** | How much in all, and slowing somebody down |
+| **Hash tag** | Keeps all keys of one user on the same Redis machine |
 
 !! The limiter sits in the gateway, and all gateways count in Redis, because separate counters would multiply the limit by the number of gateways.
 !! A small script in Redis refills, checks and takes the coin in one step. So two requests can never use the same last coin.

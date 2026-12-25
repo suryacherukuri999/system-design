@@ -120,6 +120,13 @@ The refresh token is used **once** (this is called rotation). If R1 shows up a s
 | Writing tokens into the logs | Everybody who reads logs can be anybody |
 | The same key for test and real | A token from the test system opens the real one |
 
+## The official words
+| They say | It means |
+| **Base64url** | Only another way of writing. Everybody can read it, it is not a lock |
+| **Revocation, denylist** | Making a token worthless early, with a list of blocked numbers |
+| **Clock skew** | The clocks of two servers differ a little, so allow some seconds |
+| **XSS, CSRF** | Strange code runs in your page, or a strange page sends requests in your name |
+
 !! A JWT is signed, not encrypted. Everybody can read it, nobody can change it without the key.
 !! With a key pair only the login service can sign, and all other services check with the public key, without asking anybody.
 !! Because it cannot be taken back, the access token lives some minutes, and a refresh token that is used once brings the next one.

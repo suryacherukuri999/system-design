@@ -181,6 +181,16 @@ Then a simple majority is no longer enough. To stand 1 liar you need 4 machines,
 
 > tip: In practice|You hardly ever write this yourself. You say: "I let etcd (or ZooKeeper) choose the leader." But you should be able to explain why 3 or 5 machines, and why a majority.
 
+## The official words
+| They say | It means |
+| **Quorum (majority)** | More than half. Two of them always share one machine |
+| **Safety, liveness** | Nothing wrong happens, and something happens at all |
+| **Replicated state machine** | The same steps in the same order give the same state everywhere |
+| **Replicated log** | The list of steps that all copies hold |
+| **Commit index** | Up to here everything is fixed |
+| **FLP** | The proof that no method can always be sure to finish, if a machine may die |
+| **etcd, Consul, ZooKeeper, KRaft** | Programs that have it built in |
+
 !! A majority can exist only once, so there can never be two leaders in the same term.
 !! With 5 machines I can lose 2. An even number brings nothing.
 !! Consensus costs a round trip to the majority, so I use it for small, important data: who is leader, settings, locks.

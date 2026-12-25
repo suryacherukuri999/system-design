@@ -112,6 +112,13 @@ cols: | Cassandra | DynamoDB | MongoDB
 
 > tip: What to say|"The access is always by chat, sorted by time, and there are very many writes. So a wide-column store such as Cassandra, with the chat as partition key and the time as sort key." That is one sentence with need, choice and key.
 
+## The official words
+| They say | It means |
+| **Replication factor** | How many copies there are, often 3 |
+| **Consistency level (ONE, QUORUM, ALL)** | How many copies must answer |
+| **Quorum** | More than half of the copies |
+| **ScyllaDB, Bigtable** | A quicker sister, and the one from Google |
+
 !! First I write down my questions, then I choose the partition key so that each question goes to one machine.
 !! With 3 copies I write to 2 and read from 2. So I see the newest value, and one machine may fail.
 !! If one key gets too hot, I add a second part to it, for example the day or a number.

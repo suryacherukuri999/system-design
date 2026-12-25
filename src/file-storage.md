@@ -199,6 +199,15 @@ Archive | Must be kept by law. It takes minutes to hours to get them back | a te
 
 A rule can move files by itself: "after 90 days to cool, after a year to the archive, after seven years delete".
 
+## The official words
+| They say | It means |
+| **Chunk** | One piece of a large file |
+| **Metadata** | The facts about a file: name, size, owner, place |
+| **Deduplication** | The same content is stored only once |
+| **Presigned URL** | A link that allows one upload or download for a few minutes |
+| **Thumbnail** | The small version of a picture |
+| **Storage class** | Warm and dear, or cold and cheap, like Glacier |
+
 !! Files go into object storage, facts about them into the database, and the CDN delivers them.
 !! The phone uploads directly with a presigned link, so my servers never carry the bytes.
 !! Large files are sent in parts, so after a break only the missing part is sent again.

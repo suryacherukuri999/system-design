@@ -112,6 +112,16 @@ Between "it dies" and "it is off the list" some seconds pass. So every caller st
 | Many services on normal machines | Yes: Consul or something similar |
 | Three services that never move | No. A load balancer or a line in the settings is enough |
 
+## The official words
+| They say | It means |
+| **Service registry** | The list of who is alive and where |
+| **Client side, server side discovery** | The caller looks itself, or something in the middle does |
+| **Self registration** | A service writes itself into the list |
+| **Health check** | The question "are you well?" every few seconds |
+| **Heartbeat, TTL** | "I am here" again and again. No sign for a while, and the line goes |
+| **Stale entry** | A line for a machine that is gone |
+| **CoreDNS, Consul, Eureka** | Three that are often named |
+
 !! Copies come and go, so I call services by name. A registry knows which addresses are alive.
 !! Each copy shows signs of life. If they stop, it is taken off the list after some seconds.
 !! In Kubernetes the name leads to a fixed address, and the platform keeps the list of ready copies behind it.

@@ -100,6 +100,15 @@ cols: | Lambda | Kappa
 {plain} Hard part | Keeping two programs equal | Long storage and quick replay
 ::
 
+## The official words
+| They say | It means |
+| **Single pipeline** | Only the stream, one program |
+| **Replay (reprocessing)** | Reading the old events again with new code |
+| **Retention, tiered storage** | How long Kafka keeps them, and cheap space for the old ones |
+| **Log compaction** | Only the last value of each key is kept |
+| **Cut over** | Switching to the new table when it has caught up |
+| **Backfill** | Filling in the past |
+
 !! Kappa has one path: a log that keeps all events, one stream program, and result tables.
 !! To repair a mistake I start the corrected program at the beginning of the log into a new table, compare, and switch.
 !! It only works if the log keeps the events long enough and the replay is much faster than live.

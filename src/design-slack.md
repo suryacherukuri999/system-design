@@ -44,7 +44,7 @@ Each app holds one open line ([websocket](websockets.html)) for **news**. Everyt
 7, launch, 1001, , Cara, Tomorrow at ten?
 7, launch, 1002, , Anna, Ready? !ok
 7, launch, 1003, 1002, Ben, Nearly !ok
-7, launch, 1004, 1002, Cara, Yes! !ok
+7, launch, 1004, 1002, Cara, Yes! Dev too? !ok
 ::
 
 The number is the **time** in microseconds. If two messages get the same one, the second gets one more. So sorting is easy, and each number is used once per channel.
@@ -78,14 +78,14 @@ The list "who listens?" is small. It does not say which **people**, only which *
 ## Unread numbers
 The app shows a bold name for "something new", and a red number for "somebody named you". Counting all this for every person and every message would be a lot of writing. So we remember only **how far you have read**.
 
-::cells Anna has read up to 1001 in #launch
+::cells Dev has read up to 1001 in #launch
 row #launch: 999:dim, 1000:dim, 1001:dim, 1002:cool, 1003:cool, 1004:hot
 ptr 2: read up to here
 brace 3-5: 3 new
-note: 1004 names Anna. Only for this one a counter is written: "1"
+note: 1004 names Dev. Only for this one a counter is written: "1"
 ::
 
-Is there something new? Compare the last number of the channel with Anna's number. No counting needed.
+Is there something new? Compare the last number of the channel with Dev's number. No counting needed.
 
 ## Does the phone make a sound?
 ::flow Most messages stay silent
@@ -189,6 +189,15 @@ Search service > Index
 | The sender | Messages are stored. The apps see them a little later, when they ask |
 | The search | Chatting goes on. New messages are added to the index later |
 | One database machine | Only the companies on it are touched, and its copy takes over |
+
+## The official words
+| They say | It means |
+| **Workspace (tenant)** | One company with its own people and channels |
+| **Fan out** | One message goes to all who have the channel open |
+| **Presence** | Who is online now |
+| **Unread count, mention** | How many are new, and who was called by name |
+| **Sharding by workspace** | All of one company lies together |
+| **Multi tenancy** | Many companies in one system, well apart |
 
 !! "I store the message first and then announce it. The live line may lose something, the app can always ask for everything after its last number."
 !! "For big channels I send one copy per connection server, not one per person."

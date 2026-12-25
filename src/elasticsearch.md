@@ -209,6 +209,19 @@ cols: Your case | Better
 {hot} Nobody has time to look after it | A managed one (Elastic Cloud, OpenSearch)
 ::
 
+## The official words
+| They say | It means |
+| **Analyzer (tokenizer, filters)** | Cuts the text into words and makes them alike |
+| **Stemming, synonyms** | "Runs" becomes "run", and "sofa" also finds "couch" |
+| **Mapping explosion** | Too many different fields, because everybody adds new ones |
+| **Relevance score (BM25)** | Points for how well a text fits |
+| **Edge n gram** | The beginnings of words are kept, for suggestions while typing |
+| **Refresh, flush, merge** | Make it findable, make it safe on disk, put small files together |
+| **Translog** | The notebook for a power cut |
+| **Query then fetch (scatter gather)** | Ask all shards for the best, then get those texts |
+| **Aggregation (facets)** | Counting by group, like "red (12)" |
+| **ILM, data stream** | Old days move to cheaper machines by themselves |
+
 !! The database is the truth. Elasticsearch gets a copy through change data capture, so search is a second or two behind.
 !! Conditions like price and stock are filters, only the text gets points.
 !! I choose 10 to 50 GB per shard and one copy, and I never put fast counters in it.

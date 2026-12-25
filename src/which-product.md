@@ -5,9 +5,9 @@ words: nginx haproxy redis memcached kafka rabbitmq sqs kubernetes docker promet
 In every design talk names are flying around. This page sorts them. For each kind of part: what it does, and which names you should have heard.
 
 ::flow Every part and its usual names
-Browser:c@0,0 | Cloudflare, CloudFront:ok@1,0 | Nginx, ALB:lb@2,0
+Browser:c@0,0 | Cloudflare, CloudFront:cache@1,0 | Nginx, ALB:lb@2,0
 PostgreSQL, MySQL:db@0,1 | Your services in Docker:hl@1,1 | Redis:cache@2,1
-S3:x@0,2 | Kafka, SQS:q@1,2 | Elasticsearch:st@2,2
+S3:st@0,2 | Kafka, SQS:q@1,2 | Elasticsearch:db@2,2
 Browser > Cloudflare, CloudFront
 Cloudflare, CloudFront > Nginx, ALB
 Nginx, ALB > Your services in Docker
@@ -114,6 +114,13 @@ The name | "For example Redis." | only at the end
 ::
 
 First the need, then the kind, then the name. So nobody can catch you on a detail of a product you do not know.
+
+## The official words
+| They say | It means |
+| **Managed service** | The cloud runs it for you |
+| **Vendor lock in** | It is hard to move away |
+| **Open source** | The code is free to read and to use |
+| **Terraform** | The servers written down like a program |
 
 !! I name the kind of part first and the product only as an example.
 !! I prefer few, well known products. A special one needs a reason.

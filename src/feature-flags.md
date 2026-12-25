@@ -117,6 +117,15 @@ cols: Tool | Its question
 {plain} [A/B test](ab-testing.html) | Is it **better**?
 ::
 
+## The official words
+| They say | It means |
+| **Feature toggle** | Another name for the same switch |
+| **Targeting rule** | For whom it is on |
+| **Percentage rollout** | 1%, 10%, 50%, 100% |
+| **Sticky bucketing** | The same user always gets the same answer |
+| **Flag debt** | Old switches that nobody took out |
+| **LaunchDarkly, Unleash** | Two well known tools |
+
 !! A flag separates deploy from release: the code is on the servers, and I switch it on for 1 percent, then for all.
 !! The rules lie in the memory of each program, so the check is quick and works even if the flag server is dead.
 !! A hash of flag name and user keeps each person on the same side. Finished flags are deleted.

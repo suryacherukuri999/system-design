@@ -132,6 +132,16 @@ App of the home > Cassandra (history)
 
 The two writers do not disturb each other. If the history is slow, the "now" picture still works.
 
+## The official words
+| They say | It means |
+| **Write heavy** | More comes in than one database can take |
+| **Bulk insert (batching)** | Many rows in one go |
+| **Consumer lag, backlog** | How much is still waiting |
+| **Composite partition key** | Two facts in one key, so that it spreads better |
+| **Coalescing** | Many changes of one thing become the last one |
+| **Durability** | After the "ok" it is never lost |
+| **Load shedding, backpressure** | Drop the unimportant, or slow the senders down |
+
 ## In the interview
 ::steps Say it in this order
 Ask | How many per second, and at the peak? May it be late? May some be lost? All values, or only the newest?

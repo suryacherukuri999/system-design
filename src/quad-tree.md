@@ -208,6 +208,15 @@ cols: | [Geohash](geohash.html) | Quadtree
 {good} Take it for | Simple, no new system | Very uneven data, zooming maps, "the nearest 5"
 ::
 
+## The official words
+| They say | It means |
+| **Capacity** | How many places fit in a square before it is cut |
+| **Split, merge** | One square becomes four, or four become one again |
+| **Radius search** | All within so many metres |
+| **k nearest neighbours** | The nearest few, found with a priority queue |
+| **Adaptive** | Small squares only where much is going on |
+| **Spatial index** | The family name for all of this |
+
 !! A quadtree cuts a box into four only when it is too full. So the city gets small boxes and the desert one large one.
 !! A search throws away whole branches that do not touch my area.
 !! 100 million places fit into a few GB of memory. I run several copies and rebuild them from the database.

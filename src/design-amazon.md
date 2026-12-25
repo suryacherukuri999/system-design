@@ -245,6 +245,13 @@ Orders > Kafka
 | The order service dies in the middle | Its notes say which step was last. Another one goes on or undoes it |
 | A warehouse has fewer lamps than the computer says | Tell the customer quickly, give the money back, and count the shelf |
 
+## The official words
+| They say | It means |
+| **Product catalog** | All things with their facts |
+| **Inventory reservation** | Kept for you until you have paid |
+| **Overselling** | More sold than there is |
+| **Eventual consistency** | The stars may be old, the stock may not |
+
 !! I split the shop into a read side for browsing, with CDN, cache and search index, and a write side for checkout that is strongly consistent.
 !! Adding to the cart reserves nothing. Stock is held at checkout for ten minutes with one conditional update, so we never oversell.
 !! Checkout is a saga: hold stock, charge, create the order, and every step has an undo. An idempotency key makes retries safe.

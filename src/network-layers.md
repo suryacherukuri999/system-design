@@ -154,6 +154,13 @@ Transport | Does the port answer? `nc -vz shop.com 443` | nc, telnet
 Application | Does DNS know the name? Does the site answer with 200? | dig, curl
 ::
 
+## The official words
+| They say | It means |
+| **TCP/IP model** | The practical version with 4 or 5 layers. The OSI model has 7 |
+| **Protocol** | The rules that two sides keep to when they talk |
+| **Payload** | The real content inside the envelope |
+| **L4, L7** | Layer 4 sees addresses and ports. Layer 7 can read the HTTP request |
+
 !! I check from the bottom up: ping for the network layer, a port check for transport, then curl for the application.
 !! A layer 4 load balancer sees only addresses and ports. A layer 7 one reads the HTTP request, so it can route by path.
 !! IP addresses stay the same from end to end, MAC addresses change at every hop.

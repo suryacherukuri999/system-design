@@ -135,6 +135,15 @@ cols: | Good | Not good
 
 **How large?** In most systems a small part gets most of the traffic: about 20% of the things get 80% of the questions. 100 million products of 1 KB are 100 GB. The most wanted 20% are 20 GB. That fits into the memory of one machine.
 
+## The official words
+| They say | It means |
+| **Hit ratio** | Hits out of all questions. 95 of 100 makes 95% |
+| **LRU, LFU, FIFO** | Throw out the longest unused, the least often used, or the oldest |
+| **Cache aside (lazy loading)** | The app itself fills the cache after a miss |
+| **Write through, write behind** | Save in both at once, or in the cache now and in the database later |
+| **Distributed cache** | One cache for all servers, on machines of its own |
+| **Cache warming** | Filling the cache before the users come |
+
 !! I use cache aside: read the cache, on a miss read the database and fill the cache with a TTL. On a change I update the database and delete the entry.
 !! The hit rate counts: from 95% to 99% means five times less work for the database.
 !! I do not cache things where an old value hurts, such as a balance right before a payment.

@@ -129,6 +129,14 @@ Going on without a part, with a simpler page, is called **graceful degradation**
 ## Try the switch before you need it
 A standby that nobody has ever used may be days behind, or have an old password. So switch over on purpose, twice a year, in daylight. Netflix built a program, Chaos Monkey, that turns off random servers during working hours. Everybody who builds something there knows: it must survive that.
 
+## The official words
+| They say | It means |
+| **Redundancy** | More than one of every important part |
+| **Failover** | The spare one takes over by itself |
+| **N+1, N+2** | One or two machines more than the rush hour needs |
+| **Gradual rollout** | A new version goes to a few servers first, then to all |
+| **Shared dependency** | Something that all copies need, for example the same power line or the same settings |
+
 !! I walk along the most important request and ask at each station: what happens if this one is gone?
 !! Two of something only count if they do not share the same rack, power, network or software release.
 !! A twin needs spare room. Two servers at 70% each are not safe, because one cannot carry 140%.

@@ -180,6 +180,14 @@ Paste service > Facts
 | The object store | Popular texts still come from the copies. New ones must wait |
 | The cleaner | Old texts cost money for some days, but nobody can open them |
 
+## The official words
+| They say | It means |
+| **Presigned URL** | A link that allows one upload or download |
+| **Expiry (TTL)** | The day after which it is gone |
+| **Unguessable ID** | So long and random that nobody finds it by trying |
+| **XSS (cross site scripting)** | Strange code in the text that runs in the page |
+| **Tombstone** | A note "deleted", removed later |
+
 !! "The text goes to object storage, the metadata to a key-value store. The text is written first, the metadata last."
 !! "Expiry is checked on every read. The real deletion is done later by lifecycle rules."
 !! "For burn after reading I use a conditional update, so exactly one reader wins, and a button protects against link previews."

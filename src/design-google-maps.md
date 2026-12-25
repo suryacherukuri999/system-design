@@ -14,7 +14,7 @@ cols: What people can do | How well
 {plain} Search for "pizza" or an address | Under 300 ms, also with spelling mistakes
 {plain} Get the best way by car | In about a second, with traffic
 {plain} Be led along the way | Also when the network is gone for a while
-{plain} See when they will arrive | Wrong by 10% at most
+{plain} See when they arrive (ETA) | Wrong by 10% at most
 ::
 
 Walking and bicycles use the same idea with other roads and speeds.

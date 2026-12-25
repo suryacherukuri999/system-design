@@ -140,6 +140,13 @@ If two files have the same SHA-256, they are the same file. So the hash can be u
 
 > warn: Decide what happens when it does not fit|Never go on quietly with damaged data. Ask again, read another copy, or say "not available", and write it down where a human sees it.
 
+## The official words
+| They say | It means |
+| **Data corruption** | Bits were changed by accident |
+| **Integrity** | The data is still exactly what it was |
+| **CRC32** | A quick sum against accidents, not against attackers |
+| **Parity** | One extra bit or block, from which a damaged one can be noticed |
+
 !! A checksum finds damage, it does not repair it. For the repair you need a second copy.
 !! CRC is for accidents, SHA-256 against changes on purpose, HMAC or a signature to know who made it.
 !! I check from end to end, because each network hop only checks its own cable.

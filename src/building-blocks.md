@@ -72,7 +72,7 @@ Server | Cache | Database
 
 ## Quick finding: an index
 ::cells 1 million rows
-row Without: read all 1000000 rows:hot
+row Without: read all 1 million rows:hot
 row With index: 3 or 4 pages:ok
 note: Like the register at the end of a book.
 ::

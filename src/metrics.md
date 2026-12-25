@@ -114,6 +114,16 @@ For "was last Christmas also like this?" one value per hour is enough.
 ## Names that everybody understands
 `http_requests_total`, `payment_duration_seconds`, `queue_length`. What is measured, and in which unit, always the basic one: seconds and bytes, not sometimes milliseconds and sometimes minutes. A space probe to Mars was once lost because two teams used different units.
 
+## The official words
+| They say | It means |
+| **Counter, gauge, histogram, summary** | Only up, up and down, in boxes, or percentiles ready made |
+| **Instrumentation** | Putting the counters into the code |
+| **Cardinality** | How many different rows of numbers. Never use a user number as a label |
+| **Scrape (pull), push** | The server fetches the numbers, or they are sent |
+| **Downsampling** | Old numbers become coarser |
+| **RED, USE, golden signals** | Three lists of what to measure |
+| **Business metric** | Orders a minute, not only the processor |
+
 !! A counter only goes up, a gauge goes up and down, a histogram counts into boxes and gives me percentiles.
 !! For services I measure rate, errors and duration. For machines how busy, how long is the queue, and errors.
 !! Labels only with few values. A label with the customer's number creates millions of series.

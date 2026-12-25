@@ -148,6 +148,16 @@ cols: Split by | What goes wrong | Better
 
 The difference: here **many** keys are on one part, so another key or moving some of them helps. With one star it does not.
 
+## The official words
+| They say | It means |
+| **Hot spot, celebrity problem** | One thing that everybody wants |
+| **Data skew** | The parts are not equally big |
+| **Key salting (suffix)** | The key becomes key_1 to key_10, so it spreads |
+| **Singleflight (request coalescing)** | One asks, the others wait for that answer |
+| **Replicated cache entry** | The same copy on several machines |
+| **Dedicated shard** | A place of its own for the biggest customer |
+| **Cascading failure** | One full machine falls, and the next gets its load |
+
 !! First I ask: is this key hot because of reads or because of writes? Reads get copies, writes get split or aggregated.
 !! With a one second local cache on 60 servers, the cache node sees 60 requests per second instead of 400,000.
 !! Inventory must be exact, so I use an atomic decrement that never goes below zero, or buckets if one node is not enough.

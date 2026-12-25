@@ -163,6 +163,12 @@ brace 0-3: the sum is always the balance
 - **Good:** you can answer "why is it 100?", go back to any day, and calculate new things from old events.
 - **Price:** more data, and asking for the state needs a second, ready-made table ([CQRS](microservices.html)).
 
+## The official words
+| They say | It means |
+| **Batch processing, stream processing** | A big heap at once, or each thing as it comes |
+| **Bounded, unbounded data** | It has an end, or it never ends |
+| **Throughput, latency** | How much, and how quickly |
+
 !! If the answer may be some hours old, I take batch: simple, and I can run it again.
 !! For live numbers I take a stream with windows, by the time when it happened, and a watermark for late events.
 !! Other systems learn about changes from the database log (CDC), not by writing to several places.

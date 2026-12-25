@@ -141,6 +141,13 @@ Often partitioning is the first step, and [sharding](sharding.html) comes much l
 ## When does it pay?
 When a table has more than about 100 million rows, **and** most questions name the date (or another clear key), **or** old data must go regularly. For a table with a million rows a good index is enough.
 
+## The official words
+| They say | It means |
+| **Partition pruning** | Only the parts that can hold the answer are read |
+| **Retention** | Old parts are thrown away whole, which takes no time |
+| **Horizontal, vertical partitioning** | Cutting by rows, or cutting by columns |
+| **Partition maintenance** | Making the part for next month in time |
+
 !! Partitioning splits one table inside one database. The two gains are skipping whole pieces and dropping old ones in a moment.
 !! It helps only when the questions contain the partition key. Otherwise every piece must be opened.
 !! Partitioning is one machine, sharding is many machines.

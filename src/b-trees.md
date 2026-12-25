@@ -138,6 +138,17 @@ mark 100 38 r: memory is full
 ## Where you meet it
 PostgreSQL, MySQL, SQL Server, Oracle, SQLite, MongoDB, and also the file systems of your computer. The other great family is the [LSM tree](lsm-trees.html): it is quicker at writing.
 
+## The official words
+| They say | It means |
+| **Page (block)** | The piece that is read from the disk at once, often 8 or 16 KB |
+| **Fan out** | How many children a page has, often several hundred |
+| **Root, internal node, leaf** | The top, the signposts in between, and the bottom |
+| **Height** | The number of steps from the top to the row, mostly 3 or 4 |
+| **Range scan** | Walking along the leaves, because each leaf knows the next |
+| **Clustered index** | The rows themselves lie in the tree, in the order of the key |
+| **Secondary index** | A second tree whose leaves lead to the row |
+| **Fill factor** | How full pages are made, so that there is room for later |
+
 !! A B-tree is flat because each page holds hundreds of signs. Four levels are enough for billions of rows.
 !! In a B+ tree the data is only in the leaves, and the leaves are linked. That makes ranges cheap.
 !! Random keys touch pages everywhere, so I prefer ids that rise with time.

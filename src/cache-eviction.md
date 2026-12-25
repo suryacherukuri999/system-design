@@ -130,6 +130,17 @@ mark 3 42 r: the nightly report
 - **Hit rate:** the higher the better. Look at each kind of key on its own.
 - **Evictions per minute:** many evictions and a low hit rate mean the cache is too small, or the wrong things come in.
 
+## The official words
+| They say | It means |
+| **LRU (least recently used)** | Throws out what nobody has asked for the longest time |
+| **LFU (least frequently used)** | Throws out what was asked for the fewest times |
+| **Hash map and linked list** | The two parts that make LRU quick: find at once, move at once |
+| **Approximated LRU** | Redis looks at a few entries by chance and throws out the oldest of them |
+| **maxmemory policy** | The setting in Redis for what happens when the memory is full |
+| **Admission policy** | Decides who may come in at all. TinyLFU works this way |
+| **Cache pollution** | Things asked for only once push out the good ones |
+| **Scan resistance** | One long read through everything does not push out the good ones |
+
 !! I start with LRU, because what was used just now is likely to be used again.
 !! LFU is better when the same things stay popular, but its counters must shrink with time.
 !! A TTL is for freshness and eviction is for full memory. I use both.

@@ -242,6 +242,16 @@ Boxes +> TV: film
 | Counting the screens is down | Let people watch. One screen too many is better than an angry customer |
 | A whole region is down | Send all people to another region. This is practised again and again, on purpose |
 
+## The official words
+| They say | It means |
+| **Open Connect (OCA)** | Boxes of Netflix that stand at your internet provider |
+| **Control plane, data plane** | Choosing and paying, and sending the film |
+| **Adaptive bitrate** | The player changes the quality to fit your network |
+| **Per title encoding** | Each film gets its own best list of qualities |
+| **DRM licence** | The key for a locked film |
+| **Concurrent stream limit** | How many may watch at once |
+| **Recommendation** | The rows that are made only for you |
+
 !! The library is small and known in advance, so I push the films to boxes inside the internet providers at night, instead of pulling them when somebody asks.
 !! The film never touches my services. They only check the right to watch, give out a key and a ranked list of three boxes.
 !! If a part around the film fails, for example the suggestions, people see something simpler, but play always works.

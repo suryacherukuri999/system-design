@@ -367,7 +367,11 @@
     const lp = 20 + Math.max(24, ...(o.yt || []).map((t) => tw(t.t, SF))), W = 720, H = 320, x0 = lp + 10, x1 = W - 24 - Math.max(0, ...o.lines.map((l) => (l.n ? tw(l.n, BF) + 6 : 0))), y0 = H - 52, y1 = 34, X = (v) => x0 + (v / xm) * (x1 - x0), Y = (v) => y0 - (v / ym) * (y0 - y1);
     let out = txt(x0 - 2, 14, [o.y], "tk", { a: "start" }); (o.yt || []).forEach((t) => { out += `<line class="grid" x1="${r1(x0)}" y1="${r1(Y(t.v))}" x2="${r1(x1)}" y2="${r1(Y(t.v))}"/>` + txt(x0 - 8, Y(t.v), [t.t], "tk", { a: "end" }); });
     (o.xt || []).forEach((t) => { out += txt(X(t.v), y0 + 16, [t.t], "tk"); }); out += `<line class="axis" x1="${r1(x0)}" y1="${r1(y0)}" x2="${r1(x1)}" y2="${r1(y0)}"/>` + txt((x0 + x1) / 2, H - 14, [o.x], "tk");
-    o.lines.forEach((l) => { out += `<polyline class="pl ${l.k}" points="${l.p.map((p) => `${r1(X(p[0]))},${r1(Y(p[1]))}`).join(" ")}"/>`; if (l.n) { const e = l.p[l.p.length - 1]; out += txt(X(e[0]) + 8, Y(e[1]), [l.n], "zl2 " + l.k, { a: "start" }); } });
+    const ends = [];
+    o.lines.forEach((l) => { out += `<polyline class="pl ${l.k}" points="${l.p.map((p) => `${r1(X(p[0]))},${r1(Y(p[1]))}`).join(" ")}"/>`; if (l.n) { const e = l.p[l.p.length - 1]; ends.push({ l, x: X(e[0]) + 8, y: Y(e[1]) }); } });
+    ends.sort((a, b) => a.y - b.y); /* names at the right end keep a distance from each other */
+    for (let k = 0; k < 6; k++) for (let i = 1; i < ends.length; i++) { const a = ends[i - 1], b = ends[i], d = 16 - (b.y - a.y); if (d > 0.1 && Math.abs(a.x - b.x) < 60) { a.y -= d / 2; b.y += d / 2; } }
+    ends.forEach((e) => { out += txt(e.x, e.y, [e.l.n], "zl2 " + e.l.k, { a: "start" }); });
     o.marks.forEach((m) => { const x = X(m.x), y = Y(m.y), ls = wrap(m.t, SF, 170), dx = m.d === "l" ? -12 : m.d === "r" ? 12 : /l$/.test(m.d) ? -4 : /r$/.test(m.d) ? 4 : 0, dy = m.d[0] === "a" ? -10 - ls.length * 8.5 : m.d[0] === "b" ? 10 + ls.length * 8.5 : 0; out += `<circle class="dot" cx="${r1(x)}" cy="${r1(y)}" r="5"/>` + txt(x + dx, y + dy, ls, "tl bg", { a: /l$/.test(m.d) ? "end" : /r$/.test(m.d) ? "start" : "middle", lh: 17 }); });
     return { html: svg(W, H, out, cap, id), words: `Chart of ${o.y} against ${o.x}. ${o.lines.map((l) => `${l.n || "Line"}: ${l.p.map((p) => `(${p[0]}, ${p[1]})`).join(" ")}`).join(". ")}.${o.marks.map((m) => ` At (${m.x}, ${m.y}): ${m.t}.`).join("")}` };
   }

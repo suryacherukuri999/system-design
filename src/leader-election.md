@@ -131,6 +131,14 @@ And a frozen leader that notices nothing? It can still send a write after its ti
 
 So ask first if you need one at all. Often a [unique rule in the database](distributed-locks.html) is enough: "only one bill per customer and month".
 
+## The official words
+| They say | It means |
+| **Bully algorithm, ring algorithm** | The highest number wins, or a list goes round |
+| **Ephemeral sequential znode** | In ZooKeeper: the smallest number leads, and it vanishes with its owner |
+| **Compare and swap (CAS)** | Write only if it is still what I saw |
+| **Fencing token** | A growing number, so that an old leader is refused |
+| **Failover time** | How long nobody leads |
+
 !! A leader makes many things simple, but the choice must be safe: never two at the same time.
 !! I do not write the election myself. I use etcd or ZooKeeper: whoever gets the key is the leader, for a limited time.
 !! The leader has to extend its lease, and it stops by itself if it cannot.

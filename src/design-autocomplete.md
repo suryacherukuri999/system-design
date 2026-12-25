@@ -140,6 +140,14 @@ Typing mistakes ("sytsem"): for those take a [search index](search.html) that al
 | New lists are bad | Switch back to the last ones |
 | A bad word appears | A block list that is checked on answering, works at once |
 
+## The official words
+| They say | It means |
+| **Typeahead** | Another name for suggestions while typing |
+| **Trie (prefix tree)** | A tree of letters |
+| **Top k** | The best few for each beginning |
+| **Ranking** | Which suggestion stands on top |
+| **Precomputation** | The answers are ready before anybody types |
+
 !! I calculate the ten best for every beginning beforehand. Then an answer is only one look-up in memory.
 !! Learning runs separately every hour, and a small stream adds sudden trends.
 !! The browser waits 100 ms, and the CDN keeps the answers for the short beginnings.

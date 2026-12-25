@@ -139,6 +139,14 @@ If only one of the three is sloppy, the best settings in the other two do not he
 | Mails, orders, payments, stock | At least once, and ignore doubles |
 | Counting inside a stream | Kafka transactions |
 
+## The official words
+| They say | It means |
+| **Effectively once** | At least once, plus a receiver that notices copies |
+| **Idempotent consumer** | A receiver for which a second copy changes nothing |
+| **Deduplication window** | How long the seen numbers are remembered |
+| **Idempotent producer** | A sender whose repeated message is stored only once |
+| **Acknowledgement (ack)** | "I am done with this one" |
+
 !! Exactly once delivery does not exist. Exactly once effect does: deliver at least once and ignore doubles.
 !! The worker ticks a message off after the work, never before. So a crash repeats it and does not lose it.
 !! I write the message id in the same transaction as the change. Then a double is noticed and skipped.

@@ -134,6 +134,15 @@ cols: | Where is the copy? | Who keeps it fresh?
 {app} Denormalization | In your normal tables | You, with every write
 ::
 
+## The official words
+| They say | It means |
+| **Normalized** | Each fact stands in one place only |
+| **Redundant data (duplicate)** | The same fact in several places, on purpose |
+| **Precomputed aggregate** | A number that is ready, like the count of likes |
+| **Write amplification** | One change means many writes |
+| **Read heavy** | Far more reading than writing. Here it pays |
+| **Reconciliation** | A job that checks whether all copies still agree |
+
 !! Denormalization moves work from reading to writing. It pays when something is read far more often than changed.
 !! I say clearly which place is the original, and how the copies follow it.
 !! Before I copy data I check the index, the query and the cache.

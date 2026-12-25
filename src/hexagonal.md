@@ -133,6 +133,13 @@ This is about the inside of **one** program. It fits a [monolith](monolith.html)
 
 **Too much** for a small tool that only takes data and puts it into a table.
 
+## The official words
+| They say | It means |
+| **Domain** | The rules of the business, without any technology |
+| **Use case** | One thing a user can do |
+| **Inbound port, outbound port** | The door through which it is asked, and the door through which it asks |
+| **Dependency inversion** | The outside depends on the inside, never the other way round |
+
 !! The core holds the rules and owns the ports. Adapters connect them to the web, the database and other companies.
 !! In the code all knowledge points inwards: the adapter knows the core, never the other way round.
 !! I gain quick tests and parts that I can exchange, and pay with more files and translating.

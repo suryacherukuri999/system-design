@@ -162,6 +162,16 @@ cols: Name | Known from | A little different
 - **Large settings.** Put the file into [S3](s3.html), and only its version number here.
 - **When you already have something.** In Kubernetes use what is there. For one single lock, a row in your database is often enough.
 
+## The official words
+| They say | It means |
+| **Ensemble** | The group of 3 or 5 servers |
+| **Quorum** | More than half must agree |
+| **zxid, epoch** | The number of each change, and of each leader's time |
+| **Session timeout, heartbeat** | No sign for so long, and the owner counts as gone |
+| **Herd effect** | All wake up at once although only one can win |
+| **Stale read** | An answer that may be a little old. A sync helps |
+| **KRaft** | Why new Kafka does not need it any more |
+
 !! I need exactly one scheduler, so they choose a leader through ZooKeeper or etcd. If it dies, its node vanishes and the next one takes over.
 !! A leader can fall asleep and wake up, so every write carries a fencing token.
 !! It holds only small, important facts, never user data.

@@ -149,6 +149,13 @@ Asking Redis costs half a millisecond for each request. Very large systems let e
 ## Several limits at once
 Real services combine them: 10 per second **and** 1,000 per hour **and** a stronger limit for expensive things (login: 5 per minute; search: 30 per minute). A request must pass all of them.
 
+## The official words
+| They say | It means |
+| **Throttling** | Slowing somebody down instead of refusing |
+| **Quota** | How much a customer may use per day or month |
+| **Load shedding** | When everything is full, the least important requests are refused |
+| **Concurrency limit** | At most so many requests at the same time |
+
 !! I use a token bucket: the size allows a short rush, the refill speed is the long-term limit.
 !! The counters are in Redis and change in one atomic step, so many servers count together.
 !! I answer with 429 and Retry-After, and I decide per feature whether to fail open or closed.

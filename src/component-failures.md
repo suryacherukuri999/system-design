@@ -153,6 +153,17 @@ A plan B that nobody has ever used does not work. So people break things **on pu
 - A *game day*: the team stops a database together and watches. Nearly always something surprising comes out, such as a timeout that nobody had set.
 - And [alarms](alerts.html), so that you know it before the customers do.
 
+## The official words
+| They say | It means |
+| **Fault tolerance** | It goes on although a part is broken |
+| **Redundancy** | More than one of every important part |
+| **Availability zone** | A building of its own, with its own power |
+| **Synchronous, asynchronous replication** | No loss but slower, or quick but the last second may be lost |
+| **Fencing (epoch)** | The old leader is refused |
+| **Retry storm, thundering herd** | Everybody comes back at once |
+| **Decoupling** | A queue in between, so that one may stop without the other |
+| **Chaos engineering** | Breaking parts on purpose, to see if the rest holds |
+
 ## In the interview
 Your picture is finished. Now take a coloured pen and go from box to box: "What if this one fails?"
 

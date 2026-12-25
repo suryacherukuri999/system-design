@@ -141,6 +141,15 @@ With **end-to-end encryption** only the two phones have the keys. The server onl
 | New version of the servers | Take one after another out, send its phones gently to others |
 | New Year's Eve | Ten times more messages. The queue catches it, ticks come a little later |
 
+## The official words
+| They say | It means |
+| **Presence** | Who is online now |
+| **Delivery receipt, read receipt** | It arrived, and it was read |
+| **Fan out** | One message goes to all in the group |
+| **Sequence number** | A counter in each chat, so that the order is clear |
+| **Session registry** | The list of who hangs on which server |
+| **Offline sync (inbox)** | What waits for a phone that was off |
+
 !! The line is a WebSocket, and a small list in Redis says who is connected to which server.
 !! I save first and deliver afterwards. Each chat has its own counter, so phones can ask for "everything after 55".
 !! In groups I store the message once and send it once per server, not once per person.

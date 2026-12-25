@@ -137,6 +137,15 @@ It is fine to use two: Kafka for the river of events, and a simple queue for the
 
 If a direct call is good enough, make a direct call.
 
+## The official words
+| They say | It means |
+| **Exchange, binding** | The sorting place in RabbitMQ, and the rule that leads to a queue |
+| **Partition, offset** | One row of messages in Kafka, and the place in it |
+| **Durability, replication** | It survives a restart, and other machines have it too |
+| **Publisher confirm** | The broker says "I have it safely" |
+| **Backpressure** | The full broker slows the senders down |
+| **Zero copy, page cache** | Kafka sends straight from the memory of the system. That makes it quick |
+
 !! A broker keeps, sorts, delivers and remembers. Sender and receiver never need to be there at the same time.
 !! RabbitMQ is a clever sorter that deletes finished messages. Kafka is a log that stays, and each reader remembers its own place.
 !! The sender must wait for "stored and copied". Without that, a crash loses messages that everybody believed were safe.

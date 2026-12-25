@@ -136,6 +136,17 @@ cols: Point | RabbitMQ | [Kafka](kafka.html) | [SQS](sqs.html)
 {good} Take it for | Tasks with rules, retries, priorities | Events that many read, also again | Tasks in AWS
 ::
 
+## The official words
+| They say | It means |
+| **AMQP** | The language spoken with it |
+| **Direct, topic, fanout exchange** | Exact name, name with a pattern, or to all |
+| **Durable queue, persistent message** | Both are needed to survive a restart |
+| **Ack, nack, requeue** | Done, not done, put it back |
+| **Prefetch (QoS)** | How many a worker may hold at once |
+| **Dead letter exchange, TTL** | Where failed ones go, and how long one may wait. Together they make a delay |
+| **RPC, correlation ID, reply queue** | A question by message, and how the answer finds its way back |
+| **Virtual host** | A separate room for each app |
+
 !! The shop sends to an exchange and does not know who listens. A new service just adds its own queue.
 !! Receipts on both sides: the broker confirms to the sender, the worker confirms after the work.
 !! Important queues are quorum queues on three machines. After three tries with waiting, the message goes to the dead letters.

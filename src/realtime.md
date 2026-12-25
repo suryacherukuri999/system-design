@@ -154,6 +154,11 @@ Anna | Server
 1+>0: message 44
 ::
 
+## The official words
+| They say | It means |
+| **Pub/sub** | One speaks into a channel, all listeners hear it |
+| **Persistent connection** | A line that stays open |
+
 !! For one-way updates I take SSE, it is plain HTTP and reconnects by itself. For chat I take WebSockets.
 !! WebSocket servers hold state, so I connect them with a message bus and save messages before sending them.
 !! After a restart clients reconnect with a random delay, so they do not all come at the same second.

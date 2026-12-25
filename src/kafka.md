@@ -160,6 +160,13 @@ cols: | Queue (RabbitMQ, SQS) | Kafka
 ## A small calculation
 You expect 100 MB per second. One reader manages 10 MB per second. So you need at least 100 / 10 = **10 partitions**, better 20 for later. Seven days of 100 MB per second are about 60 TB, and with 3 copies 180 TB. That is why the lifetime matters.
 
+## The official words
+| They say | It means |
+| **Retention** | How long messages are kept, read or not |
+| **Stream processing** | Working on messages as they come |
+| **Log compaction** | Only the last message of each key is kept |
+| **KRaft** | Kafka chooses its leader itself, without ZooKeeper |
+
 !! Kafka is a log. Messages stay, and each group has its own offset, so many readers can use the same stream and read it again.
 !! The key decides the partition, and there is order only inside a partition. So I use the order id or user id as key.
 !! The number of partitions is the largest number of workers in a group. I watch the lag.

@@ -178,6 +178,15 @@ cols: You need | Take
 {hot} It must run without AWS | [Cassandra](cassandra-dynamo.html), [MongoDB](mongodb.html)
 ::
 
+## The official words
+| They say | It means |
+| **RCU, WCU** | One unit of reading, and one of writing |
+| **Adaptive capacity** | A busy part gets more by itself, up to a limit |
+| **Write sharding** | A number is added to a hot key, so it spreads out |
+| **GSI, LSI** | A second key over everything, or a second order inside one partition |
+| **TransactWriteItems** | Up to 100 changes, all or none |
+| **DynamoDB Streams** | Every change as a message |
+
 !! I first write down the questions, then I choose partition key and sort key so that each question is one Query.
 !! For the seat I use a conditional write: only if it is still free. No lock needed.
 !! A famous post would be a hot key, so I spread its counter over ten keys and add them up when reading.

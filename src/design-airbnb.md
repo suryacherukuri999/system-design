@@ -246,6 +246,13 @@ Payment > Bank
 | The paid message comes after 11 minutes | If the nights are still free, book them. If not, give the money back |
 | A home is in the newspaper | 100,000 people look at it. A [cache](caching.html) answers them, only bookings reach the database |
 
+## The official words
+| They say | It means |
+| **Geospatial search** | Finding homes inside a piece of the map |
+| **Bounding box** | The frame of the map you see |
+| **Availability calendar** | Which nights are still free |
+| **Pessimistic, optimistic locking** | Lock first, or check at the end |
+
 !! I separate searching and booking. Search runs on a copy that may be two seconds old, and the booking checks again in the real database.
 !! There is one row per home and night. I take all nights in one UPDATE that only touches free rows, and if fewer rows change than I need, I undo it.
 !! Nights are held for 10 minutes while the guest pays. An old hold counts as free, so nothing depends on a cleaning job.

@@ -117,6 +117,15 @@ A well-known case: in October 2018 a line at GitHub was broken for only **43 sec
 
 > tip: Practise it|Pull the cable on purpose, on a quiet Tuesday morning. A switch that was never tested does not work at night.
 
+## The official words
+| They say | It means |
+| **Quorum** | More than half must agree, and only one side can have that |
+| **Fencing token (epoch, generation)** | A number that grows. The old leader has a smaller one and is refused |
+| **Arbiter (witness)** | A third small voter, so that there is a majority |
+| **STONITH, self fencing** | Switch the other one off, or stop yourself when alone |
+| **Failover** | Another one takes over |
+| **Reconciliation** | Putting two histories together again afterwards |
+
 !! Split brain means that two nodes both think they are the leader and both accept writes.
 !! I need a majority to become the leader, so I use three or five nodes, or two and a witness.
 !! Against an old leader that wakes up I use a growing number (fencing token) that the storage checks.

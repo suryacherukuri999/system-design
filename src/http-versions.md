@@ -121,6 +121,12 @@ You do not have to change your program. Usually the CDN or load balancer speaks 
 
 > note: Old tricks that are no longer needed|For HTTP/1.1 people glued many small pictures into one file and spread files over several domains. With HTTP/2 and 3 this is unnecessary, and it even hurts caching.
 
+## The official words
+| They say | It means |
+| **Persistent connection** | One connection for many requests, since HTTP/1.1 |
+| **Pipelining** | Several requests without waiting for answers. Hardly ever used |
+| **0-RTT** | The first request travels together with the greeting |
+
 !! HTTP/2 sends many requests at once over one connection, but one lost packet still stops them all, because TCP is underneath.
 !! HTTP/3 uses QUIC over UDP: a loss only stops one stream, the hello is shorter, and the connection survives a network change.
 !! Between my own services I would use HTTP/2 or gRPC. For users on phones I turn on HTTP/3 at the CDN.

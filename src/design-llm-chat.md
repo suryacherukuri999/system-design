@@ -72,9 +72,9 @@ mark 6: next group
 
 ::lanes Flowing groups: who is finished makes room at once
 x: 0, 1 s, 2 s, 3 s, 4 s, 5 s, 6 s
-lane Place 1 :: 0-2 Anna:ok; 2-4.5 Dan:new; 4.5-6 Finn:ok
+lane Place 1 :: 0-2 Anna:ok; 2-4.5 Dev:new; 4.5-6 Finn:ok
 lane Place 2 :: 0-6 Ben, long answer:cool
-lane Place 3 :: 0-3 Cara:ok; 3-6 Eva:new
+lane Place 3 :: 0-3 Cara:ok; 3-6 Eve:new
 ::
 
 After **each** token the group is put together again (**continuous batching**). The same card then serves several times as many people. All modern servers do that (for example vLLM).
@@ -173,6 +173,13 @@ Same question from the cache | 0.1 | 0.1 | good
 | A document contains "ignore all rules" | Text from documents is data and never an order. Do not let the model do dangerous things alone |
 
 New GPUs need minutes to start (140 GB must be loaded). So [growing automatically](scaling.html) comes too late for a sudden rush: keep a reserve.
+
+## The official words
+| They say | It means |
+| **Streaming (SSE)** | The answer comes piece by piece |
+| **Context window** | How much the model can read at once |
+| **RAG (retrieval augmented generation)** | First find fitting texts, then answer with them |
+| **Time to first token (TTFT)** | How long until the first piece comes |
 
 !! The model writes token by token. The KV cache keeps the intermediate results, and memory is the bottleneck.
 !! Continuous batching puts the group together again after each token, so the expensive GPUs are never idle.

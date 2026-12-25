@@ -133,6 +133,15 @@ The newest ones only into memory. Everything also goes through [Kafka](kafka.htm
 
 The same design carries a food delivery service: there the "ride" has one more stop, the restaurant, and the clever part is to send the courier so that they arrive just when the food is ready.
 
+## The official words
+| They say | It means |
+| **Dispatch (matching)** | Which driver gets which rider |
+| **Geohash, H3** | The map in small squares or hexagons |
+| **Trip state machine** | Asked, accepted, on the way, driving, done |
+| **ETA** | When the car will be there |
+| **Surge pricing** | Dearer where many want a car and few are there |
+| **Lease (driver lock)** | A driver is asked by one trip only, for some seconds |
+
 !! Positions and rides are different: positions live in memory and may get lost, rides are in SQL and must be right.
 !! I find candidates by map boxes, and only for these I ask for the real travel time.
 !! A driver is reserved with a conditional update, and an offer ends after 15 seconds.

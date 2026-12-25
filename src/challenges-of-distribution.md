@@ -134,6 +134,13 @@ cols: You believe | The truth
 
 > tip: Only as much as needed|One database with a copy, some servers without memory in front, a cache. That carries surprisingly many users. Cut further only when you can say which of the four reasons it is.
 
+## The official words
+| They say | It means |
+| **Network partition** | The machines live, but cannot hear each other |
+| **Unreliable network** | Messages get lost, come late or come twice |
+| **Clock skew** | Two clocks never show quite the same |
+| **Fallacies of distributed computing** | Eight wrong beliefs, like "the network is reliable" |
+
 !! With many machines messages get lost, parts fail alone, and there is no common clock. I design for these three from the start.
 !! No answer does not mean "not done". So every important request can be repeated without harm.
 !! I distribute only for a reason: size, load, distance or safety against failure.

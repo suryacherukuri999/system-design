@@ -145,6 +145,14 @@ cols: | [Bloom filter](bloom-filter.html) | Count-min sketch | [HyperLogLog](hyp
 
 **Not for:** money, votes, invoices, and everything that must be exact. And not if there are only 10,000 different things: a normal list is exact and small enough.
 
+## The official words
+| They say | It means |
+| **Frequency estimate** | About how often it came |
+| **Width, depth** | More columns make the error smaller, more rows make it surer |
+| **Overestimate** | The number may be too big, never too small |
+| **Heavy hitters (top k)** | Those that come most often |
+| **Merge** | Add two tables, field by field |
+
 !! It is a small table of counters. Each word raises one counter in every row, and I take the smallest one as the answer.
 !! It never says too little, only sometimes too much, and the mistake is a part of the total. So it is good for the frequent things.
 !! With a small heap beside it I get the top 10. Tables of several servers can simply be added.

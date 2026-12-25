@@ -143,6 +143,18 @@ cols: You have | Better
 {hot} Graphics cards, 100 GB of memory | Your own machine
 ::
 
+## The official words
+| They say | It means |
+| **Handler** | The function that is called |
+| **Execution environment** | The small room it runs in: init, invoke, shutdown |
+| **Reserved, provisioned concurrency** | A fixed share, or some that are always warm |
+| **Throttling** | Too many at once. The rest get "429" |
+| **Event source mapping** | Lambda itself fetches messages from the queue |
+| **Partial batch response** | Only the failed messages come again |
+| **Destination, dead letter queue** | Where the result or the failure goes |
+| **Layer, container image** | Shared code beside it, or everything in one package |
+| **IAM role** | What it may do in the cloud |
+
 !! Thumbnails are made by a Lambda that an S3 event starts. It can come twice, so it writes to the same name again.
 !! I limit how many run at the same time, so a rush cannot kill the database.
 !! The first call can be slow. If that matters for users, I keep some rooms warm.

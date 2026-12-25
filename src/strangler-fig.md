@@ -108,6 +108,16 @@ For a year or two both systems run. That is twice the work, twice the watching. 
 **Yes:** a large old system that must not stand still, and where requests can be caught in front.
 **No:** a small program that you can write again in three weeks. Or if you cannot put a door in front, for example when everything happens inside one database.
 
+## The official words
+| They say | It means |
+| **Strangler fig pattern** | The new system grows around the old one until that is gone |
+| **Legacy system** | The old program that still earns the money |
+| **Big bang rewrite** | Everything new on one day. It often goes wrong |
+| **Facade (routing layer)** | The door in front that sends each path to old or new |
+| **Incremental migration** | One small piece after the other |
+| **Shadow traffic** | The new one gets a copy of the calls, its answers are only compared |
+| **Rollback** | Back to the old one with one switch |
+
 !! I put a door in front of the old system and move one path after the other to new services. Going back is one line.
 !! First I let the new one answer in secret and compare, then I open it for 1, 10, 50, 100 percent.
 !! Each fact has exactly one owner, and a piece is finished only when the old code is deleted.

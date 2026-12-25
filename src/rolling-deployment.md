@@ -115,6 +115,14 @@ cols: Situation | Rolling?
 {hot} Both versions cannot live together | Recreate or blue-green
 ::
 
+## The official words
+| They say | It means |
+| **Batch size** | How many are changed at the same time |
+| **Readiness probe** | A new one gets users only when it says "ready" |
+| **Connection draining** | The old one finishes its work first |
+| **Backward compatible** | Old and new run side by side and understand the same data |
+| **Expand and contract** | Add the new column, move over, then drop the old one |
+
 !! I replace a few servers at a time. Each one finishes its requests, gets the new version, and comes back only when it is ready.
 !! If the new version never gets ready, the roll-out stops by itself.
 !! For some minutes both versions run, so database, messages and files must fit both.

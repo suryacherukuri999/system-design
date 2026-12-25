@@ -129,6 +129,14 @@ Not changed? | Come back in twice the time
 Ask cheaply | `If-Modified-Since`: "304, nothing new" costs almost nothing
 ::
 
+## The official words
+| They say | It means |
+| **URL frontier** | The queue of pages still to visit |
+| **Politeness (robots.txt)** | Not too often to one site, and only where it is allowed |
+| **URL normalization** | Many ways to write one address become one |
+| **Content deduplication (SimHash)** | The same text at two addresses counts once |
+| **BFS (breadth first search)** | First all near pages, then the farther ones |
+
 !! The heart is a list of addresses with one queue per website, so I am polite and quick at the same time.
 !! A Bloom filter tells me with little memory whether I know an address already.
 !! An address is ticked off only when the page is saved. So a crash loses nothing.

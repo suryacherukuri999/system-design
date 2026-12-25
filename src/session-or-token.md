@@ -137,6 +137,13 @@ The browser never sees the letter. Logging out works at once, because the door a
 | Many services that need to know who is asking | Signed token inside |
 | Not sure | Session. It is simpler and safer to start with |
 
+## The official words
+| They say | It means |
+| **Stateful, stateless** | The server keeps something about you, or the token brings everything along |
+| **Revocation** | Making a login worthless before its time is over |
+| **Bearer token** | Whoever holds it may use it, like a cinema ticket |
+| **Self-contained** | Everything needed for the check is inside the token |
+
 !! With a session the server keeps the state and the browser only holds a number. With a signed token the state travels with the request.
 !! Sessions are easy to end but need a shared store. Tokens need no store but are hard to take back, so I keep them short and use a refresh token.
 !! A good mix: a session cookie at the gateway, and short signed tokens between the services.

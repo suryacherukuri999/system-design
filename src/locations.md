@@ -118,6 +118,13 @@ More: [design Uber](design-uber.html).
 ## Do you need a real road?
 "2 km as the crow flies" can be 9 km by car if a river lies between. So first find 20 candidates by distance, and only for these ask the map service for the real travel time.
 
+## The official words
+| They say | It means |
+| **Geospatial index (spatial index)** | An index for places on a map |
+| **Proximity search** | What is near me |
+| **Haversine formula** | The distance along the round earth |
+| **Bounding box** | A simple frame around the circle, checked first |
+
 !! A normal index knows only one direction. So I cut the map into boxes with names, and nearby places share the beginning of the name.
 !! I always look into the neighbouring boxes too, and calculate the real distance at the end.
 !! Moving things I keep in memory, one group per city. Old places are not important.

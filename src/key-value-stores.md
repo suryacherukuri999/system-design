@@ -120,6 +120,14 @@ A star posts something, and a million people read the same key. It lives on **on
 | RocksDB | A library inside other databases |
 | etcd | Small but strict, for settings and locks ([Raft](raft.html)) |
 
+## The official words
+| They say | It means |
+| **Persistence** | It survives a restart, because it is also on the disk |
+| **Composite key** | A key of two parts: who, and which of their things |
+| **Partition key** | The part that decides which machine keeps it |
+| **Quorum** | Enough copies must answer, mostly more than half |
+| **Leaderless replication** | There is no boss. Every copy may take a write |
+
 !! A key-value store finds one thing by its exact name in one step. It cannot search inside the values.
 !! I design the keys from the questions, because the key is the only way in.
 !! If W + R is larger than N, a read always meets at least one machine with the newest value.

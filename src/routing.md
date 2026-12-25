@@ -146,6 +146,11 @@ App servers ~> NAT gateway: to go out, for updates
 - A subnet is **public** when its routing table sends `0.0.0.0/0` to that door.
 - A **private** subnet has no such line. Its machines go out through the **NAT gateway**, and nobody can come in.
 
+## The official words
+| They say | It means |
+| **Longest prefix match** | The most exact line of the list wins |
+| **MTU, fragmentation** | The largest packet that a line takes. Larger ones are cut into pieces |
+
 !! Only the load balancer sits in the public subnet. App servers and the database are private, and they go out through a NAT gateway.
 !! A router chooses the most exact match in its table, and the default route catches the rest.
 !! Anycast lets many places share one address, so users reach the nearest one without any DNS trick.

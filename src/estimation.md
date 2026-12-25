@@ -117,6 +117,16 @@ cols: If you find | Think of
 
 > warn: Four usual mistakes|Bits and bytes mixed up (times 8). Forgot the peak. Forgot the copies. Calculated for ten minutes and then never used the numbers.
 
+## The official words
+| They say | It means |
+| **Back of the envelope estimation** | A quick sum with round numbers |
+| **QPS (RPS)** | Questions in one second |
+| **DAU, MAU** | People who come each day, and each month |
+| **Peak factor** | The busiest hour compared with the average, mostly 2 to 5 times |
+| **Throughput, bandwidth** | How much really goes through, and how much could |
+| **Order of magnitude** | Ten times more or less. Only that matters here |
+| **Capacity planning** | How many machines to buy |
+
 !! A day has about 100,000 seconds, so 1 million per day is about 10 per second.
 !! I compare reads and writes first. That tells me whether I need caches or shards.
 !! After each sum I say what follows from it for the design.

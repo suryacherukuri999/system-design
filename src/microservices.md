@@ -221,6 +221,14 @@ Then it is better to put them back together.
 | You know the business and its borders well | A young product that changes every week |
 | Somebody can take care of the platform | Nobody has time for that |
 
+## The official words
+| They say | It means |
+| **Bounded context** | One area in which each word has one meaning. One service for it |
+| **Database per service** | Nobody else may touch its tables |
+| **Conway's law** | A system ends up looking like the teams that build it |
+| **Event driven communication** | Telling the others what happened, without waiting for them |
+| **Orchestration (Kubernetes)** | Starting, placing and restarting the many small programs |
+
 !! I start with a cleanly divided monolith and cut out a service only for a clear reason: different growth, a separate team, or separate failure.
 !! Each service owns its data. Others ask through its API or listen to its events.
 !! I prefer events between services, because long chains of calls fail together.

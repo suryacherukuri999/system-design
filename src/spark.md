@@ -115,13 +115,13 @@ lane Task Mega :: 0-4 still working:hot
 
 ::tables Salt: make ten small keys out of one large one
 [before] key, rows
-Mega, 1 000 000 !hot
-Tiny, 1 000
+Mega, 1,000,000 !hot
+Tiny, 1,000
 [after] key, rows
-Mega_0, 100 000 !ok
-Mega_1, 100 000 !ok
+Mega_0, 100,000 !ok
+Mega_1, 100,000 !ok
 ..., ...
-Mega_9, 100 000 !ok
+Mega_9, 100,000 !ok
 op the other table must be repeated ten times, once for each number
 ::
 
@@ -162,6 +162,18 @@ Data lake (Parquet) > Spark, at night
 Spark, at night > Tables for reports
 Tables for reports > Screen
 ::
+
+## The official words
+| They say | It means |
+| **Transformation, action** | Only planned, or really done now |
+| **Lazy evaluation** | Nothing runs before a result is needed |
+| **Catalyst optimizer** | Finds a better plan for what you wrote |
+| **Predicate pushdown, partition pruning** | Filter while reading, and skip whole folders |
+| **AQE (adaptive query execution)** | The plan is improved while it runs |
+| **Repartition, coalesce** | Share out anew, or just put pieces together |
+| **Data skew** | One piece is far bigger than the others |
+| **Lineage** | How each piece was made, so that a lost one can be made again |
+| **Structured Streaming** | Very small heaps, one after the other |
 
 !! Events land as Parquet files in S3, sorted by date. A nightly Spark job joins them with the small product table by broadcast.
 !! The expensive thing is the shuffle, so I filter early and take only the columns I need.

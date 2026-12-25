@@ -199,6 +199,13 @@ Learning > Map of films
 | Our door is unreachable | Three films are loaded, more are on the list. She can swipe on for a minute |
 | A CDN city | The next city. The start takes a little longer |
 
+## The official words
+| They say | It means |
+| **Candidate generation (retrieval)** | From millions of films to a few hundred |
+| **Ranking** | A slower, better look at those few hundred |
+| **Two tower model** | One list of numbers for you, one for the film. Near means good |
+| **Exploration** | Now and then something new, to learn |
+
 !! "The client prefetches the first seconds of the next two videos, so a swipe starts at once."
 !! "Two stages: a cheap nearest neighbour search picks 2,000 candidates, then a heavy model ranks them by predicted watch time, likes and shares."
 !! "New videos get a small test audience. That solves the cold start and gives unknown creators a chance."

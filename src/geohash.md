@@ -230,6 +230,15 @@ cols: Situation | Geohash?
 {tcp} The whole Earth, exact areas | [S2 or H3](s2-h3.html)
 ::
 
+## The official words
+| They say | It means |
+| **Base32** | The 32 signs a geohash is written with |
+| **Interleaving** | The bits of both directions, taken in turn |
+| **Prefix** | The first signs. Same beginning, same area |
+| **Precision** | How many signs, so how small the square |
+| **Neighbour cells** | The 8 squares around |
+| **Boundary problem** | Two houses side by side with quite different names |
+
 !! Geohash turns two numbers into one word. The same beginning means the same box, so a normal index can find it.
 !! Near places can have different words when a border runs between them, so I always ask the 8 neighbours too.
 !! Boxes only give candidates. At the end I calculate the real distance.

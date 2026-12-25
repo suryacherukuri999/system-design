@@ -153,6 +153,14 @@ cols: Situation | Take
 {hot} "Two people must never get the same seat" | Database [transaction](transactions.html), not only a lock
 ::
 
+## The official words
+| They say | It means |
+| **Mutual exclusion (mutex)** | Only one at a time |
+| **SET NX PX (older: SETNX)** | In Redis: set only if free, with an end time |
+| **TTL (lease)** | The lock opens by itself after a while |
+| **Watchdog** | A helper that renews the time while the work goes on |
+| **Pessimistic, optimistic locking** | Lock first, or check at the end whether somebody was quicker |
+
 !! A lock between machines needs an end, because its owner can die.
 !! An owner can be frozen and come back too late. So the storage checks a ticket number that only goes up.
 !! First I look for something simpler: a unique index, a conditional update, or a queue with a key.

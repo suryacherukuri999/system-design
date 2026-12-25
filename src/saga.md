@@ -153,6 +153,14 @@ cols: What happens | Then
 
 > tip: Before you go live|Does each step have an opposite step? A key? A time limit? Can you see where order 7 is now? Does somebody get a call when one is stuck?
 
+## The official words
+| They say | It means |
+| **Saga pattern** | A row of small transactions, each with a way back |
+| **Compensating transaction** | The step that undoes an earlier one |
+| **Semantic lock** | A note "still in work" on the row |
+| **Pivot transaction** | From here on there is no way back, only forward |
+| **Idempotency key** | Makes a repeated step harmless |
+
 !! A saga is a chain of small transactions. If one fails, I run the opposite steps backwards.
 !! For more than three steps I use a conductor that writes down where it is, so it can go on after a crash.
 !! Half-done states are visible, so I mark them as pending or reserved, and the step that cannot be undone comes last.

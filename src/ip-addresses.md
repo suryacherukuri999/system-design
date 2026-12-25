@@ -140,6 +140,16 @@ Laptop | Everybody nearby | Router^192.168.1.1
 
 > warn: A very common beginner bug|A server that listens on 127.0.0.1 can only be reached from the same machine. In a container or on a cloud machine it must listen on 0.0.0.0.
 
+## The official words
+| They say | It means |
+| **CIDR notation** | The way to write a block of addresses, for example 10.0.0.0/20 |
+| **Subnet mask** | Says which part of the address names the network |
+| **Prefix** | The first bits. They are the same for every address in the block |
+| **Static IP, dynamic IP** | An address that stays, or one that changes from time to time |
+| **VPC (virtual private cloud)** | Your own fenced network at the cloud company |
+| **VPN** | A locked tunnel into a private network |
+| **X-Forwarded-For** | The header in which a proxy writes down the real address of the user |
+
 !! I would put the database in a private subnet with no public address, and only the load balancer in a public one.
 !! One server port can hold many thousands of connections, because each is known by four numbers, not one.
 !! For the cloud network I would take a /16 and cut it into /24 subnets, one per zone and per layer.

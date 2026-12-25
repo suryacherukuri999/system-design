@@ -181,6 +181,15 @@ What helps:
 
 The rule behind all this is **least privilege**: everybody has what they need for today's work, and nothing more.
 
+## The official words
+| They say | It means |
+| **Principal, resource, action** | Who, on what, does what |
+| **Role hierarchy** | The bigger role holds the smaller one |
+| **Privilege creep** | People change jobs and keep the old rights |
+| **Multi tenant** | A role counts only inside one customer |
+| **IDOR** | Changing the number in the address and seeing somebody else's data |
+| **Audit log** | Who did what and when |
+
 !! The code checks a permission like orders:refund, never a role name. Roles are only bundles.
 !! Deny by default, and after the role check I check the object: does this order belong to this user or this company?
 !! Cached roles live only for minutes, and removing a role clears the cache at once.

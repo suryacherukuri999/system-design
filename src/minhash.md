@@ -135,6 +135,12 @@ Each text goes through on its own, so this can easily be spread over many machin
 - **Very short texts.** Three words give one piece: all or nothing.
 - **Small amounts.** With 1,000 texts simply compare each with each.
 
+## The official words
+| They say | It means |
+| **LSH (locality sensitive hashing)** | Puts similar ones into the same box |
+| **Near duplicate detection** | Finding texts that are almost the same |
+| **SimHash** | Another way: similar texts differ in only a few bits |
+
 !! I cut texts into small pieces, and similarity is how many pieces both have, divided by all pieces.
 !! MinHash keeps only the smallest hash for 100 hash functions. The share of equal numbers is the similarity.
 !! With bands I only compare texts that share a box, not half a trillion pairs.

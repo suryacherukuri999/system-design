@@ -248,6 +248,15 @@ Line servers > Viewers
 | A line server dies | The phones connect to another one and fetch the state |
 | We ourselves are down at 15:00 | Move the end of all these auctions. It must not be the bidders' loss |
 
+## The official words
+| They say | It means |
+| **Optimistic concurrency** | Save the bid only if the highest one is still the same |
+| **Bid increment, reserve price** | The smallest step up, and the secret lowest price |
+| **Soft close (anti sniping)** | A bid in the last seconds gives everybody more time |
+| **Pub/sub** | All who watch hear the new price |
+| **Strong consistency** | There is only one highest bid |
+| **Delayed job (scheduler)** | Ends the auction at the right second |
+
 !! All bids for one auction go through one partition and one worker, so there are no races and first come is first served.
 !! With proxy bidding the price is the second highest maximum plus one step, and the maximum is never shown.
 !! Closing is a message in the same queue as the bids, and it only works from the state "open", so an auction ends exactly once.

@@ -6,7 +6,7 @@ Your server stands in Dallas. A user in Delhi opens your page. Each question tra
 
 ::flow Far away, or around the corner
 User in Delhi#1:c@0,0 | Your server in Dallas#1:s@2,0
-User in Delhi#2:c@0,1 | CDN server in Delhi:ok@1,1 | Your server in Dallas#2:s@2,1
+User in Delhi#2:c@0,1 | CDN server in Delhi:cache@1,1 | Your server in Dallas#2:s@2,1
 User in Delhi#1 => Your server in Dallas#1: 230 ms, every time
 User in Delhi#2 +> CDN server in Delhi: 10 ms
 CDN server in Delhi ~> Your server in Dallas#2: rarely
@@ -175,6 +175,12 @@ And watch these numbers: hit rate, requests that still reach your server, and ho
 Without a CDN | 10 TB | 10 | hot
 With a CDN, 95% hits | 0.5 TB | 0.5 | good
 ::
+
+## The official words
+| They say | It means |
+| **Geo routing** | Sending each user to a place nearby |
+| **Versioned URL** | The version is in the name, like app.v2.js, so the old copy disturbs nobody |
+| **Cloudflare, Akamai, CloudFront, Fastly** | Names of well known CDNs |
 
 !! A CDN keeps copies near the users, takes the load from my servers and stops attacks early.
 !! Files get a new name for each version and may be kept for a year. The HTML page has a short lifetime.

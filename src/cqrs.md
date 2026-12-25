@@ -119,6 +119,13 @@ More code, more moving parts, and a new question on each page: "how old may this
 | A hundred times more reading than writing | Reading and writing look the same |
 | Several views of the same data | A small team at the start |
 
+## The official words
+| They say | It means |
+| **Projection** | The program that builds the reading form from the changes |
+| **Read model, write model** | The form for reading, and the form for changing |
+| **Eventual consistency** | The reading form is a little late |
+| **Rebuild** | Throwing the reading form away and making it anew |
+
 !! CQRS separates commands, which change something, from queries, which only read. Each side gets the model it needs.
 !! The small form uses one database. The large form has its own read stores that are filled by events.
 !! The price is a small delay, so I say where I need the exact value and read that from the write side.

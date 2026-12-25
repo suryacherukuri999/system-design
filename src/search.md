@@ -246,6 +246,18 @@ cols: | By words | By meaning
 
 **No,** as the only database: it has no transactions over several texts, new things appear a moment later, it does not join well, and it wants much memory. And for a small site the text search inside PostgreSQL is enough.
 
+## The official words
+| They say | It means |
+| **Token, tokenizer** | One piece of text, and the part that cuts the text into pieces |
+| **Stemming** | "Running" and "runs" both become "run" |
+| **Stop words** | Very common words like "the" that may be left out |
+| **TF IDF, BM25** | Points: more for a rare word, more when the text holds it often |
+| **Relevance ranking** | Putting the best text on top |
+| **Phrase search, fuzzy search** | Words side by side, or words with a typing mistake |
+| **Autocomplete (typeahead)** | Suggestions while you type |
+| **Vector search (semantic search)** | Finds the same meaning in other words |
+| **Lucene, Elasticsearch, OpenSearch** | The library inside, and two servers built on it |
+
 !! An inverted index is a list per word: in which texts does it stand? The question goes through the same steps as the texts.
 !! The database stays the truth. The search index is a copy that follows its stream of changes, about a second behind.
 !! For suggestions I prepare the best answers for each beginning, so that typing only needs one lookup.

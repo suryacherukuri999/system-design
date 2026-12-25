@@ -203,6 +203,13 @@ cols: | 2PC | Saga | Reserve and confirm
 
 > tip: First ask: do I need it at all?|If two things must always change together, maybe they belong into the **same service and the same database**. That is the simplest distributed transaction: none.
 
+## The official words
+| They say | It means |
+| **Atomicity** | All or nothing |
+| **Compensating transaction** | The step that undoes an earlier one |
+| **Eventual consistency** | Right a little later |
+| **Idempotent** | Doing it twice changes nothing more |
+
 !! Between services I use a saga: small steps, each with an opposite step, and a conductor that remembers where it is.
 !! The outbox makes "save and tell" one step, and receivers ignore doubles.
 !! Two-phase commit is exact but blocks when the coordinator dies, so I leave it inside the database.

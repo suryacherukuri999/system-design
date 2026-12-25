@@ -111,6 +111,15 @@ Walls also separate what is unused. If the price room is empty and the reviews r
 
 Watch: how full is each room? How many are refused? If one refuses all the time, either the number is too small, or the helper behind it is ill.
 
+## The official words
+| They say | It means |
+| **Bulkhead pattern** | Walls inside, so that one leak does not sink the ship |
+| **Isolation** | What happens in one room stays there |
+| **Concurrency limit** | How many may be inside at the same time |
+| **Cascading failure** | One slow part takes the next ones down |
+| **Noisy neighbour (multi tenant)** | One customer takes so much that the others suffer |
+| **Fail fast, fallback** | Say no at once, and show something simpler |
+
 !! Each dependency gets its own limited share of workers or connections, so a slow one can only use up its own.
 !! When the share is full I refuse at once and show the page without that part.
 !! The same idea works for customers, containers, zones and cells.

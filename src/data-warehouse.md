@@ -156,6 +156,15 @@ There is also a way to have both in one: the [lakehouse](data-lakehouse.html).
 
 **When?** If reports disturb your shop, if the answer lies in several systems, or if you need history. With 50 GB a [copy](replication.html) of your PostgreSQL is enough for a long time.
 
+## The official words
+| They say | It means |
+| **Columnar storage** | Each column lies together, so only the needed ones are read |
+| **Fact table, dimension table** | What happened, and who, what, where and when |
+| **Star schema, snowflake schema** | Facts in the middle, dimensions around, and those split again |
+| **MPP (massively parallel processing)** | Many machines work on one question |
+| **Zone maps** | Smallest and largest value of each block, to skip it |
+| **Separation of storage and compute** | Keep much, and rent the thinking only when needed |
+
 !! The shop's database is for small, quick changes. For questions over millions of rows I take a warehouse that stores by column.
 !! It is quick because it reads only a few columns, they are packed well, and whole blocks are skipped.
 !! I arrange the tables as a star: facts with numbers in the middle, descriptions around them. First I decide what one row means.

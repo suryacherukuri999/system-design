@@ -157,6 +157,12 @@ cols: Feature | Choice | Why
 {tcp} Own profile | Read your own writes | The user must see what was just saved
 ::
 
+## The official words
+| They say | It means |
+| **Network partition** | The line between machines is cut, but both sides still run |
+| **Quorum** | More than half of the machines must agree |
+| **Stale read** | An answer that is already old |
+
 !! P is not a choice, networks fail. During a failure I choose between correct and reachable, and I choose it per feature.
 !! On a normal day the choice is between quick and correct (PACELC).
 !! Agreement needs a majority. With 5 machines 2 may die. I use etcd or ZooKeeper instead of building it.

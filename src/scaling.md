@@ -166,6 +166,13 @@ Waiting for locks? | Shorter transactions
 Waiting for another service? | Ask in parallel, cache its answers, use a queue
 ::
 
+## The official words
+| They say | It means |
+| **Scalability** | The ability to serve more people by adding machines |
+| **Sticky session** | The load balancer always sends one user to the same server |
+| **Read replica** | A copy of the database that only answers questions |
+| **Multi-region** | The system stands in several parts of the world |
+
 !! I start simple and add a part only when I can say which problem it solves.
 !! Servers keep nothing about the user, so I can add, remove or lose them at any time.
 !! The order is usually: load balancer, cache and CDN, read copies, queue, shards, regions.

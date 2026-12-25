@@ -122,6 +122,14 @@ Stock was 1 => After merging: stock is -1
 
 Ready to use: Redis Enterprise and Riak (databases), Yjs and Automerge (for web apps).
 
+## The official words
+| They say | It means |
+| **Strong eventual consistency** | Same changes seen, same state, in any order |
+| **G counter, PN counter** | Only up, or up and down |
+| **LWW register, MV register** | The last one wins, or both are kept |
+| **G set, 2P set, OR set** | Only add, remove for ever, or add again after removing |
+| **State based, operation based** | Send everything, or only the change |
+
 !! A CRDT is a data type whose merge gives the same result in any order, even if messages arrive twice.
 !! For a counter each replica counts for itself, and merging takes the larger number per replica.
 !! They cannot protect rules like "stock never below zero", because no replica asks the others first.
