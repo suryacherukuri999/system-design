@@ -93,7 +93,7 @@ line Mistake: 0.75 3.25, 1.5 2.3, 3 1.6, 6 1.15, 12 0.81, 24 0.57, 48 0.41
 mark 12 0.81 b: Redis is here
 ::
 
-Each box holds a number up to 63, so 6 bits are enough. And the size does **not** grow with the number of visitors: 1 million or 10 billion, always 12 KB.
+Each box holds a number up to 63, so 6 bits are enough. And it stays **12 KB**, whether 1 million or 10 billion people come.
 
 **Only a few visitors?** Then most boxes are still empty, and the formula is bad. So for small numbers another way is used: count the empty boxes and calculate from that. A newer version (**HyperLogLog++**) does this change smoothly, and stores nearly empty ones in even less space.
 

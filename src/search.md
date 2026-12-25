@@ -246,7 +246,7 @@ cols: | By words | By meaning
 
 **No,** as the only database: it has no transactions over several texts, new things appear a moment later, it does not join well, and it wants much memory. And for a small site the text search inside PostgreSQL is enough.
 
-!! An inverted index maps each word to the texts that contain it. The question goes through the same steps as the texts.
+!! An inverted index is a list per word: in which texts does it stand? The question goes through the same steps as the texts.
 !! The database stays the truth. The search index is a copy that follows its stream of changes, about a second behind.
 !! For suggestions I prepare the best answers for each beginning, so that typing only needs one lookup.
 

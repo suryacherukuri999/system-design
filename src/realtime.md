@@ -57,7 +57,7 @@ Browser | Server
 Only the server can send. For many things that is enough: live scores, share prices, notifications, and the AI answer that appears word by word. Browsers reconnect by themselves.
 
 ## 4. WebSocket: an open line for both
-It starts as a normal HTTP request that asks: "may we change the language?" After that the connection is no longer HTTP. Both sides send small messages at any time.
+The first message is still HTTP. It asks: "may we change the language?" After that the connection is no longer HTTP. Both sides send small messages at any time.
 
 ::seq First the upgrade, then free talk
 Browser | Server

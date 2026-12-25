@@ -136,7 +136,7 @@ cols: Structure | Best at
 {hot} **Hash table** | Only "find exactly this one". It has no order
 ::
 
-!! A skip list is a sorted linked list with express lines on top. Searching takes about 40 looks for a million entries.
+!! A skip list is a linked list in order, with express lines above it. Searching takes about 40 looks for a million entries.
 !! A coin decides how high an entry goes. So nothing must ever be rebalanced.
 !! Redis uses it for sorted sets, and adds jump widths so it also knows the rank.
 

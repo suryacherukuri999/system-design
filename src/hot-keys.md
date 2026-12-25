@@ -148,7 +148,7 @@ cols: Split by | What goes wrong | Better
 
 The difference: here **many** keys are on one part, so another key or moving some of them helps. With one star it does not.
 
-!! First I say whether it is a read hot key or a write hot key. Reads get copies, writes get split or aggregated.
+!! First I ask: is this key hot because of reads or because of writes? Reads get copies, writes get split or aggregated.
 !! With a one second local cache on 60 servers, the cache node sees 60 requests per second instead of 400,000.
 !! Inventory must be exact, so I use an atomic decrement that never goes below zero, or buckets if one node is not enough.
 

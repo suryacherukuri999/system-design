@@ -62,7 +62,7 @@ App > Payments, public key
 App > Stock, public key
 ::
 
-### How do the services get the public key?
+### Where does the public key come from?
 The login service shows it at a public address (called **JWKS**). Each key has a name (`kid`), and the header of the token says which one was used. So keys can be changed without a break:
 
 ::lanes Changing the key: for a while both are good

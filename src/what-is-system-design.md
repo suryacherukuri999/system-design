@@ -144,7 +144,7 @@ The same questions reach the database again and again | Add a cache
 Many people read, few write | Add copies for reading
 The app server is at its limit | Add more servers and a load balancer
 Users wait for slow work | Add a queue and workers
-The data no longer fits on one machine | Cut it into pieces
+The disk of one machine is too small | Cut the data into pieces
 ::
 
 > warn: Too much, too early|Each part must be paid for, watched and repaired. An app with 100 users does not need five of them. "What do we need **today**, and what would we do when it grows ten times?" is a better question than "What does Google do?"

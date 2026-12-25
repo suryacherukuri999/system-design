@@ -1,5 +1,5 @@
 title: What is an API?
-sum: An API is a menu: what you can ask for, how to ask, and what you get back. One call step by step, and what makes a good one.
+sum: An API is a menu: it says what there is, how you order it, and what comes to your table. One call step by step, and what makes a good one.
 words: api endpoint request response json protobuf contract version public private partner documentation openapi curl status code library operating system
 ---
 An **API** (application programming interface) is how one program asks another one for something. It is an agreement: *these are the questions I understand, and this is how my answers look.* How the work is done inside stays hidden.

@@ -132,7 +132,7 @@ op Why does "payment" open cards at 03:12 in the night? Now somebody can ask.
 ::
 
 ## New keys from time to time (rotation)
-The longer a key is used, the more is lost if it leaks. With one key you would have to unlock and lock again billions of rows. With two keys you do not touch the rows at all.
+A key that was used for years opens a lot of data if somebody steals it. With one key you would have to unlock and lock again billions of rows. With two keys you do not touch the rows at all.
 
 ::cells Only the small boxes are locked again
 row Row: Anna, Ben, Cara, Dev
@@ -205,6 +205,6 @@ The data key locks the data. The main key locks the data key and stays in the ke
 ?? Why is changing the main key cheap?
 Only the small data keys have to be locked again, not the rows.
 ?? The email column is encrypted. How do you find a user by email?
-With a blind index: a keyed hash of the email in a second column.
+With a blind index: in a second column stands the hash of the email, made with a secret key.
 ?? A customer wants to be deleted, also from old backups. How?
 Give each customer an own key and delete the key. Then every copy is unreadable.

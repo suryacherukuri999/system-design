@@ -53,7 +53,7 @@ Gateway | Orders | Payment
 2: new span d8, parent a1
 ::
 
-If **one** service in the middle does not pass it on, the trace breaks into two pieces. That is the most frequent problem.
+If only **one** service forgets to pass it on, the trace breaks into two pieces. That is the most frequent problem.
 
 ### Through a queue
 Orders writes "order placed" into [Kafka](kafka.html), and the email service reads it ten seconds later. The number must be **in the message**, too. Otherwise the journey ends at the queue. The same trap exists inside a program, if work is handed to another thread.

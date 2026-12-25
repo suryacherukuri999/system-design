@@ -151,7 +151,7 @@ A queue shares work: one message, one worker. Pub/sub shares news: one message, 
 ?? A receiver was offline for one minute. What does it miss with Redis pub/sub, and what with Kafka?
 With Redis everything from that minute. With Kafka nothing, it continues where it stopped.
 ?? How do you keep the events of one order in the right sequence?
-Give them the same key, so they land in the same partition.
+Give them one common key. Then they all stand in one partition, in the right order.
 ?? Why should an event be called "order.placed" and not "send.mail"?
 Because it tells what happened. The publisher should not need to know who does what with it.
 ?? What does a growing lag tell you?

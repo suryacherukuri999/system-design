@@ -111,7 +111,7 @@ Client | Machine A | Machine B
 0: remembers: slot 9546 = B
 ::
 
-A new machine gets some slots from the others, while everything goes on running. One limit: a command with several keys works only if all of them are in the same slot. With curly brackets you can force it: `{user7}:cart` and `{user7}:name` are together.
+A new machine gets some slots from the others, while everything goes on running. One limit: a command with several keys works only if one slot holds them all. With curly brackets you can force it: `{user7}:cart` and `{user7}:name` are together.
 
 ## Sending news: pub/sub or stream?
 ::stack Two ways

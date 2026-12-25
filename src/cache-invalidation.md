@@ -142,7 +142,7 @@ cols: | Example | Way
 
 > warn: A high hit rate does not mean "correct"|A cache can answer 99% of the questions, and all of them wrong. Take a small sample every minute, compare it with the database, and count the differences.
 
-!! On a change I update the database first and then delete the entry. Plus a lifetime, in case a delete gets lost.
+!! When something changes, first the database gets the new value, then I throw the cache entry away. A lifetime helps if that second step gets lost.
 !! Even a lifetime of a few seconds catches most reads of a popular entry.
 !! For whole groups I put a version into the key, because nobody can delete 10,000 entries at the same moment.
 ?? Why delete an entry instead of writing the new value?

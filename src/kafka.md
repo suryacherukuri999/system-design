@@ -167,7 +167,7 @@ You expect 100 MB per second. One reader manages 10 MB per second. So you need a
 ?? Three partitions and five members in one group. What happens?
 Three work, two have nothing to do.
 ?? How do you make sure that "paid" never comes before "created" for one order?
-Use the order id as key. Both land in the same partition and stay in order.
+Use the order id as key. Then both go to one partition, one behind the other.
 ?? A reader had a bug since yesterday. What can you do in Kafka that a normal queue cannot?
 Fix the bug, set the offset back to yesterday and read everything again.
 ?? What does acks=all mean?

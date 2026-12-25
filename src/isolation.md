@@ -134,7 +134,7 @@ T8 reads | Database | T9 writes
 1+>0: 500 || the version from when T8 began
 ::
 
-- **Readers do not block writers, and writers do not block readers.** That is the great gain of **MVCC** (multi-version concurrency control). PostgreSQL, MySQL and Oracle all work like this.
+- **Who reads never waits for somebody who writes, and the other way round.** That is the great gain of **MVCC** (multi-version concurrency control). PostgreSQL, MySQL and Oracle all work like this.
 - With *read committed* each command gets a fresh picture. With *repeatable read* the picture is taken once, at the beginning.
 - Old versions must be cleaned up. PostgreSQL calls this **VACUUM**. A transaction that stays open for hours stops the cleaning, and the table grows.
 - Two **writers** of the same row still wait for each other.

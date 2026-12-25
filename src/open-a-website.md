@@ -47,7 +47,7 @@ Web server > Cache: try here first
 Web server > Database: then here
 ::
 
-- **DNS** is the phone book of the internet: name in, number out.
+- **DNS** turns names into numbers, like the contacts in your phone.
 - A **CDN** keeps copies of pictures and files close to you.
 - A **load balancer** shares the visitors between many servers.
 - The **web server** runs the site's own code.

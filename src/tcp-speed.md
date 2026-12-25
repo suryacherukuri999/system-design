@@ -116,7 +116,7 @@ If the window is smaller than this, the pipe is never full. With an old 64 KB wi
 !! For big transfers over long distance I use several connections in parallel, and large windows.
 
 ?? What is the difference between flow control and congestion control?
-Flow control protects the receiver. Congestion control protects the network in between.
+Flow control is there for the receiver. Congestion control is there for the lines and routers on the way.
 ?? The receiver says window = 0. What does the sender do?
 It stops sending data and asks now and then, with a tiny probe, if there is room again.
 ?? You have a 1 Gbit/s line and a 200 ms round trip, but one download reaches only 20 Mbit/s. Why might that be?

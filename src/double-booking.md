@@ -184,7 +184,7 @@ note: Three rows changed, not four. So undo everything, in the same transaction.
 Flight **and** hotel from two companies? Then there is no common transaction. Hold both, and let go of the first if the second says no: a [saga](transactions-across-services.html).
 
 ## Sometimes it is wanted
-Airlines sell a few more tickets than there are seats, because some people never come. Hotels do it too. So ask in the interview: **strictly never**, or a controlled few more? For concerts and doctors it is "never".
+Airlines sell 184 tickets for 180 seats, because a few people never come. Hotels do it too. So ask in the interview: **strictly never**, or a controlled few more? For concerts and doctors it is "never".
 
 ## In the interview
 ::steps Say it in this order

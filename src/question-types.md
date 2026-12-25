@@ -2,7 +2,7 @@ title: Which kind of question is it?
 sum: Four kinds of questions and six problems that come back again and again. If you know which one you have, you know where to spend your time.
 words: question types product design infrastructure design api design product architecture data processing real time location feed media search transaction low level design object oriented machine learning system design project deep dive
 ---
-"Design Instagram" and "design a rate limiter" are both system design. But if you treat them the same way, you lose your time in the wrong place.
+"Design Instagram" or "Design a rate limiter": both are called system design. But if you treat them the same way, you lose your time in the wrong place.
 
 ::flow Four kinds
 The question:c@0,1

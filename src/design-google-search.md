@@ -281,7 +281,7 @@ Questions <> Cache
 Cut by page, each piece has a small job and sends only its ten best pages. Cut by word, lists with millions of numbers would travel through the network, and the piece with a popular word would be overrun.
 
 ?? What is the idea of PageRank?
-A link is a recommendation. Pages give their points to the pages they link to, round after round. So a page is important if important pages link to it.
+A link is a recommendation. Pages give their points to the pages they link to, round after round. So one link from a well-known page counts more than a hundred from unknown ones.
 
 ?? Why two steps for the order?
 Exact points with hundreds of signals are too slow for 2 million pages. So quick points choose 500, and only these are looked at closely.

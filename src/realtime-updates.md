@@ -146,7 +146,7 @@ Large | How many holders, slow restarts, a random wait before connecting again
 
 !! There are two parts: the transport between client and server, and routing the update to the server that holds the connection.
 !! I persist the message with a sequence number first and then push it. After a reconnect the client asks for everything after its last number.
-!! Clients reconnect with exponential backoff and jitter, so one crashed node does not take down the next one.
+!! After a crash the clients come back with growing, random pauses. So the next server is not run over by all of them at once.
 
 ?? Why can the server not simply send something to the phone with normal HTTP?
 In HTTP an answer needs a question. Without an open connection from the phone, the server has no way in.

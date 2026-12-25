@@ -171,7 +171,7 @@ Watch one number: **how old is the oldest message?** If it grows, the workers ar
 ?? What happens to a message when the worker crashes?
 It was never acknowledged, so after the time limit it becomes visible again and another worker takes it.
 ?? What does idempotent mean?
-Doing the same thing twice has the same result as doing it once.
+If the same message is done twice, nothing is different from doing it once.
 ?? What is the difference between a queue and a topic?
 In a queue each message goes to one worker. In a topic every subscribed group gets it.
 ?? 500 messages per second, 200 ms each. How many workers at least?

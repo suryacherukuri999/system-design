@@ -222,4 +222,4 @@ It must first be written into a small index file. This refresh happens once per 
 ?? Why is an update expensive?
 The files never change, so the whole document is written again and the old one is only marked.
 ?? How do you change the type of a field without a break?
-Build a new index in the background and then turn the alias to it.
+Fill a second index quietly, and when it is complete, let the alias point to it.

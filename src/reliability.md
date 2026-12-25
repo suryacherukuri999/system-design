@@ -129,7 +129,7 @@ Turn off a server on purpose, on a quiet morning, with everybody watching. Does 
 !! Availability asks "is it there?", reliability asks "does it do the right thing?". I design for both.
 !! Faults are normal. I stop them from becoming failures with copies, timeouts, retries that are safe to repeat, and circuit breakers.
 !! Replication does not replace backups, because a wrong delete is copied too.
-?? What is the difference between a fault and a failure?
+?? Fault or failure: what is what?
 A fault is one part going wrong. A failure is when the user notices, because nothing caught the fault.
 ?? A system runs 480 hours, breaks 4 times, and each repair takes 5 hours. What are MTBF, MTTR and availability?
 MTBF is 460 / 4 = 115 hours, MTTR is 5 hours, availability is 115 / 120 = about 95.8%.

@@ -98,7 +98,7 @@ Leader ~> Copy: follows
 The old problem comes back: Anna saves a new word, opens her list, and **it is not there**. The copy in Mumbai does not know it yet. Cures: for a minute after writing, let her read from the leader too, or simply show what her phone already knows ([more](replication.html)).
 
 ## Setup 3: all may write
-The quickest for everybody, and if one region fails, the others are already working. But:
+The quickest for everybody. And when Frankfurt is down, Ohio simply goes on. But:
 
 ::seq Two changes in the same second
 Mumbai | Virginia
