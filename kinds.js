@@ -1,0 +1,1 @@
+/* this site has no picture kinds of its own */

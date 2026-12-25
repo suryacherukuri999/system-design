@@ -1,24 +1,26 @@
-/* Runs on every page: Ask Claude (the whole page goes along: text and every picture in words), Listen, Done ticks, search.
-   mount() sets up the page that is showing. The website calls it once; the Claude artifact (artifact.js) calls it for every lesson. */
+/* Runs on every page: Ask ChatGPT (the whole page goes along: text and every picture in words), Listen, Done ticks, the Edit button of the owner. The search is in search.js.
+   mount() sets up the page that is showing. The website calls it once; the one-page version (artifact.js) calls it for every lesson. */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const KEY = "sd-guide-done"; let done = {};
+  const KEY = (document.body.dataset.site || "sd-guide") + "-done"; let done = {};
   try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} if (SD.onkeep) SD.onkeep(); };
   const toast = (t) => { let e = $(".toast"); if (!e) { e = document.createElement("div"); e.className = "toast"; e.setAttribute("role", "status"); document.body.append(e); } e.textContent = t; clearTimeout(toast.t); toast.t = setTimeout(() => e.remove(), 3200); };
   const squash = (s) => String(s || "").replace(/\s+/g, " ").trim();
 
-  /* The page as plain text: headings, text, lists, tables, and each picture's full description in its place. */
-  function pageText() {
-    const out = [], L = $("#lesson"); if (!L) return "";
+  /* The page as plain text: headings, text, lists, tables, and each picture's full description in its place. less 1: without the questions at the end; less 2: long code only named. */
+  function pageText(less = 0) {
+    const out = [], L = $("#lesson"); if (!L) return ""; const code = (t) => (less > 1 && t.length > 400 ? `[code, ${t.split("\n").length} lines: see the page]` : t); let skip = false;
     out.push("# " + squash($("h1").textContent), squash($(".sum") && $(".sum").textContent), "");
     const walk = (el) => {
+      if (less && el.classList.contains("sech")) skip = $("h2", el).id === "check-yourself"; if (skip) return;
       if (el.classList.contains("sech")) { out.push("", "## " + squash($("h2", el).textContent)); return; }
       if (el.tagName === "H3") { out.push("### " + squash(el.textContent)); return; }
       if (el.tagName === "FIGURE") { const w = $(".vh", el); out.push(`[PICTURE: ${squash($("figcaption", el).textContent)} ${w ? squash(w.textContent) : ""}]`); return; }
       if (el.tagName === "UL" || el.tagName === "OL") { $$(":scope > li", el).forEach((li, i) => out.push((el.tagName === "OL" ? i + 1 + ". " : "- ") + squash(li.textContent))); return; }
-      if (el.tagName === "PRE") { out.push(el.textContent.trimEnd()); return; }
+      if (el.tagName === "PRE") { out.push(code(el.textContent.trimEnd())); return; }
+      if (el.classList.contains("code2")) { const p = $("pre:not([hidden])", el); out.push(`(${p.dataset.lang})`, code(p.textContent.trimEnd())); return; }
       if (el.classList.contains("tbl")) { $$("tr", el).forEach((r) => out.push($$("th, td", r).map((c) => squash(c.textContent)).join(" | "))); return; }
       if (el.classList.contains("box")) { out.push(`(${squash($("h4", el).textContent)}) ` + $$("p", el).map((p) => squash(p.textContent)).join(" ")); return; }
       if (el.classList.contains("quiz")) { $$("details", el).forEach((d) => out.push("Q: " + squash($("summary", d).textContent), "A: " + squash($("p", d).textContent))); return; }
@@ -29,28 +31,35 @@
     return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
   }
   const url = () => { const c = $('link[rel="canonical"]'); return c ? c.href : location.href.split("#")[0]; };
-  function prompt(ask) {
-    return `${ask}\n\nI am a beginner learning system design. Below is the whole page I am reading: all of its text, and every picture on it written out in words. The page is also here: ${url()}\n\n===== THE PAGE =====\n${pageText()}\n===== END OF THE PAGE =====`;
+  function prompt(ask, less, first) {
+    return `${ask}\n\nI am a beginner learning ${document.body.dataset.topic || "system design"}. Below is the whole page I am reading: all of its text, and every picture on it written out in words. The page is also here: ${url()}${first ? `\n\n===== THE PART I ASK ABOUT =====\n${first}` : ""}\n\n===== THE PAGE =====\n${pageText(less)}\n===== END OF THE PAGE =====`;
   }
-  /* A claude.ai link takes about 55,000 characters once encoded; every lesson fits, and this keeps it so. */
-  function claude(ask) {
-    let t = prompt(ask), u = "https://claude.ai/new?q=" + encodeURIComponent(t);
-    while (u.length > 54000) { t = t.slice(0, Math.floor(t.length * 0.95)); u = "https://claude.ai/new?q=" + encodeURIComponent(t); }
-    return u;
+  /* A ChatGPT link carries about 14,000 characters (tested: 13,932 arrive, 16,000 do not). Nearly every page fits as it is; a longer one goes without its questions, then without long code, and at last cut at the end with the asked part put first. */
+  const ROOM = 13900;
+  function gpt(ask, a) {
+    let t = prompt(ask, 0); for (let n = 1; t.length > ROOM && n < 3; n++) t = prompt(ask, n);
+    if (t.length > ROOM) { t = prompt(ask, 2, about(a)); t = t.slice(0, ROOM - 60) + "\n[the rest of the page is at the address above]"; }
+    return "https://chatgpt.com/?q=" + encodeURIComponent(t);
+  }
+  /* The words of the section or the picture that a small link belongs to. */
+  function about(a) {
+    if (!a) return ""; const f = a.closest("figure"); if (f) return squash(`${$("figcaption", f).textContent} ${($(".vh", f) || {}).textContent || ""}`).slice(0, 3000);
+    const h = a.closest(".sech"); if (!h) return ""; const o = []; for (let e = h.nextElementSibling; e && !e.classList.contains("sech"); e = e.nextElementSibling) o.push(squash(e.textContent)); return o.join("\n").slice(0, 5000);
   }
   const askOf = (a) => {
     if (a.id === "askGo") { const q = squash($("#askText").value); return q || "Please explain the main idea of this page in simpler words, step by step, with one everyday example."; }
-    const part = a.dataset.part, pic = a.dataset.pic;
+    const part = a.dataset.part, pic = a.dataset.pic, free = a.dataset.free;
+    if (free) return `Please explain "${free}" to me in simple words, step by step, with one everyday example and one small drawing made of text. I am a beginner learning ${document.body.dataset.topic || "system design"} for job interviews.`;
     if (part) return `Please explain the part "${part}" of this page in simpler words, step by step, with an everyday example. Then ask me one question to check that I understood.`;
     if (pic) return `Please explain this picture from the page to me step by step, in simple words: "${pic}".`;
     return a.dataset.ask;
   };
-  ["pointerdown", "touchstart", "focusin", "contextmenu", "click"].forEach((ev) => document.addEventListener(ev, (e) => { const a = e.target.closest && e.target.closest("a.toclaude"); if (a) a.href = claude(askOf(a)); }, { capture: true, passive: true }));
+  ["pointerdown", "touchstart", "focusin", "contextmenu", "click"].forEach((ev) => document.addEventListener(ev, (e) => { const a = e.target.closest && e.target.closest("a.togpt"); if (a) a.href = a.dataset.free ? "https://chatgpt.com/?q=" + encodeURIComponent(askOf(a)) : gpt(askOf(a), a); }, { capture: true, passive: true }));
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("#copyPage"); if (!b) return;
     try { await navigator.clipboard.writeText(prompt("Please help me understand this page.")); toast("Copied. Paste it into any chat."); } catch (x) { toast("Your browser did not allow copying."); }
   });
-  const SD = window.SDPAGE = { pageText, claude, prompt, mount, onkeep: null, get done() { return done; }, set done(d) { done = d || {}; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} paint(); } };
+  const SD = window.SDPAGE = { pageText, gpt, prompt, mount, paint, onkeep: null, onmount: null, get done() { return done; }, set done(d) { done = d || {}; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} paint(); } };
 
   /* Done ticks: kept in this browser. */
   function paint() {
@@ -68,19 +77,20 @@
       if (go && next) { go.href = SD.link(next.dataset.k); go.textContent = n ? `Continue: ${next.dataset.t}` : `Start with lesson 1: ${next.dataset.t}`; }
     }
   }
-  SD.link = (k) => k + ".html";
+  SD.link = (k, id) => k + ".html" + (id ? "#" + id : "");
   document.addEventListener("click", (e) => { if (!e.target.closest("#done")) return; const me = document.body.dataset.key; if (done[me]) delete done[me]; else done[me] = 1; keep(); paint(); });
   document.addEventListener("change", (e) => { const c = e.target.closest(".rows input[data-k]"); if (!c) return; if (c.checked) done[c.dataset.k] = 1; else delete done[c.dataset.k]; keep(); paint(); });
 
-  /* Search on the contents page. */
-  document.addEventListener("input", (e) => {
-    const find = e.target.closest("#find"); if (!find) return;
-    const q = find.value.toLowerCase().split(/\s+/).filter(Boolean); let any = false;
-    $$(".part").forEach((p) => { let n = 0; $$(".rows li", p).forEach((li) => { const ok = q.every((w) => li.dataset.w.includes(w)); li.hidden = !ok; if (ok) n++; }); p.hidden = !n; p.open = !!(q.length && n); any = any || n; });
-    $$(".phase").forEach((h) => { let e = h.nextElementSibling, n = 0; while (e && e.classList.contains("part")) { if (!e.hidden) n++; e = e.nextElementSibling; } h.hidden = !n; });
-    $("#none").hidden = !!any; if (!q.length) paint();
-  });
+  /* The Edit and New lesson buttons: only in the browser that keeps the owner's key (see edit.js). Edit opens the place that is on the screen. */
+  const owner = () => { let k = ""; try { k = localStorage.getItem("gh-key") || ""; } catch (e) {} $$(".owner").forEach((b) => { b.hidden = !k; }); };
+  document.addEventListener("click", (e) => { const a = e.target.closest("a#edit"); if (!a) return; const h = $$("#lesson h2").filter((x) => x.getBoundingClientRect().top < 220).pop(); a.href = `edit.html#${document.body.dataset.key}${h && scrollY > 300 ? "/" + h.id : ""}`; }, true);
+
   document.addEventListener("click", (e) => { const b = e.target.closest("#openAll"); if (!b) return; const open = b.textContent.startsWith("Open"); $$(".part").forEach((p) => { p.open = open; }); b.textContent = open ? "Close all chapters" : "Open all chapters"; });
+
+  /* Code in two languages: one press switches the whole page, and the choice is kept. */
+  let lang = ""; try { lang = localStorage.getItem("code-language") || ""; } catch (e) {}
+  const speak2 = () => { if (lang) $$(".code2").forEach((c) => { if (!$(`pre[data-lang="${lang}"]`, c)) return; $$("pre", c).forEach((p) => { p.hidden = p.dataset.lang !== lang; }); $$(".ctabs button", c).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang))); }); };
+  document.addEventListener("click", (e) => { const b = e.target.closest(".ctabs button"); if (!b) return; const y = b.getBoundingClientRect().top; lang = b.dataset.lang; try { localStorage.setItem("code-language", lang); } catch (x) {} speak2(); scrollBy(0, b.getBoundingClientRect().top - y); });
 
   /* Wide pictures on small screens: say that they swipe. */
   const swipe = () => $$("figure.dia .scroll").forEach((s) => s.parentElement.classList.toggle("swipe", s.scrollWidth > s.clientWidth + 6));
@@ -97,7 +107,7 @@
       [...$("#lesson").children].forEach((el) => {
         if (el.tagName === "FIGURE") o.push([el, "Picture. " + squash($("figcaption", el).textContent)]);
         else if (el.classList.contains("sech")) o.push([el, squash($("h2", el).textContent)]);
-        else if (el.tagName === "PRE") return;
+        else if (el.tagName === "PRE" || el.classList.contains("code2")) return;
         else if (el.classList.contains("quiz")) $$("details", el).forEach((d) => o.push([d, `Question. ${squash($("summary", d).textContent)} Answer. ${squash($("p", d).textContent)}`]));
         else if (el.classList.contains("tbl")) $$("tbody tr", el).forEach((r) => o.push([r, $$("td", r).map((c) => squash(c.textContent)).join(". ")]));
         else if (/^(UL|OL)$/.test(el.tagName)) $$(":scope > li", el).forEach((li) => o.push([li, squash(li.textContent)]));
@@ -123,6 +133,6 @@
     addEventListener("pagehide", () => syn.cancel());
   }
 
-  function mount() { quiet(); ear(); paint(); swipe(); if (document.fonts) document.fonts.ready.then(swipe); }
+  function mount() { quiet(); ear(); paint(); speak2(); swipe(); owner(); if (SD.onmount) SD.onmount(); if (document.fonts) document.fonts.ready.then(swipe); }
   if (!document.body.hasAttribute("data-artifact")) mount();
 })();

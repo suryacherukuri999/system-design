@@ -1,0 +1,32 @@
+/* The edit page: the lesson as it looks, and next to every part the buttons that change it. Uses the colours of style.css. */
+.ed { max-width: 1180px; margin: 0 auto; padding: 0 max(18px, env(safe-area-inset-right)) 120px max(18px, env(safe-area-inset-left)); }
+.ed main { max-width: none; }
+.ed .load { padding: 60px 0; color: var(--muted); font-size: 19px; }
+.state { margin: 18px 0 0; padding: 14px 18px; border-radius: 14px; background: var(--slate-soft); font-weight: 600; line-height: 1.5; }
+.state.good { background: var(--good-soft); color: var(--good); } .state.bad { background: var(--red-soft); color: var(--red); } .state.wait { background: var(--amber-soft); color: var(--amber); }
+.state .btn { margin: 8px 8px 0 0; } .state a:not(.btn) { color: inherit; }
+.intro { padding: 26px 0 8px; display: grid; gap: 8px; } .intro h1 { font-size: clamp(30px, 4vw, 42px); line-height: 1.1; } .intro p { color: var(--muted); max-width: 68ch; }
+.eb { display: grid; grid-template-columns: minmax(0, 1fr) 154px; gap: 8px 26px; padding: 14px; margin: 0 -14px; border-radius: 16px; border: 1.5px solid transparent; }
+.eb + .eb { border-top-color: transparent; }
+.eb:hover, .eb:focus-within { background: color-mix(in srgb, var(--slate) 5%, transparent); border-color: var(--line); }
+.eb.open { background: var(--panel-2); border-color: var(--slate); } .eb.fresh { background: var(--good-soft); }
+.eb .lesson { align-content: start; } .eb .lesson > .sech { border-top: 0; padding-top: 0; margin-top: 0; } .eb figure.dia { margin: 0; }
+.eb .kind { font-size: 14.5px; color: var(--muted); font-weight: 600; }
+.ebar { display: grid; gap: 6px; align-content: start; } .ebar .btn { min-height: 44px; padding: 8px 10px; font-size: 15px; width: 100%; } .ebar .quiet { background: none; border-color: transparent; color: var(--muted); font-weight: 500; } .ebar .quiet:hover { color: var(--slate); border-color: var(--line); }
+.ebar .danger, .danger { color: var(--red); } .danger:hover { border-color: var(--red); color: var(--red); }
+.eform { grid-column: 1 / -1; display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+.eform label, .eform .lab { display: grid; gap: 6px; font-weight: 600; font-size: 16px; } .eform small { font-weight: 400; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.eform input:not([type=file]), .eform textarea, .eform select, .keybox input { font: 17px/1.6 var(--sans); color: var(--ink); background: var(--bg); border: 1.5px solid var(--slate); border-radius: 12px; padding: 11px 14px; width: 100%; min-height: 50px; }
+.eform textarea { resize: vertical; field-sizing: content; min-height: 110px; max-height: 70vh; } .eform textarea.raw { font: 15.5px/1.65 var(--mono); tab-size: 2; white-space: pre; overflow-x: auto; font-variant-ligatures: none; font-feature-settings: "calt" 0; }
+.row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; } .fmt .btn { min-height: 44px; padding: 8px 14px; font-size: 15px; }
+.eform details { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); } .eform summary { cursor: pointer; padding: 12px 16px; font-weight: 600; } .eform details > div { padding: 0 16px 16px; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.6; } .eform details pre { margin: 0; font: 14.5px/1.6 var(--mono); white-space: pre-wrap; background: var(--panel-2); border-radius: 10px; padding: 12px 14px; }
+.grid { display: grid; gap: 6px; overflow-x: auto; padding: 3px; } .grid .gr { display: grid; gap: 6px; grid-template-columns: repeat(var(--c), minmax(140px, 1fr)) 48px; } .grid textarea { min-height: 50px; padding: 9px 11px; font-size: 16px; line-height: 1.45; } .grid .gr:first-child textarea { font-weight: 600; background: var(--panel); } .grid .x { min-height: 46px; padding: 0; }
+.err { color: var(--red); font-weight: 600; background: var(--red-soft); border-radius: 12px; padding: 12px 16px; font-size: 16px; line-height: 1.5; }
+.choose { grid-column: 1 / -1; display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; } .choose h3 { font: 600 16px var(--sans); } .choose .row .btn { font-weight: 500; }
+.keybox { max-width: 720px; display: grid; gap: 18px; padding: 34px 0; } .keybox h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.08; } .keybox ol { margin: 0; padding-left: 26px; display: grid; gap: 14px; } .keybox label { font-weight: 600; display: grid; gap: 6px; } .keybox .eform { border: 0; padding: 0; }
+.foot2 { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 12px; } .foot2 h2 { font: 600 17px var(--sans); }
+.vlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .vlist li { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; background: var(--bg); } .vlist span { display: block; color: var(--muted); font-size: 15px; }
+.eb .vids, .eb .lhead { max-width: none; } .eb .lhead { padding: 0; }
+@media (max-width: 860px) { .eb { grid-template-columns: minmax(0, 1fr); } .ebar { grid-template-columns: repeat(3, minmax(0, auto)); justify-content: start; } .ebar .btn { width: auto; padding: 8px 14px; } .ebar .moved { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .editing .top .tools > .btn { flex: 1 0 auto; } }
+.moved { display: grid; gap: 6px; } @media (max-width: 860px) { .moved { display: flex; flex-wrap: wrap; } }
