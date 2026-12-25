@@ -125,7 +125,7 @@ Each player sends a small sign every 30 seconds. Counting them one by one would 
 ## The whole picture
 ::flow The picture above, the talk below
 Eve:c@0,0 | Entrance:s@1,0 | Converters:w@2,0 | Store:st@3,0
-Show service:s@1,1 | Shows, people:db@2,1 | CDN:hl@3,1
+Show service:s@1,1 | Shows, people:db@2,1 | CDN:cache@3,1
 Chat:s@1,2 | Viewers:c@2,2
 Eve > Entrance: key, film
 Entrance > Converters

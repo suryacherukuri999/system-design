@@ -159,7 +159,7 @@ Dead links are deleted by the database itself some time after `ends_at`. It may 
 30,000 clicks per second at the peak. But a few links get most of the clicks. So we put quick memories in front.
 
 ::flow The way of a click
-Person:c@0,0 | CDN:ok@1,0 | Click servers:s@2,0
+Person:c@0,0 | CDN:cache@1,0 | Click servers:s@2,0
 Redis:cache@2,1 | Database:db@1,1
 Person > CDN: 1. click
 CDN > Click servers: 2. not here
@@ -192,7 +192,7 @@ If a link is found to be dangerous and gets blocked, we delete the copy in Redis
 ::flow Making and opening are two separate services
 Makes a link:c@0,0 | Load balancer:lb@1,0 | Make service:s@2,0 | Counter:cache@3,0
 Database:db@2,1
-Clicks a link:c@0,2 | CDN:ok@1,2 | Click service:hl@2,2 | Redis:cache@3,2
+Clicks a link:c@0,2 | CDN:cache@1,2 | Click service:hl@2,2 | Redis:cache@3,2
 Makes a link > Load balancer
 Load balancer > Make service
 Make service > Counter: 1,000 numbers

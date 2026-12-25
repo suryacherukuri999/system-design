@@ -29,7 +29,7 @@ No single data centre can send 210 Tbit per second. So the [CDN](cdn.html) is no
 ## The two halves
 ::flow Coming in (top) and going out (bottom)
 Creator:c@0,0 | Raw videos:st@1,0 | Queue:q@2,0 | Converters:s@3,0
-Viewer:c@0,1 | CDN:ok@1,1 | Finished pieces:st@3,1
+Viewer:c@0,1 | CDN:cache@1,1 | Finished pieces:st@3,1
 Creator > Raw videos
 Raw videos > Queue
 Queue > Converters

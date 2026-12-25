@@ -50,10 +50,10 @@ After the **turning point** you do not go back any more. You only go forward, an
 Nobody is the boss. Each service listens for a message, does its step, and says that it is done.
 
 ::seq Each one listens to the one before
-Orders | Payments | Stock | Delivery
+Orders | Stock | Payments | Delivery
 0>1: "order 7 created"
-1>2: "order 7 paid"
-2>3: "lamp for order 7 taken"
+1>2: "lamp for order 7 reserved"
+2>3: "order 7 paid"
 3+>0: "order 7 sent"
 ::
 
@@ -64,12 +64,12 @@ Orders | Payments | Stock | Delivery
 One service knows the plan. It gives the orders and waits for the answers.
 
 ::seq The conductor tells everybody what to do
-Conductor | Payments | Stock | Delivery
-0>1: charge 80 for order 7
+Conductor | Stock | Payments | Delivery
+0>1: reserve 1 lamp for order 7
 1+>0: done
-0>2: take 1 lamp for order 7
-2=>0: sold out
-0=>1: give the 80 back
+0>2: charge 80 for order 7
+2=>0: card refused
+0=>1: put the lamp back
 1>0: done
 0: order 7 is cancelled
 ::
@@ -91,12 +91,12 @@ It can die in the middle. So it writes down each step **before** and **after** i
 
 ::tables The notes of the conductor
 [saga_steps] order, step, state
-7, charge, done !ok
-7, take lamp, failed !hot
-7, give money back, running !warm
+7, reserve lamp, done !ok
+7, charge, failed !hot
+7, put lamp back, running !warm
 ::
 
-After a restart it reads: "money back: running". Did it already happen or not? It cannot know. So it simply asks again, and that must be harmless.
+After a restart it reads: "put lamp back: running". Did it already happen or not? It cannot know. So it simply asks again, and that must be harmless.
 
 ::flow The states of a whole saga
 running:s@0,0 | finished:ok@2,0

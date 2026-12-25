@@ -7,7 +7,7 @@ A system on the internet is attacked from the first minute, mostly by programs t
 > ex: A castle|One wall is not enough. There is a moat, a wall, a gate with guards, and the treasure is in a locked room. Who gets over one of them still stands in front of the next. This is called **defence in depth**.
 
 ::flow Several walls, one behind the other
-Internet:c@0,0 | DDoS shield, CDN:hl@1,0 | Load balancer:lb@2,0
+Internet:c@0,0 | DDoS shield, CDN:cache@1,0 | Load balancer:lb@2,0
 Database:db@0,1 | Services:s@1,1 | Gateway, login, limits:hl@2,1
 Internet > DDoS shield, CDN
 DDoS shield, CDN > Load balancer

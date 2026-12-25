@@ -81,7 +81,7 @@ Or the user carries the facts in a signed token ([login](login-auth.html)). Eith
 Now the database is the slowest part. Most questions are the same again and again.
 
 ::flow Most requests no longer reach the database
-Users:c@0,0 | CDN, photos and scripts:ok@1,0
+Users:c@0,0 | CDN, photos and scripts:cache@1,0
 Load balancer:lb@0,1 | Servers:s@1,1 | Cache:cache@2,1
 Database:db@2,2
 Users +> CDN, photos and scripts

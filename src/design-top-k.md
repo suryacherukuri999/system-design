@@ -34,7 +34,7 @@ Counters (Flink) > Top 10, ready
 Kafka > Cheap archive
 ::
 
-::tables 60 million events become a few rows
+::tables 60 million events of one minute become one row per video
 [sums] video, minute, views
 v7, 12:01, 48,210 !hot
 v9, 12:01, 5,120

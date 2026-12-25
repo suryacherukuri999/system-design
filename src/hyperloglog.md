@@ -39,10 +39,10 @@ note: longest row of zeros so far: 3, so there were perhaps 2 × 2 × 2 = 8 peop
 If by chance the very first visitor has 20 zeros, you think a million people were there. One single guess is far too rough. So make **many** guesses and take a kind of average.
 
 ## Many small boxes
-Use the first bits of the hash to choose a **box** (a *register*), and count the zeros only in the rest. Each box remembers its own record.
+Make the hash a little longer. Its first two bits choose a **box** (a *register*). After them come the eight bits you saw above, and only there the zeros are counted. Each box remembers its own record.
 
-::cells The hash of Anna, cut in two
-row Hash: 0:cool, 1:cool, 0:warm, 0:warm, 0:warm, 1:ok, 1, 0
+::cells The longer hash of Anna, cut in two
+row Hash: 0:cool, 1:cool, 0:warm, 0:warm, 0:warm, 1:ok, 0, 1, 1, 0
 brace 0-1: box 01 = 1
 brace 2-5: 3 zeros, then a 1: the record is 4
 ::

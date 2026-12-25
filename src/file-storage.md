@@ -114,7 +114,7 @@ The original is too large for a small phone screen. So [workers](queues.html) ma
 ::flow From the upload to the user
 Upload:c@0,0 | Storage, originals:st@1,0 | Queue:q@2,0
 Ready files:st@0,1 | Small sizes:s@1,1 | Virus check:s@2,1
-CDN:ok@0,2 | All users:c@1,2
+CDN:cache@0,2 | All users:c@1,2
 Upload > Storage, originals
 Storage, originals > Queue: new file
 Queue > Virus check

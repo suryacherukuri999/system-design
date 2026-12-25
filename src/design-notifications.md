@@ -13,7 +13,7 @@ cols: What it does | How well
 ## Rough numbers
 ::steps The normal day is easy, the campaign is not
 Normal day | 100 million / 100,000 s | 1,000 per second
-At the peak | times 5 | 5,000 per second
+At the peak | times 5 (a football goal) | 5,000 per second
 One campaign | 50 million in 30 minutes | 28,000 per second
 Diary of all messages | 100 million × 500 bytes | 50 GB per day
 ::

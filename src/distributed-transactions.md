@@ -87,12 +87,12 @@ Do the steps one after another. Each one is a normal small transaction and count
 > ex: Booking a holiday|You book the flight, then the hotel. No car is free. So you cancel the hotel and cancel the flight. Nothing was locked in the meantime, you just cleaned up afterwards.
 
 ::flow Forwards, and back again when something fails
-Order created:s@0,0 | Money charged:s@1,0 | Lamp taken:bad@2,0
-Order cancelled:x@0,1 | Money given back:x@1,1
-Order created > Money charged
-Money charged > Lamp taken
-Lamp taken => Money given back: sold out
-Money given back => Order cancelled
+Order created:s@0,0 | Lamp reserved:s@1,0 | Card charged:bad@2,0
+Order cancelled:x@0,1 | Lamp put back:x@1,1
+Order created > Lamp reserved
+Lamp reserved > Card charged
+Card charged => Lamp put back: card refused
+Lamp put back => Order cancelled
 ::
 
 The opposite steps are called **compensation**. They are not a real "undo":
@@ -107,18 +107,18 @@ So put the step that **cannot** be taken back (sending the parcel) at the very e
 ### Who leads the saga?
 ::flow Orchestration: one conductor tells everybody what to do
 Order saga:hl@1,0
-Payments:s@0,1 | Stock:s@1,1 | Delivery:s@2,1
-Order saga > Payments: 1. charge
-Order saga > Stock: 2. take
+Stock:s@0,1 | Payments:s@1,1 | Delivery:s@2,1
+Order saga > Stock: 1. reserve
+Order saga > Payments: 2. charge
 Order saga > Delivery: 3. send
 ::
 
 ::flow Choreography: everybody listens to the one before
-Orders:s@0,0 | Payments:s@1,0 | Stock:s@2,0
+Orders:s@0,0 | Stock:s@1,0 | Payments:s@2,0
 Delivery:s@2,1
-Orders > Payments: "order created"
-Payments > Stock: "paid"
-Stock > Delivery: "lamp taken"
+Orders > Stock: "order created"
+Stock > Payments: "lamp reserved"
+Payments > Delivery: "paid"
 ::
 
 ::stack Conductor or dance?

@@ -75,7 +75,7 @@ cols: Name | Special talent | Example
 ::
 
 ::flow In a big system you may meet them one after another
-Visitor:c@0,0 | CDN:s@1,0 | Load balancer:lb@2,0
+Visitor:c@0,0 | CDN:cache@1,0 | Load balancer:lb@2,0
 API gateway:hl@2,1 | Orders service:s@1,1 | Users service:s@1,2
 Visitor > CDN
 CDN > Load balancer: if no copy

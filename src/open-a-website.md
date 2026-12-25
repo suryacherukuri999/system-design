@@ -36,7 +36,7 @@ Behind one web address there is a small team of machines. A big site has all of 
 
 ::flow The machines behind one web page
 Your browser:c@0,0 | DNS:x@1,0
-CDN:s@0,1 | Load balancer:lb@1,1
+CDN:cache@0,1 | Load balancer:lb@1,1
 Web server:hl@1,2 | Cache:cache@0,2 | Database:db@2,2
 Your browser <> DNS: name to number
 Your browser > CDN: get pictures

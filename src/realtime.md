@@ -68,8 +68,8 @@ Browser | Server
 1>0: "Anna is typing"
 1>0: "Anna: hello!"
 0>1: "how are you?"
-1~>0: ping
-0~>1: pong || still there?
+1~>0: ping || still there?
+0~>1: pong || yes
 ::
 
 - A message needs only 2 to 14 extra bytes, instead of hundreds of bytes of HTTP headers.

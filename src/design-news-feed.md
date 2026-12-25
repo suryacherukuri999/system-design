@@ -92,7 +92,7 @@ Even with 1 million writes per second it would take almost 2 minutes, and all ot
 
 ## The solution: both
 ::stack Mixed: each in its own way
-cols: | Normal people | Stars (more than 100,000 followers)
+cols: | Normal people | Stars (more than 500,000 followers)
 {plain} When they post | Put it into all lists | Only save it
 {plain} When you open | It is already in your list | Fetch the newest posts of the few stars you follow
 {good} Why | Few followers | You follow perhaps 5 stars, that is quick

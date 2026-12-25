@@ -13,7 +13,7 @@ cols: What it does | How well
 ## Rough numbers
 ::steps Four sums
 Pages per second | 1 billion / 30 days / 100,000 | about 400
-At the peak | times 2 | 800
+At the peak | times 2 (to catch up after a bad day) | 800
 Space | 1 billion × 100 KB, packed | 100 TB per month
 Links found | 1 billion × 50 | 50 billion
 ::

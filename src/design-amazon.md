@@ -45,7 +45,7 @@ It looks like one page. In truth it is put together from many answers:
 
 ::flow Red may be missing, and the page still opens
 Phone:c@0,1 | Page builder:s@1,1
-CDN:ok@0,0 | Texts:db@2,0 | Price and stock:db@2,1
+CDN:cache@0,0 | Texts:db@2,0 | Price and stock:db@2,1
 Reviews:s@2,2 | Others bought:bad@1,2
 Phone > CDN: pictures
 Phone > Page builder
@@ -218,7 +218,7 @@ More about such days: [traffic spikes](traffic-spikes.html).
 ## The whole picture
 
 ::flow Above looking, below buying
-CDN:ok@1,0 | Search:s@2,0 | Word index:db@3,0
+CDN:cache@1,0 | Search:s@2,0 | Word index:db@3,0
 Phone:c@0,1 | Gateway:lb@1,1 | Products:s@2,1 | Product texts:db@3,1
 Cart:s@1,2 | Orders:hl@2,2 | Stock:db@3,2
 Cart store:cache@1,3 | Kafka:q@2,3 | Bank:x@3,3

@@ -37,7 +37,7 @@ Between "is it free?" and "buy" somebody else was quicker. The cure: ask and tak
 ::note One step that cannot go wrong
 UPDATE seats SET state='held', by=1, until='10:15' || take it
 WHERE show=7 AND seat='A5' || this seat
-AND (state='free' OR until < now()) || but only if it is free, or the other one's time is over
+AND (state='free' OR (state='held' AND until < now())) || only if it is free, or somebody's time is over
 ::
 
 The database answers "1 row changed" (it is yours) or "0 rows changed" (somebody was quicker). It does the two questions one after the other, so both can never win. More about it: [isolation](isolation.html).
@@ -70,7 +70,7 @@ Anna | Shop | Database | Payment
 ### And if the payment comes one second too late?
 At 10:15:01 the seat was given to Ben, at 10:15:02 Anna's payment arrives. The last UPDATE asks again: "still held by Anna?" 0 rows. So Anna gets her **money back**. That is why the payment company first only reserves the money, and we take it at the very end ([payments](design-payment.html)).
 
-Nobody has to clean up the old holds: the condition `until < now()` already treats them as free.
+Nobody has to clean up the old holds: the condition `state='held' AND until < now()` already treats them as free.
 
 ## Lock in the database or in Redis?
 ::stack Two places for the hold

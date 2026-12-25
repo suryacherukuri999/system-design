@@ -124,14 +124,14 @@ And one more way: programs that never speak directly, but put messages on a [que
 ## One system, many styles
 ::flow A shop with an app, partners and its own services
 Phone app:c@0,0 | Browser:c@0,1 | Payment company:x@0,2
-API gateway:lb@1,0.5 | Live service:s@1,2
+API gateway:lb@1,0.5 | Hook server:s@1,2
 Orders:s@2,0 | Payments:s@2,1 | Queue:q@2,2
 Phone app > API gateway: REST
 Browser > API gateway: GraphQL
-Payment company ~> Live service: webhook
+Payment company ~> Hook server: webhook
 API gateway > Orders: gRPC
 API gateway > Payments: gRPC
-Live service > Queue
+Hook server > Queue
 ::
 
 ## Which one do I choose?

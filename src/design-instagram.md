@@ -42,7 +42,7 @@ The files are almost 4,000 times heavier than the data about them. So we build *
 
 ::flow Heavy files go past our servers, not through them
 Phone:c@0,0 | Post service:s@1,0 | Database:db@2,0
-Object storage:hl@0,1 | CDN:ok@1,1 | Followers:c@2,1
+Object storage:hl@0,1 | CDN:cache@1,1 | Followers:c@2,1
 Phone > Post service: text, date
 Post service > Database: save
 Phone +> Object storage: the photo
@@ -214,7 +214,7 @@ Cara > Dev
 
 ::flow One event, three listeners
 Phone:c@0,0 | Gateway:lb@1,0 | Post service:s@2,0 | Posts:db@3,0
-CDN:ok@0,1 | Feed service:s@1,1 | Kafka:q@2,1 | Size workers:s@3,1
+CDN:cache@0,1 | Feed service:s@1,1 | Kafka:q@2,1 | Size workers:s@3,1
 Storage:db@0,2 | Lists:cache@1,2 | Index worker:s@2,2 | Search index:db@3,2
 Phone > Gateway
 Gateway > Post service

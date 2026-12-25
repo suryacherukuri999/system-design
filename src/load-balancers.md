@@ -74,6 +74,8 @@ Load balancer | Server 2
 wait 0: keep asking every 5 seconds
 0>1: GET /health
 1+>0: 200 OK
+0>1: GET /health || five seconds later
+1+>0: 200 OK
 0+: two good answers: put it back
 ::
 

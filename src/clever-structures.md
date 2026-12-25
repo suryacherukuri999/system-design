@@ -8,10 +8,12 @@ Exact answers need all data in memory. But often "nearly" is enough, and then it
 It is a long row of zeros. To remember a word, you calculate three places from it (with three [hash functions](sharding.html)) and put a 1 there.
 
 ::cells Remember "anna": places 1, 4 and 9
+row Place: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 row Bits: 0:dim, 1:ok, 0:dim, 0:dim, 1:ok, 0:dim, 0:dim, 0:dim, 0:dim, 1:ok, 0:dim, 0:dim
 ::
 
 ::cells Then "ben": places 3, 4 and 7
+row Place: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 row Bits: 0:dim, 1:ok, 0:dim, 1:cool, 1:ok, 0:dim, 0:dim, 1:cool, 0:dim, 1:ok, 0:dim, 0:dim
 ::
 

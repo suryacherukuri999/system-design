@@ -195,7 +195,7 @@ All these servers are started an hour before. At 12:00 it would be too late: a n
 ## The whole picture
 
 ::flow From left to right it gets quieter and quieter
-Phone:c@0,0 | CDN:ok@1,0
+Phone:c@0,0 | CDN:cache@1,0
 Door:lb@0,1 | Sale service:hl@1,1 | Counter:cache@2,1
 Bank:x@0,2 | Orders:s@1,2 | Database:db@2,2
 Later queue:q@1,3

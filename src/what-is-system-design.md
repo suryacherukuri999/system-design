@@ -60,7 +60,7 @@ The left list has the name **functional requirements**, the right one **non-func
 There are not many. The same ten or so come back in every design. Your work is to choose which ones you need, and where.
 
 ::flow The usual parts, and how they stand together
-Phone, browser:c@0,1 | DNS:s@1,0 | Load balancer:lb@1,1 | CDN:ok@1,2
+Phone, browser:c@0,1 | DNS:s@1,0 | Load balancer:lb@1,1 | CDN:cache@1,2
 App servers:hl@2,1 | Cache:cache@2,0 | Queue:q@2,2
 Database:db@3,0 | File storage:st@3,1 | Workers:s@3,2
 Phone, browser > DNS

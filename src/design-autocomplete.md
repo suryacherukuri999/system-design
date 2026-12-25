@@ -14,7 +14,7 @@ cols: What it does | How well
 ::steps More questions than searches
 Searches per day | 5 billion | 50,000 per second
 Letters typed for each | about 6 questions | 300,000 per second
-At the peak | times 2 | 600,000 per second
+At the peak | times 2 (somewhere it is always day) | 600,000 per second
 Different searches that matter | 100 million × 30 bytes | 3 GB
 ::
 
@@ -60,7 +60,7 @@ The sum: about 500 million different beginnings × 10 numbers × 4 bytes = **20 
 
 ## The two halves
 ::flow Answering is quick, learning is slow
-Browser:c@0,0 | CDN and cache:ok@1,0 | Suggestion servers:hl@2,0 | Ready lists:cache@3,0
+Browser:c@0,0 | CDN and cache:cache@1,0 | Suggestion servers:hl@2,0 | Ready lists:cache@3,0
 What people search:s@0,1 | Kafka:q@1,1 | Counting (Spark):s@2,1 | New lists:st@3,1
 Browser > CDN and cache
 CDN and cache > Suggestion servers

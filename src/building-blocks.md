@@ -7,7 +7,7 @@ Read this page the day before. Each part has one job and one price. In the inter
 > ex: The tool box|A good craftsperson does not take out every tool at the start. They look at the problem, and then take the one tool that fits.
 
 ::flow A whole shop, with every part in its place
-User:c@0,0 | CDN:hl@1,0 | Load balancer:lb@2,0
+User:c@0,0 | CDN:cache@1,0 | Load balancer:lb@2,0
 Bucket:st@0,1 | Queue:q@1,1 | Servers:s@2,1 | Cache:cache@3,1
 Workers:s@1,2 | Database:db@2,2 | Copy:db@3,2
 User > CDN: pictures

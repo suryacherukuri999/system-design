@@ -105,19 +105,17 @@ Our choice: store the message **once** per chat, and only send the news to all w
 ::flow One message, 500 receivers
 Anna:c@0,0 | Chat server:s@1,0 | Messages, once:db@2,0
 Group queue:q@1,1 | Sender workers:s@2,1
-Server 2, 210 people:s@3,0
-Server 3, 180 people:s@3,1
+Chat servers, 390 people:s@3,0
 110 offline, push:x@3,2
 Anna > Chat server
 Chat server > Messages, once
 Chat server > Group queue
 Group queue > Sender workers
-Sender workers > Server 2, 210 people
-Sender workers > Server 3, 180 people
+Sender workers > Chat servers, 390 people
 Sender workers > 110 offline, push
 ::
 
-It sends to each **server** only once, with a list of the people there. Not 500 single messages.
+It sends to each **server** only once, with a list of the people there. For 390 people that saves little, because they sit on about 320 of our 1,000 servers. But in a channel with a million people it is 1,000 messages instead of a million.
 
 ## "Online" and "last seen"
 Each phone sends a small sign every 30 seconds. In Redis we write "Ben is here" with an end after 60 seconds. If no sign comes, the entry disappears by itself.

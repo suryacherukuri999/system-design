@@ -74,7 +74,7 @@ lane With a queue :: 0-1 save:ok; 1-2.4 email:cool; 2.4-4 invoice:cool
 mark 1: the answer, with a queue
 ::
 - **Now** (synchronous): simple, you know at once whether it worked. But slow, and if one part is down, everything fails.
-- **Later** ([queue](queues.html)): quick and robust. But you must show "in progress", and things can come twice.
+- **Later** ([queue](queues.html)): quick, and hard to break. But you must show "in progress", and things can come twice.
 
 ## 7. Bring or fetch
 ::flow Push and pull

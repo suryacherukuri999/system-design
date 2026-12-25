@@ -94,7 +94,7 @@ print(tile(41.89, 12.49, 15))      # Rome: (15, 17520, 12177)
 So the address is simply `/tiles/15/17520/12177`. The same address always gives the same square. That is perfect for a [CDN](cdn.html):
 
 ::flow Three nets, and the storage is hardly ever asked
-Phone:c@0,0 | Memory of the phone:ok@1,0 | CDN:ok@1,1
+Phone:c@0,0 | Memory of the phone:ok@1,0 | CDN:cache@1,1
 Tile storage:db@2,1
 Phone > Memory of the phone: 1. seen before?
 Phone > CDN: 2. if not
@@ -292,7 +292,7 @@ The phone holds the way and the map around it. So the tunnel is no problem. If y
 ## The whole picture
 
 ::flow Three jobs, three separate lines
-Phone:c@0,1 | CDN:ok@1,0 | Tile storage:db@2,0
+Phone:c@0,1 | CDN:cache@1,0 | Tile storage:db@2,0
 Gateway:lb@1,1 | Place search:s@2,1 | Word index:db@3,1
 Way service:hl@2,2 | Road net:cache@3,2
 Kafka:q@1,3 | Counter:s@2,3 | Speeds:cache@3,3

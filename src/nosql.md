@@ -22,7 +22,7 @@ You give a name (**key**), you get what was stored under it (**value**). The dat
 ::tables A key-value store
 [store] key, value
 session:81f3, user 7 until 18:30 !cool
-cart:7, lamp x1 + pen x2
+cart:7, 1 lamp + 2 pens
 views:photo:12, 2413902
 ::
 

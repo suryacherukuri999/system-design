@@ -69,7 +69,7 @@ More: [TCP reliable](tcp-reliable.html), [UDP](udp.html), [HTTP versions](http-v
 
 ## At the entrance
 ::flow What may stand between the user and your servers
-User:c@0,0 | CDN:hl@1,0 | Gateway:lb@2,0
+User:c@0,0 | CDN:cache@1,0 | Gateway:lb@2,0
 Orders:s@2,1 | Search:s@1,1
 User > CDN: https
 CDN > Gateway: if not a copy
