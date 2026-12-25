@@ -260,3 +260,5 @@ svg .dot { fill: var(--red); stroke: var(--panel-2); stroke-width: 2; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media print { .top, .side, .toc, .askbox, .pn, .asklink, .picask, .player { display: none !important; } .wrap { display: block; } }
+/* "<=" and "->" must look exactly as they are typed; stands last because "font:" above resets it */
+.lesson code, .nrow code, pre.code, pre.code code { font-variant-ligatures: none; font-feature-settings: "calt" 0; }
