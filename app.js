@@ -1,10 +1,11 @@
-/* Runs on every page: Ask Claude (the whole page goes along: text and every picture in words), Listen, Done ticks, search. */
+/* Runs on every page: Ask Claude (the whole page goes along: text and every picture in words), Listen, Done ticks, search.
+   mount() sets up the page that is showing. The website calls it once; the Claude artifact (artifact.js) calls it for every lesson. */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const KEY = "sd-guide-done"; let done = {};
   try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
-  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} if (SD.onkeep) SD.onkeep(); };
   const toast = (t) => { let e = $(".toast"); if (!e) { e = document.createElement("div"); e.className = "toast"; e.setAttribute("role", "status"); document.body.append(e); } e.textContent = t; clearTimeout(toast.t); toast.t = setTimeout(() => e.remove(), 3200); };
   const squash = (s) => String(s || "").replace(/\s+/g, " ").trim();
 
@@ -49,11 +50,11 @@
     const b = e.target.closest("#copyPage"); if (!b) return;
     try { await navigator.clipboard.writeText(prompt("Please help me understand this page.")); toast("Copied. Paste it into any chat."); } catch (x) { toast("Your browser did not allow copying."); }
   });
-  window.SDPAGE = { pageText, claude, prompt };
+  const SD = window.SDPAGE = { pageText, claude, prompt, mount, onkeep: null, get done() { return done; }, set done(d) { done = d || {}; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} paint(); } };
 
   /* Done ticks: kept in this browser. */
-  const me = document.body.dataset.key, bd = $("#done");
-  const paint = () => {
+  function paint() {
+    const me = document.body.dataset.key, bd = $("#done");
     if (bd) { bd.classList.toggle("on", !!done[me]); bd.setAttribute("aria-pressed", String(!!done[me])); $("span", bd).textContent = done[me] ? "Done ✓" : "Mark done"; }
     $$(".side a[data-k]").forEach((a) => { a.classList.toggle("done", !!done[a.dataset.k]); $(".n", a).textContent = done[a.dataset.k] ? "✓" : a.dataset.n; });
     const all = $$(".rows input[data-k]");
@@ -61,28 +62,33 @@
       all.forEach((c) => { c.checked = !!done[c.dataset.k]; });
       const n = all.filter((c) => c.checked).length, next = all.find((c) => !c.checked), go = $("#go");
       $("#meter i").style.width = (100 * n) / all.length + "%"; $("#count").textContent = `${n} of ${all.length} lessons done`;
-      if (go && next) { go.href = next.dataset.k + ".html"; go.textContent = n ? `Continue: ${next.dataset.t}` : `Start with lesson 1: ${next.dataset.t}`; }
+      const parts = $$(".part"), rows = (p) => $$(".rows input[data-k]", p);
+      parts.forEach((p) => { const r = rows(p), k = r.filter((c) => c.checked).length; p.classList.toggle("full", k === r.length); $(".pc", p).textContent = k ? `${k} of ${r.length} done` : `${r.length} lessons`; });
+      if (!parts.some((p) => p.open)) { const p = parts.find((x) => rows(x).some((c) => !c.checked)); if (p) p.open = true; }
+      if (go && next) { go.href = SD.link(next.dataset.k); go.textContent = n ? `Continue: ${next.dataset.t}` : `Start with lesson 1: ${next.dataset.t}`; }
     }
-  };
-  if (bd) bd.addEventListener("click", () => { if (done[me]) delete done[me]; else done[me] = 1; keep(); paint(); });
+  }
+  SD.link = (k) => k + ".html";
+  document.addEventListener("click", (e) => { if (!e.target.closest("#done")) return; const me = document.body.dataset.key; if (done[me]) delete done[me]; else done[me] = 1; keep(); paint(); });
   document.addEventListener("change", (e) => { const c = e.target.closest(".rows input[data-k]"); if (!c) return; if (c.checked) done[c.dataset.k] = 1; else delete done[c.dataset.k]; keep(); paint(); });
-  paint();
 
   /* Search on the contents page. */
-  const find = $("#find");
-  if (find) find.addEventListener("input", () => {
+  document.addEventListener("input", (e) => {
+    const find = e.target.closest("#find"); if (!find) return;
     const q = find.value.toLowerCase().split(/\s+/).filter(Boolean); let any = false;
-    $$(".part").forEach((p) => { let n = 0; $$(".rows li", p).forEach((li) => { const ok = q.every((w) => li.dataset.w.includes(w)); li.hidden = !ok; if (ok) n++; }); p.hidden = !n; any = any || n; });
-    $("#none").hidden = !!any;
+    $$(".part").forEach((p) => { let n = 0; $$(".rows li", p).forEach((li) => { const ok = q.every((w) => li.dataset.w.includes(w)); li.hidden = !ok; if (ok) n++; }); p.hidden = !n; p.open = !!(q.length && n); any = any || n; });
+    $$(".phase").forEach((h) => { let e = h.nextElementSibling, n = 0; while (e && e.classList.contains("part")) { if (!e.hidden) n++; e = e.nextElementSibling; } h.hidden = !n; });
+    $("#none").hidden = !!any; if (!q.length) paint();
   });
+  document.addEventListener("click", (e) => { const b = e.target.closest("#openAll"); if (!b) return; const open = b.textContent.startsWith("Open"); $$(".part").forEach((p) => { p.open = open; }); b.textContent = open ? "Close all chapters" : "Open all chapters"; });
 
   /* Wide pictures on small screens: say that they swipe. */
   const swipe = () => $$("figure.dia .scroll").forEach((s) => s.parentElement.classList.toggle("swipe", s.scrollWidth > s.clientWidth + 6));
-  addEventListener("resize", swipe); swipe(); if (document.fonts) document.fonts.ready.then(swipe);
+  addEventListener("resize", swipe);
 
   /* Listen: the browser's own voice reads the page and marks the part it is on. */
-  const lb = $("#listen"), syn = window.speechSynthesis;
-  if (lb && syn && window.SpeechSynthesisUtterance) {
+  const syn = window.speechSynthesis; let quiet = () => {}, ear = () => {};
+  if (syn && window.SpeechSynthesisUtterance) {
     let q = [], at = 0, on = false, rate = 1, held = false, gen = 0; const RATES = [1, 1.2, 1.4, 0.85];
     try { rate = Number(localStorage.getItem("sd-guide-rate")) || 1; } catch (e) {}
     const voice = () => { const v = syn.getVoices().filter((x) => /^en/i.test(x.lang)); return v.find((x) => /Samantha|Ava|Allison|Google US English|Microsoft (Aria|Jenny)/i.test(x.name)) || v.find((x) => x.default) || v[0] || null; };
@@ -109,11 +115,14 @@
       const go = () => { if (g !== gen || !on) return; if (i >= parts.length) { at++; say(); return; } const u = new SpeechSynthesisUtterance(parts[i++]); u.rate = rate; u.lang = "en-US"; const v = voice(); if (v) u.voice = v; u.onend = go; u.onerror = () => { if (g === gen) go(); }; syn.speak(u); };
       go();
     };
-    const stop = () => { on = false; held = false; gen++; syn.cancel(); clear(); bar.hidden = true; $("span", lb).textContent = "Listen"; };
+    const stop = () => { on = false; held = false; gen++; syn.cancel(); clear(); bar.hidden = true; const lb = $("#listen"); if (lb) $("span", lb).textContent = "Listen"; };
     const lab = () => { $('[data-a="rate"]', bar).textContent = `Speed ${rate}×`; $('[data-a="hold"]', bar).textContent = held ? "Play" : "Pause"; }; lab();
-    lb.hidden = false;
-    lb.addEventListener("click", () => { if (on) return stop(); q = collect(); const y = scrollY; at = Math.max(0, y < 300 ? 0 : q.findIndex(([el]) => el.getBoundingClientRect().bottom > 90)); on = true; held = false; bar.hidden = false; $("span", lb).textContent = "Stop"; lab(); say(); });
+    quiet = () => { if (on) stop(); }; ear = () => { const lb = $("#listen"); if (lb) lb.hidden = false; };
+    document.addEventListener("click", (e) => { const lb = e.target.closest("#listen"); if (!lb) return; if (on) return stop(); q = collect(); const y = scrollY; at = Math.max(0, y < 300 ? 0 : q.findIndex(([el]) => el.getBoundingClientRect().bottom > 90)); on = true; held = false; bar.hidden = false; $("span", lb).textContent = "Stop"; lab(); say(); });
     bar.addEventListener("click", (e) => { const a = e.target.dataset.a; if (a === "stop") stop(); if (a === "next") { at++; held = false; say(); } if (a === "back") { at = Math.max(0, at - 1); held = false; say(); } if (a === "hold") { held = !held; if (held) { gen++; syn.cancel(); } else say(); } if (a === "rate") { rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; try { localStorage.setItem("sd-guide-rate", String(rate)); } catch (x) {} if (!held) say(); } lab(); });
     addEventListener("pagehide", () => syn.cancel());
   }
+
+  function mount() { quiet(); ear(); paint(); swipe(); if (document.fonts) document.fonts.ready.then(swipe); }
+  if (!document.body.hasAttribute("data-artifact")) mount();
 })();
