@@ -408,9 +408,9 @@
   }
 
   /* ---------- pictures made of ordinary page boxes ---------- */
-  const inl0 = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`).replace(/\^/g, "<br>");
-  const inl = (s) => String(s).split(/(`[^`]+`)/).map((x) => (/^`[^`]+`$/.test(x) ? `<code>${esc(x.slice(1, -1))}</code>` : inl0(x))).join("");
-  const plain = (s) => String(s).replace(/`|\*\*/g, "").replace(/\^/g, " ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+  const inl0 = (s) => esc(s).replace(/\*\*((?:[^*]|\*(?!\*))+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`).replace(/\^/g, "<br>");
+  const inl = (s) => { const c = [], t = inl0(String(s).replace(/`([^`]+)`/g, (m, x) => `\u0001${c.push(`<code>${esc(x)}</code>`) - 1}\u0002`).replace(/\\\*/g, "\u0003")); return t.replace(/\u0003/g, "*").replace(/\u0001(\d+)\u0002/g, (m, i) => c[i]); };   // code is set aside first, so **bold with `code` inside** works too
+  const plain = (s) => { const c = []; return String(s).replace(/`([^`]+)`/g, (m, x) => `\u0001${c.push(x) - 1}\u0002`).replace(/\\\*/g, "\u0003").replace(/\*\*/g, "").replace(/(^|[\s("'|;:])\*([A-Za-z0-9](?:[^*]*[^*\s])?)\*(?=$|[\s)"'.,;:!?|])/g, "$1$2").replace(/\^/g, " ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\u0003/g, "*").replace(/\u0001(\d+)\u0002/g, (m, i) => c[i]); };
   function stack(src) {
     const L = src.map((l) => l.trim()).filter(Boolean), head = /^cols\s*:/.test(L[0]) ? L.shift().replace(/^cols\s*:/, "").split("|").map((s) => s.trim()) : null, rows = L.map((l) => { const m = l.match(/^(?:\{(\w+)\}\s*)?(.*)$/); return { k: m[1] || "", c: m[2].split("|").map((s) => s.trim()) }; });
     const n = rows[0].c.length;
@@ -507,7 +507,7 @@
   /* The finished article: an "Ask ChatGPT" link at every part and picture, the interview sentences and the questions at the end. Used by the build and by the edit page. */
   function article(html, say, quiz) {
     const bare = (t) => esc(t.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")), to = 'href="https://chatgpt.com/" target="_blank" rel="noopener"';
-    const small = (t) => t.split(/(`[^`]+`)/).map((x) => (/^`[^`]+`$/.test(x) ? `<code>${esc(x.slice(1, -1))}</code>` : esc(x).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>"))).join("");
+    const small = (t) => { const c = [], u = esc(t.replace(/`([^`]+)`/g, (m, x) => `\u0001${c.push(`<code>${esc(x)}</code>`) - 1}\u0002`).replace(/\\\*/g, "\u0003")).replace(/\*\*((?:[^*]|\*(?!\*))+)\*\*/g, "<b>$1</b>").replace(/(^|[\s("'|;:])\*([A-Za-z0-9](?:[^*]*[^*\s])?)\*(?=$|[\s)"'.,;:!?|])/g, "$1<i>$2</i>"); return u.replace(/\u0003/g, "*").replace(/\u0001(\d+)\u0002/g, (m, i) => c[i]); };
     let b = html.replace(/<h2 id="([^"]*)">([\s\S]*?)<\/h2>/g, (x, id, t) => `<div class="sech"><h2 id="${id}">${t}</h2><a class="asklink togpt" data-part="${bare(t)}" ${to}>Ask ChatGPT about this part</a></div>`)
       .replace(/<figcaption>([\s\S]*?)<\/figcaption>/g, (x, t) => `<figcaption>${t}</figcaption><a class="picask asklink togpt" data-pic="${bare(t)}" ${to}>Explain this picture</a>`);
     if (say.length) b += `<div class="sech"><h2 id="say-it">Say it in an interview</h2></div><div class="say"><ul>${say.map((t) => `<li>${small(t)}</li>`).join("")}</ul></div>`;
