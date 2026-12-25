@@ -383,7 +383,7 @@
       else if ((m = l.match(/^grid\s*:\s*(\d+)\s*,\s*(\d+)$/))) el.push({ g: "grid", a: +m[1], b: +m[2] });
       else if ((m = l.match(/^(area|hex|dot|circle)\s+([\d.\s-]+?)(?:\s+\[(\w+)\])?(?:\s+(c|l|r|a|b))?\s*(?::\s*(.*))?$/))) el.push({ g: m[1], n: nums(m[2]), k: m[3] || "", d: m[4] || "", t: m[5] || "" });
       else if ((m = l.match(/^(path|shape)(?:\s+\[(\w+)\])?\s*:\s*([\d.\s,-]+?)(?:\s*\|\s*(.*))?$/))) el.push({ g: m[1], k: m[2] || "", p: pts(m[3]), t: m[4] || "" });
-      else if ((m = l.match(/^text\s+([\d.]+)\s+([\d.]+)\s*(l|r|c)?\s*:\s*(.*)$/))) el.push({ g: "text", n: [+m[1], +m[2]], d: m[3] || "c", t: m[4] });
+      else if ((m = l.match(/^text\s+([\d.]+)\s+([\d.]+)(?:\s+\[(big)\])?\s*(l|r|c)?\s*:\s*(.*)$/))) el.push({ g: "text", n: [+m[1], +m[2]], k: m[3] || "", d: m[4] || "c", t: m[5] });
       else throw new Error("bad map line " + l);
       const e = el[el.length - 1]; if (e && e.n && e.n.some((v) => !Number.isFinite(v))) throw new Error("bad number in " + l);
     });
@@ -396,7 +396,7 @@
       else if (e.g === "circle") { const [x, y, r] = e.n; out += `<circle class="mc ${e.k}" cx="${r1(X(x))}" cy="${r1(Y(y))}" r="${r1(r * u)}"/>`; if (e.t) lab += e.d === "b" ? txt(X(x), Y(y + r) + 12, [e.t], "mt bg") : txt(X(x), Y(y - r) - 11, [e.t], "mt bg"); say.push(`circle${e.t ? ` "${e.t}"` : ""} around (${x}, ${y}) with radius ${r}`); }
       else if (e.g === "shape") { out += `<polygon class="ma ${e.k}" points="${e.p.map((q) => `${r1(X(q[0]))},${r1(Y(q[1]))}`).join(" ")}"/>`; if (e.t) { const cx = e.p.reduce((a, q) => a + q[0], 0) / e.p.length, cy = e.p.reduce((a, q) => a + q[1], 0) / e.p.length; lab += txt(X(cx), Y(cy), lines(e.t, 140), "mt", { lh: 16 }); } const xs = e.p.map((q) => q[0]), ys = e.p.map((q) => q[1]); say.push(`shape${e.t ? ` "${e.t}"` : ""} ${e.p.length > 8 ? `with ${e.p.length} corners, from (${Math.min(...xs)}, ${Math.min(...ys)}) to (${Math.max(...xs)}, ${Math.max(...ys)})` : `with the corners ${e.p.map((q) => `(${q.join(", ")})`).join(" ")}`}${e.k ? ` [${e.k}]` : ""}`); }
       else if (e.g === "path") { out += `<polyline class="pl ${e.k}" points="${e.p.map((q) => `${r1(X(q[0]))},${r1(Y(q[1]))}`).join(" ")}"/>`; say.push(`line${e.t ? ` "${e.t}"` : ""} through ${e.p.map((q) => `(${q.join(", ")})`).join(" ")}`); }
-      else if (e.g === "text") { lab += txt(X(e.n[0]), Y(e.n[1]), wrap(e.t, SF, 220), "mt bg", { a: e.d === "l" ? "start" : e.d === "r" ? "end" : "middle", lh: 16 }); say.push(`text "${e.t}" at (${e.n.join(", ")})`); }
+      else if (e.g === "text") { lab += txt(X(e.n[0]), Y(e.n[1]), wrap(e.t, SF, 220), e.k ? "mt big" : "mt bg", { a: e.d === "l" ? "start" : e.d === "r" ? "end" : "middle", lh: 16 }); say.push(`text "${e.t}" at (${e.n.join(", ")})`); }
       else if (e.g === "dot") { const [x, y] = e.n, d = e.d || "r", ls = e.t ? wrap(e.t, SF, 150) : []; lab += `<circle class="md ${e.k}" cx="${r1(X(x))}" cy="${r1(Y(y))}" r="5.5"/>`; if (e.t) lab += txt(X(x) + (d === "r" ? 11 : d === "l" ? -11 : 0), Y(y) + (d === "a" ? -9 - ls.length * 8 : d === "b" ? 9 + ls.length * 8 : 0), ls, "mt bg", { a: d === "r" ? "start" : d === "l" ? "end" : "middle", lh: 16 }); say.push(`point${e.t ? ` "${e.t}"` : ""} at (${x}, ${y})${e.k ? ` [${e.k}]` : ""}`); }
     });
     if (bare.length > 3) say.push(`${bare.length} plain boxes without a name`); else bare.forEach(([x, y, w, h]) => say.push(`box from (${x}, ${y}) to (${r1(x + w)}, ${r1(y + h)})`));

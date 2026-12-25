@@ -2,4 +2,4 @@
 
 From how two computers say hello to how an app serves millions of people. Simple words, and a picture for every idea.
 
-264 lessons, 3009 pictures: https://suryacherukuri999.github.io/system-design/
+279 lessons, 3225 pictures: https://suryacherukuri999.github.io/system-design/
